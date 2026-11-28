@@ -1,0 +1,11 @@
+{"time": "2026-11-28T02:01:45Z", "action": "run_started", "result": "mode=live model=groq input=/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/tests/b4-run-input.json", "tokens": 0}
+{"time": "2026-11-28T02:01:45Z", "action": "planned", "result": "sub_questions=3 sources=8", "tokens": 0}
+{"time": "2026-11-28T02:01:54Z", "action": "extract_notes", "result": "paper-02: excerpt normalized to source punctuation; excerpt normalized to source punctuation", "tokens": 0}
+{"time": "2026-11-28T02:02:01Z", "action": "extract_notes", "result": "paper-04: excerpt normalized to source punctuation", "tokens": 0}
+{"time": "2026-11-28T02:02:06Z", "action": "extract_notes", "result": "paper-05: excerpt not verbatim; used statement; dropped method event: excerpt not found verbatim in source text", "tokens": 0}
+{"time": "2026-11-28T02:02:13Z", "action": "extract_notes", "result": "video-01: groq call failed: helper groq failed rc=1: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.groq/bin/groq.py\", line 84, in <module>\n    main()\n  File \"/home/hatch/workspace/custom-connectors/custom.groq/bin/groq.py\", line 80, in main\n    cmd_chat(args)\n  File \"/home/hatch/workspace/custom-connectors/c", "tokens": 0}
+{"time": "2026-11-28T02:02:15Z", "action": "fetch_failed", "result": "video-02: YouTube watch page returned HTTP 429", "tokens": 0}
+{"time": "2026-11-28T02:02:20Z", "action": "verified", "result": "verdict=pass kept=25 dropped=0 downgraded=0", "tokens": 0}
+{"time": "2026-11-28T02:02:23Z", "action": "synthesized", "result": "conflicts=0 unresolved=1 auto_unverified=0", "tokens": 0}
+{"time": "2026-11-28T02:02:23Z", "action": "brief_written", "result": "findings=25 dropped=0 downgraded=0 conflicts=0", "tokens": 0}
+{"time": "2026-11-28T02:02:23Z", "action": "run_finished", "result": "status=completed exit=ok", "tokens": 0}

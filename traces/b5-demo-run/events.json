@@ -1,0 +1,383 @@
+[
+  {
+    "entities": [
+      "Transformer",
+      "attention mechanisms",
+      "recurrence",
+      "convolutions"
+    ],
+    "event_id": "E1",
+    "excerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+    "excerpt_offset": "character 311",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-01",
+    "statement": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
+  },
+  {
+    "entities": [
+      "28.4 BLEU",
+      "WMT 2014 English-to-German translation task",
+      "BLEU",
+      "ensembles"
+    ],
+    "event_id": "E2",
+    "excerpt": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+    "excerpt_offset": "character 620",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-01",
+    "statement": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU."
+  },
+  {
+    "entities": [
+      "WMT 2014 English-to-French translation task",
+      "41.8 BLEU",
+      "3.5 days",
+      "eight GPUs"
+    ],
+    "event_id": "E3",
+    "excerpt": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+    "excerpt_offset": "character 800",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-01",
+    "statement": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature."
+  },
+  {
+    "entities": [
+      "Transformer",
+      "English constituency parsing",
+      "large training data",
+      "limited training data"
+    ],
+    "event_id": "E4",
+    "excerpt": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+    "excerpt_offset": "character 1010",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-01",
+    "statement": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data."
+  },
+  {
+    "entities": [
+      "BERT",
+      "deep bidirectional representations",
+      "unlabeled text"
+    ],
+    "event_id": "E1",
+    "excerpt": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+    "excerpt_offset": "Paragraph 1, sentence 2",
+    "excerpt_rescued": true,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-02",
+    "statement": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers."
+  },
+  {
+    "entities": [
+      "BERT",
+      "GLUE"
+    ],
+    "event_id": "E2",
+    "excerpt": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement)",
+    "excerpt_offset": "Paragraph 2, sentence 1",
+    "excerpt_rescued": true,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-02",
+    "statement": "BERT obtains a GLUE score of 80.5%, a 7.7% point absolute improvement over previous state-of-the-art."
+  },
+  {
+    "entities": [
+      "BERT",
+      "MultiNLI"
+    ],
+    "event_id": "E3",
+    "excerpt": "MultiNLI accuracy to 86.7% (4.6% absolute improvement)",
+    "excerpt_offset": "Paragraph 2, sentence 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-02",
+    "statement": "BERT achieves MultiNLI accuracy of 86.7%, a 4.6% absolute improvement."
+  },
+  {
+    "entities": [
+      "BERT",
+      "SQuAD v1.1",
+      "SQuAD v2.0"
+    ],
+    "event_id": "E4",
+    "excerpt": "SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)",
+    "excerpt_offset": "Paragraph 2, sentence 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-02",
+    "statement": "BERT reaches SQuAD v1.1 Test F1 of 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 of 83.1 (5.1 point absolute improvement)."
+  },
+  {
+    "entities": [
+      "language models",
+      "few-shot performance",
+      "state-of-the-art fine-tuning approaches"
+    ],
+    "event_id": "E1",
+    "excerpt": "Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches.",
+    "excerpt_offset": "paragraph 2, sentence 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-03",
+    "statement": "Can scaling up language models greatly improve task-agnostic, few-shot performance to reach competitiveness with prior state-of-the-art fine-tuning approaches?"
+  },
+  {
+    "entities": [
+      "GPT-3",
+      "175 billion parameters",
+      "few-shot setting",
+      "autoregressive language model"
+    ],
+    "event_id": "E2",
+    "excerpt": "Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting.",
+    "excerpt_offset": "paragraph 2, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-03",
+    "statement": "We train GPT-3, an autoregressive language model with 175 billion parameters, 10× more than any previous non-sparse language model, and evaluate it in the few-shot setting without any gradient updates or fine-tuning."
+  },
+  {
+    "entities": [
+      "GPT-3",
+      "translation",
+      "question-answering",
+      "cloze tasks"
+    ],
+    "event_id": "E3",
+    "excerpt": "GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic.",
+    "excerpt_offset": "paragraph 3, sentence 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-03",
+    "statement": "GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, cloze tasks, and tasks requiring on-the-fly reasoning or domain adaptation such as unscrambling words or 3-digit arithmetic."
+  },
+  {
+    "entities": [
+      "GPT-3",
+      "datasets",
+      "large web corpora"
+    ],
+    "event_id": "E4",
+    "excerpt": "At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora.",
+    "excerpt_offset": "paragraph 3, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "paper-03",
+    "statement": "GPT-3 still struggles on some datasets and faces methodological issues related to training on large web corpora."
+  },
+  {
+    "entities": [
+      "Transformers",
+      "quadratic complexity",
+      "very long sequences"
+    ],
+    "event_id": "E1",
+    "excerpt": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+    "excerpt_offset": "0-124",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-04",
+    "statement": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences."
+  },
+  {
+    "entities": [
+      "self-attention",
+      "kernel feature maps",
+      "matrix products",
+      "complexity"
+    ],
+    "event_id": "E2",
+    "excerpt": "we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)",
+    "excerpt_offset": "125-302",
+    "excerpt_rescued": true,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-04",
+    "statement": "we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from O(N^2) to O(N)"
+  },
+  {
+    "entities": [
+      "linear transformers",
+      "vanilla transformers",
+      "autoregressive prediction",
+      "very long sequences"
+    ],
+    "event_id": "E3",
+    "excerpt": "Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences.",
+    "excerpt_offset": "303-444",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-04",
+    "statement": "Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences."
+  },
+  {
+    "entities": [
+      "self-attention mechanism",
+      "Transformer"
+    ],
+    "event_id": "E1",
+    "excerpt": "the standard self-attention mechanism of the Transformer uses O(n^2) time and space with respect to sequence length.",
+    "excerpt_offset": "Paragraph 1",
+    "excerpt_rescued": true,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "paper-05",
+    "statement": "the standard self-attention mechanism of the Transformer uses O(n^2) time and space with respect to sequence length."
+  },
+  {
+    "entities": [
+      "Linformer",
+      "standard Transformer models"
+    ],
+    "event_id": "E3",
+    "excerpt": "The resulting linear transformer, the \\textit{Linformer}, performs on par with standard Transformer models, while being much more memory- and time-efficient.",
+    "excerpt_offset": "Paragraph 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-05",
+    "statement": "The resulting linear transformer, the Linformer, performs on par with standard Transformer models, while being much more memory- and time-efficient."
+  },
+  {
+    "entities": [
+      "quadratic dependency",
+      "memory",
+      "sequence length",
+      "full attention mechanism"
+    ],
+    "event_id": "E1",
+    "excerpt": "Unfortunately, one of their core limitations is the quadratic dependency (mainly in terms of memory) on the sequence length due to their full attention mechanism.",
+    "excerpt_offset": "paragraph 1, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "paper-06",
+    "statement": "one of their core limitations is the quadratic dependency (mainly in terms of memory) on the sequence length due to their full attention mechanism."
+  },
+  {
+    "entities": [
+      "BigBird",
+      "sparse attention mechanism",
+      "quadratic dependency",
+      "linear"
+    ],
+    "event_id": "E2",
+    "excerpt": "To remedy this, we propose, BigBird, a sparse attention mechanism that reduces this quadratic dependency to linear.",
+    "excerpt_offset": "paragraph 1, sentence 3",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-06",
+    "statement": "we propose, BigBird, a sparse attention mechanism that reduces this quadratic dependency to linear."
+  },
+  {
+    "entities": [
+      "BigBird",
+      "universal approximator",
+      "sequence functions",
+      "Turing complete"
+    ],
+    "event_id": "E3",
+    "excerpt": "We show that BigBird is a universal approximator of sequence functions and is Turing complete, thereby preserving these properties of the quadratic, full attention model.",
+    "excerpt_offset": "paragraph 1, sentence 4",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-06",
+    "statement": "BigBird is a universal approximator of sequence functions and is Turing complete, thereby preserving these properties of the quadratic, full attention model."
+  },
+  {
+    "entities": [
+      "BigBird",
+      "question answering",
+      "summarization",
+      "NLP tasks"
+    ],
+    "event_id": "E4",
+    "excerpt": "As a consequence of the capability to handle longer context, BigBird drastically improves performance on various NLP tasks such as question answering and summarization.",
+    "excerpt_offset": "paragraph 2, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-06",
+    "statement": "BigBird drastically improves performance on various NLP tasks such as question answering and summarization."
+  },
+  {
+    "entities": [
+      "attention mechanism",
+      "query",
+      "key",
+      "value"
+    ],
+    "event_id": "E1",
+    "excerpt": "The core idea is simple: every word produces a query, a key, and a value. The model scores each word against the others and takes a weighted sum.",
+    "excerpt_offset": "Paragraph 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "video-01",
+    "statement": "The attention mechanism works by having every word produce a query, a key, and a value, scoring each word against the others, and taking a weighted sum."
+  },
+  {
+    "entities": [
+      "attention",
+      "long sentences"
+    ],
+    "event_id": "E2",
+    "excerpt": "That is why long sentences used to be a problem. Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+    "excerpt_offset": "Paragraph 3",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "video-01",
+    "statement": "Attention cost grows with the square of the sentence length, meaning a thousand-word input requires a million pairwise comparisons."
+  },
+  {
+    "entities": [
+      "attention",
+      "original paper",
+      "BERT"
+    ],
+    "event_id": "E3",
+    "excerpt": "A common mistake is to assume more heads always help. The original paper used eight heads, but later work shows the benefit flattens out quickly, and extra heads mostly add compute, not accuracy.",
+    "excerpt_offset": "Paragraph 5",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "video-01",
+    "statement": "Adding more attention heads eventually flattens out in benefit and mostly increases computation rather than accuracy."
+  },
+  {
+    "entities": [
+      "attention"
+    ],
+    "event_id": "E4",
+    "excerpt": "Double the input length, quadruple the attention cost. That is the constraint every long-context design has to live with.",
+    "excerpt_offset": "Paragraph 7",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "video-01",
+    "statement": "Doubling the input length quadruples the attention cost as a fundamental constraint for long-context designs."
+  }
+]

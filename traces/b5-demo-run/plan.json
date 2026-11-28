@@ -1,0 +1,25 @@
+{
+  "sub_questions": [
+    "What does the fetched evidence say about: How do attention mechanisms trade accuracy against compute cost in long-context language models?",
+    "Which methods or mechanisms are reported across the sources?",
+    "Where do the sources disagree, and what is left unresolved?"
+  ],
+  "order": [
+    "paper-01",
+    "paper-02",
+    "paper-03",
+    "paper-04",
+    "paper-05",
+    "paper-06",
+    "video-01",
+    "video-02"
+  ],
+  "token_split": {
+    "fetch": 24000,
+    "extract": 48000,
+    "synthesize": 30000,
+    "verify": 18000
+  },
+  "skip": [],
+  "planner": "mock-template-v0 (B1: deterministic; model-based planner in B2/B3)"
+}

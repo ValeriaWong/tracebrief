@@ -1,0 +1,75 @@
+[
+  {
+    "bytes": 1136,
+    "fetched_at": "2026-11-28T02:01:46Z",
+    "kind": "paper",
+    "ref": "arXiv:1706.03762",
+    "source_id": "paper-01",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/1706.03762"
+  },
+  {
+    "bytes": 1024,
+    "fetched_at": "2026-11-28T02:01:51Z",
+    "kind": "paper",
+    "ref": "arXiv:1810.04805",
+    "source_id": "paper-02",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/1810.04805"
+  },
+  {
+    "bytes": 1789,
+    "fetched_at": "2026-11-28T02:01:55Z",
+    "kind": "paper",
+    "ref": "arXiv:2005.14165",
+    "source_id": "paper-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2005.14165"
+  },
+  {
+    "bytes": 827,
+    "fetched_at": "2026-11-28T02:01:58Z",
+    "kind": "paper",
+    "ref": "arXiv:2006.16236",
+    "source_id": "paper-04",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2006.16236"
+  },
+  {
+    "bytes": 799,
+    "fetched_at": "2026-11-28T02:02:02Z",
+    "kind": "paper",
+    "ref": "arXiv:2006.04768",
+    "source_id": "paper-05",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2006.04768"
+  },
+  {
+    "bytes": 1098,
+    "fetched_at": "2026-11-28T02:02:07Z",
+    "kind": "paper",
+    "ref": "arXiv:2007.14062",
+    "source_id": "paper-06",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2007.14062"
+  },
+  {
+    "bytes": 1400,
+    "fetched_at": "2026-11-28T02:02:10Z",
+    "kind": "video-subtitles",
+    "ref": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/fixtures/video-subtitles/sample-lecture.srt",
+    "source_id": "video-01",
+    "status": "ok",
+    "url": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/fixtures/video-subtitles/sample-lecture.srt"
+  },
+  {
+    "bytes": 0,
+    "error": "YouTube watch page returned HTTP 429",
+    "fetched_at": "2026-11-28T02:02:15Z",
+    "kind": "video",
+    "ref": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "source_id": "video-02",
+    "status": "failed",
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+  }
+]

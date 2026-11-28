@@ -1,0 +1,16 @@
+{
+  "calls_used": 17,
+  "cost_so_far_usd": 0.0,
+  "max_calls": 60,
+  "max_tokens": 120000,
+  "run_id": "b5-demo-run",
+  "sources_fetched": 7,
+  "sources_total": 8,
+  "started_at": "2026-11-28T02:01:45Z",
+  "status": "completed",
+  "step": "completed",
+  "step_index": 18,
+  "tokens_used": 18590,
+  "total_steps": 18,
+  "updated_at": "2026-11-28T02:02:23Z"
+}

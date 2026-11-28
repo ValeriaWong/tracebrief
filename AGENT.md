@@ -111,9 +111,11 @@ own env keys.
 `brief.py` is the CLI entry. `src/tracebrief/` holds the loop, tools,
 guardrails and trace code. `tests/` holds the self-eval harness and the
 Trap Pack classification (`tests/trap-classification.md`; the full Trap
-Pack run is B4). `fixtures/` holds the mock-mode inputs. `traces/` holds
-run outputs and is gitignored (one demo run's trace is committed as a
-sample at B5).
+Pack run is B4, the B5 re-run of four traps is `tests/trap-b5-rerun.md`).
+`fixtures/` holds the mock-mode inputs. `traces/` holds run outputs and
+is gitignored, except the B5 demo run's trace (`traces/b5-demo-run/`,
+force-added as the committed sample — secret-grepped clean before
+committing).
 
 ## Honesty rules (enforced in code, not in prompts)
 

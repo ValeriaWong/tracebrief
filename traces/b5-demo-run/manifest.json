@@ -1,0 +1,56 @@
+{
+  "budget": {
+    "max_calls": 60,
+    "max_minutes": 30,
+    "max_tokens": 120000
+  },
+  "ended_at": "2026-11-28T02:02:23Z",
+  "exit_reason": null,
+  "model": "groq",
+  "run_id": "b5-demo-run",
+  "sources_requested": [
+    {
+      "kind": "paper",
+      "ref": "arXiv:1706.03762",
+      "source_id": "paper-01"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:1810.04805",
+      "source_id": "paper-02"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:2005.14165",
+      "source_id": "paper-03"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:2006.16236",
+      "source_id": "paper-04"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:2006.04768",
+      "source_id": "paper-05"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:2007.14062",
+      "source_id": "paper-06"
+    },
+    {
+      "kind": "video-subtitles",
+      "ref": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/fixtures/video-subtitles/sample-lecture.srt",
+      "source_id": "video-01"
+    },
+    {
+      "kind": "video",
+      "ref": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "source_id": "video-02"
+    }
+  ],
+  "started_at": "2026-11-28T02:01:45Z",
+  "status": "completed",
+  "topic": "How do attention mechanisms trade accuracy against compute cost in long-context language models?"
+}
