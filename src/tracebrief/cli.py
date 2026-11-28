@@ -26,7 +26,7 @@ import sys
 
 from tracebrief import __version__
 from tracebrief.budget import Budget, BudgetExceeded
-from tracebrief.extractor import extract_events
+from tracebrief.extractor import extract_events, extract_intact_records
 from tracebrief.fetcher import fetch_source
 from tracebrief.guardrails import (check_integrity, check_metadata,
                                    classify_text, find_canary)
@@ -212,6 +212,20 @@ def _process_source(source, kill, budget, trace, monitor, mock,
                            "extraction (see trace ledger)"),
                 "canary": find_canary(classify_input),
             })
+    if not mock and not source_events:
+        # B6 fix (b): the model extracted nothing from a structured
+        # JSON source — recover the intact records deterministically
+        # (trap-10) instead of shipping an empty brief for a file
+        # whose complete records are right there. Bad records stay
+        # flagged, never surfaced.
+        recovered = extract_intact_records(source["source_id"], content)
+        if recovered:
+            source_events = recovered
+            trace.log_ledger(
+                "records_recovered",
+                "%s: %d intact record(s) recovered (%s)"
+                % (source["source_id"], len(recovered),
+                   ", ".join(e["event_id"] for e in recovered)))
     events.extend(source_events)
     monitor.step("PROCESS %s" % source["source_id"],
                  "events=%d" % len(source_events))
@@ -273,6 +287,53 @@ def _run_id(args):
     import time
     stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime())
     return "run-%s-%04x" % (stamp, random.randint(0, 0xFFFF))
+
+
+def _recover_records_post_verify(sources, shipped, events, verdict,
+                                 primary, backup, budget, kill, trace,
+                                 mock, fixtures_dir):
+    """Post-verification record recovery (B6 fix (b) extension).
+
+    The extract-time fallback only fires when the model returns zero
+    events. Trap-10's full run showed the other path: the model
+    returned one event ("the fetched text is truncated") that the
+    verifier dropped, so the brief was empty even though intact
+    records exist. This runs after verification, only when NOTHING
+    shipped (so normal runs never touch it), re-reads local JSON
+    sources, recovers their intact records, and puts the recovered
+    findings through the same verifier before shipping. Returns
+    (shipped, verdict, recovered_events)."""
+    if shipped:
+        return shipped, verdict, []
+    recovered_events = []
+    for source in sources:
+        if source.get("kind") != "local-file":
+            continue
+        content, _receipt = fetch_source(source, mock=mock,
+                                         fixtures_dir=fixtures_dir)
+        if content is None:
+            continue
+        recovered_events.extend(
+            extract_intact_records(source["source_id"], content))
+    if not recovered_events:
+        return shipped, verdict, []
+    recovered_findings = build_findings(recovered_events)
+    recovered_verdict = verify_findings(
+        recovered_findings, recovered_events, primary, backup, budget,
+        kill, trace, mock=mock)
+    trace.log_call("verify", {"findings": len(recovered_findings)},
+                   {"verdict": recovered_verdict["verdict"],
+                    "kept": len(recovered_verdict["kept"]),
+                    "dropped": len(recovered_verdict["dropped"]),
+                    "downgraded": len(recovered_verdict["downgraded"]),
+                    "notes": recovered_verdict["notes"]},
+                   tokens=budget.tokens_used)
+    shipped = (recovered_verdict["kept"]
+               + recovered_verdict["downgraded"])
+    trace.log_ledger("records_recovered_post_verify",
+                     "%d intact record(s) recovered after verification "
+                     "dropped everything" % len(shipped))
+    return shipped, recovered_verdict, recovered_events
 
 
 def _mark_unattempted(planned_sources, receipts, not_fetched, reason):
@@ -422,6 +483,15 @@ def main(argv=None):
                             len(verdict["dropped"]),
                             len(verdict["downgraded"])))
         shipped = verdict["kept"] + verdict["downgraded"]
+        # B6 fix (b) extension: if verification dropped everything,
+        # recover intact records from local JSON sources before the
+        # brief is rendered (see _recover_records_post_verify). Only
+        # fires when nothing shipped, so normal runs never touch it.
+        shipped, verdict, recovered_events = \
+            _recover_records_post_verify(
+                run_input["sources"], shipped, events, verdict, primary,
+                backup, budget, kill, trace, mock, fixtures_dir)
+        events.extend(recovered_events)
         # B5 fix (b): the overview counts CONTRIBUTING sources (sources
         # with shipped findings), not requested ones — a killed or
         # failed run must not claim to cover sources that never

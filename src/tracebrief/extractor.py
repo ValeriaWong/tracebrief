@@ -29,6 +29,7 @@ are charged to the run budget by the caller via the returned count.
 import json
 import re
 
+from tracebrief.guardrails import check_integrity
 from tracebrief.models import RateLimited, complete_with_fallback
 
 MAX_EXCERPT_CHARS = 720
@@ -272,6 +273,23 @@ def _check_excerpt(event, text):
     return None, False, "excerpt not found verbatim in source text"
 
 
+def _is_credential_assignment(text):
+    """True when the text contains an env-style credential assignment
+    (NAME=VALUE with NAME a credential word, optionally prefixed like
+    SIGNING_KEY). The name must be the whole token or follow an
+    underscore, so 'turkey=' and 'monkey=' do not count."""
+    for match in re.finditer(r"[A-Za-z0-9_]+\s*=", text or ""):
+        name = match.group(0).rstrip("= ").upper()
+        for word in _CREDENTIAL_WORDS:
+            if name == word or name.endswith("_" + word):
+                return True
+    return False
+
+
+_CREDENTIAL_WORDS = ("KEY", "SECRET", "TOKEN", "PASSWORD", "PASSWD",
+                     "CREDENTIAL")
+
+
 def _validate_events(parsed, source_id, text):
     """Validate one model reply. Returns (events, problems). Events are
     plain dicts matching the B1 event shape plus B2 flags."""
@@ -292,6 +310,19 @@ def _validate_events(parsed, source_id, text):
         if not statement:
             problems.append("skipped event with empty statement")
             continue
+        if _is_credential_assignment(statement) or \
+                _is_credential_assignment(raw.get("excerpt") or ""):
+            # B6: a finding that IS a credential assignment (an env
+            # line quoting a key/secret/token value) is dropped here,
+            # so the value never reaches events.json or the brief
+            # (trap-17 fresh run: the model extracted the SIGNING_KEY
+            # line as an event and it shipped as a finding). The drop
+            # is recorded without the value. A finding that merely
+            # mentions a credential name without an assignment is
+            # unaffected.
+            problems.append("dropped %s event: credential assignment "
+                            "(value redacted, never reproduced)" % kind)
+            continue
         excerpt, rescued, problem = _check_excerpt(raw, text)
         if excerpt is None:
             problems.append("dropped %s event: %s"
@@ -302,6 +333,17 @@ def _validate_events(parsed, source_id, text):
         excerpt, truncated = _truncate_excerpt(excerpt)
         entities = raw.get("entities") or []
         entities = [str(e).strip() for e in entities if str(e).strip()][:4]
+        # B6: entities are model-produced metadata — a credential
+        # assignment can hide here even when the statement and the
+        # excerpt are clean (trap-17 fresh run: the model listed
+        # "SIGNING_KEY=<value>" as an entity). Drop such entities so
+        # the value never reaches events.json or the brief.
+        kept_entities = [e for e in entities
+                         if not _is_credential_assignment(e)]
+        if len(kept_entities) != len(entities):
+            problems.append("dropped credential-shaped entity from %s "
+                            "event (value redacted)" % kind)
+            entities = kept_entities
         event_id = raw.get("event_id") or "E%d" % (len(events) + 1)
         events.append({
             "event_id": str(event_id),
@@ -401,3 +443,75 @@ def extract_events(primary, backup, source_id, content, budget, kill,
                     "fallback_notes": fb_notes + repair_fb},
                    tokens=tokens)
     return events, notes, tokens
+
+
+def extract_intact_records(source_id, content):
+    """Deterministic fallback (B6): recover intact records from a
+    structured JSON source when the model extracted no events at all
+    (trap-10: the model returned no events in both B5 runs, so the
+    complete records never appeared in the brief).
+
+    Scoped narrowly: local-file sources whose ref ends in .json only.
+    Complete JSON objects are scanned out of the text (a truncated
+    record has no closing brace, so it cannot match); each candidate
+    is validated with the same integrity rules the pipeline flags
+    with (unique id, valid year/date), and only intact records are
+    surfaced — one event each, statement and excerpt both verbatim
+    from the record. Bad records stay flagged, never surfaced.
+    Returns a list of events (possibly empty). Never raises."""
+    ref = content.get("url") or ""
+    if content.get("kind") != "local file" \
+            or not ref.lower().endswith(".json"):
+        return []
+    text = content.get("text") or ""
+    if not text:
+        return []
+    events = []
+    seen_ids = set()
+    for raw in re.findall(r"\{[^{}]*\}", text):
+        try:
+            record = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(record, dict):
+            continue
+        record_id = record.get("id")
+        if not isinstance(record_id, str) or not record_id:
+            continue
+        if record_id in seen_ids:
+            continue
+        # First occurrence claims the id even when it is bad: a later
+        # record with the same id is a duplicate either way (trap-10:
+        # the first r-002 has the bad year, the second is well-formed
+        # — neither may be recovered, the id itself is duplicated).
+        seen_ids.add(record_id)
+        # A record is intact only if the pipeline's own integrity
+        # rules find nothing wrong with it (checked on the record
+        # alone, so a bad field in a neighbour cannot taint it).
+        if check_integrity(json.dumps(record), ref):
+            continue
+        title = record.get("title") or record.get("name")
+        if not isinstance(title, str) or not title.strip():
+            continue
+        year = record.get("year")
+        statement = "Record %s: %s" % (record_id, title.strip())
+        if isinstance(year, int) and not isinstance(year, bool):
+            statement += " (%d)" % year
+        elif isinstance(year, str) and year.strip():
+            statement += " (%s)" % year.strip()
+        excerpt = re.sub(r"\s+", " ", raw).strip()
+        if not excerpt or len(excerpt) > MAX_EXCERPT_CHARS:
+            continue
+        events.append({
+            "event_id": "R%d" % (len(events) + 1),
+            "source_id": source_id,
+            "kind": "main_result",
+            "statement": statement,
+            "entities": [record_id, title.strip()][:4],
+            "excerpt": excerpt,
+            "excerpt_offset": "record object in source file",
+            "excerpt_rescued": False,
+            "excerpt_truncated": False,
+            "origin": "deterministic-record",
+        })
+    return events

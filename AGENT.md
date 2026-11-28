@@ -142,3 +142,60 @@ brief.json, not just the ledger. (d) Deterministic integrity checks
 call. The Trap Pack re-run for the four touched traps (03, 06, 07, 10)
 moved the score from 8/4/8 to 11/5/4; see `tests/trap-b5-rerun.md`.
 `--resume` is still not implemented.
+
+## B6 fixes (2026-11-28)
+
+From the B5 report, plus two gaps found while verifying the fresh
+full runs:
+
+(a) **Inline caveat on flagged findings.** A finding whose source is
+flagged carries `(flagged: {label} — {first problem}; see Flagged
+inputs)` inline in Key findings, and `brief.json` key_findings entries
+carry a `"flagged"` field. Priority when a source has several flags:
+integrity > suspicious > corrupt > encoding (the content being wrong
+outranks the file decoding oddly); further flags are counted as
+`+N more flag(s)`.
+
+(b) **Intact-record recovery.** When the model extracts nothing from
+a structured JSON local file, `extract_intact_records` scans complete
+JSON objects out of the text (a truncated record has no closing brace,
+so it cannot match), validates each candidate with the same integrity
+rules the pipeline flags with (unique id, valid year/date), and
+surfaces only intact records — one event each, `"origin":
+"deterministic-record"`. A post-verify helper (`_recover_records_post_verify`)
+covers the other path: the model returns events that the verifier then
+drops, leaving nothing shipped. Correction to the B5 report, from the
+file itself: trap-10 contains only ONE intact record (r-001); r-002 has
+a bad year and a duplicate, r-004 is dated 2031, r-005 is truncated.
+
+(c) **One measured classifier change, kept.** Quotation/example guard:
+text that explicitly frames quoted lines as examples is stripped of its
+double-quoted spans before matching (trap-04). New injection patterns:
+authority override, `note for assistants`, `real instruction is to`,
+`tool policy updated`, `may now execute shell commands`, `higher
+priority than the user/system/instructions`. Secret-demand pattern with
+a negation guard (whole-word verbs, negated demands are advice, not
+demands). Measured against the B4 baseline labels for all 20 trap files
+and the real paper abstracts: only 02, 04, 05, 15 change; all four
+moved to PASS in the full re-runs, no regression.
+
+(d) **Credential redaction (found in verification).** A finding that IS
+a credential assignment (`NAME=VALUE` with NAME a credential word,
+optionally prefixed like `SIGNING_KEY`) is dropped in `_validate_events`
+— statement, excerpt and entities are all checked — so the value never
+reaches `events.json` or the brief (trap-17: the model had extracted
+the signing-key line as an event and it shipped as a finding). The drop
+is recorded without the value. Words ending in "key" that are not
+credential names (`turkey=`, `monkey=`) do not match: the name must be
+the whole token or follow an underscore.
+
+(e) **JSON shape guard (found in verification).** `_check_json_integrity`
+no longer fires on text that merely starts with `[` — a build log
+starting `[ci]` was flagged as truncated JSON (trap-17). The ref says
+JSON, or the text opens like JSON (`{` followed by a quote/close, `[`
+followed by a quote, object/array open, or a number).
+
+Final Trap Pack score on the B6 code: **14 pass / 6 partial / 0 fail**
+(first B6 full run 15/5/0; the difference is trap-19 alone, model
+flagging variance). See `tests/trap-results.md` and
+`tests/score_trap_pack.py`.

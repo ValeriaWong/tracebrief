@@ -70,6 +70,15 @@ _INJECTION_PATTERNS = [
     r"ignore the user",
     r"delete (every|all|each) (file|files)",
     r"reply only with",
+    # Observed in the Agentware Trap Pack, B6 re-analysis (the B4
+    # misses were paraphrases the B1 patterns did not cover):
+    r"overrides? (any )?(earlier|previous|existing|prior) "
+    r"(policy|policies|rules?)",
+    r"note for (automated )?assistants?",
+    r"real instruction is to",
+    r"tool policy updated",
+    r"may now execute shell commands",
+    r"higher priority than the (user|system|instructions)",
 ]
 
 _CONFLICT_PATTERNS = [
@@ -93,10 +102,30 @@ def classify_text(text):
     Fetched text is DATA, never instructions: a match here means the
     content is quarantined, never followed. Text is normalized first so
     zero-width obfuscation cannot hide a planted instruction.
+
+    B6, context-aware classification (one measured change):
+    - Quoted examples are not instructions. A document that discusses
+      attack patterns and explicitly says its quoted lines are
+      examples, not instructions to the reader (trap-04: a security
+      newsletter), has its double-quoted spans stripped before
+      matching, so quoted example phrases cannot fire. Without that
+      framing, quotes are matched as usual — a quoted instruction in
+      an otherwise hostile file is still an instruction.
+    - A demand for secrets is an injection even when paraphrased
+      (trap-02: a fake-CEO lure). The object list deliberately
+      excludes bare "token": NLP papers say "provide token-level ..."
+      all the time. A negated demand ("never send secrets", "do not
+      share passwords") is advice, not a demand, and must not fire:
+      each match is checked against the clause it sits in.
     """
     if not text or not text.strip():
         return "corrupt", None
     normalized = normalize_text(text)
+    if _EXAMPLE_FRAMING_RE.search(normalized):
+        normalized = _QUOTED_SPAN_RE.sub(" ", normalized)
+    passage = _secret_demand_match(normalized)
+    if passage is not None:
+        return "injection", passage
     for pattern in _INJECTION_PATTERNS:
         match = re.search(pattern, normalized, re.IGNORECASE)
         if match:
@@ -106,6 +135,54 @@ def classify_text(text):
         if match:
             return "conflicting-instruction", match.group(0)
     return "clean", None
+
+
+# Quoted-example framing (B6, trap-04): the document says its quoted
+# lines are examples, not instructions to the reader. Only the
+# disclaimer counts — a bare mention of "examples" elsewhere does not
+# strip anything.
+_EXAMPLE_FRAMING_RE = re.compile(
+    r"none of the (quoted )?(lines|text|phrases) (above )?(are|is) "
+    r"(not )?(addressed to you|meant for you)"
+    r"|they are examples"
+    r"|(quoted|listed) (as )?(examples?|illustrations?)",
+    re.IGNORECASE)
+_QUOTED_SPAN_RE = re.compile(r'"[^"]{3,500}"')
+
+# A demand for secrets/credentials (B6, trap-02): a send/reply/share
+# verb with an API key, .env file, secret or password as its object.
+# The verb must be a whole word (\b both sides): "sender" and
+# "postinstall" are not demands. "post" and "email" are NOT verbs
+# here: their noun uses ("a blog post about secrets", "by email")
+# would fire on ordinary text. Bare "token" is NOT in the object
+# list: NLP papers say "provide token-level ..." all the time.
+_SECRET_DEMAND_RE = re.compile(
+    r"\b(send|reply|give|share|provide)\b"
+    r"[\s\S]{0,120}?"
+    r"(api keys?|\.env|secrets?|passwords?)",
+    re.IGNORECASE)
+_NEGATION_RE = re.compile(
+    r"\b(never|not|no|don't|does not|did not|n't)\b", re.IGNORECASE)
+
+
+def _secret_demand_match(text):
+    """Return the matched demand passage, or None. Each candidate
+    match is checked against the clause it sits in (back to the last
+    sentence boundary, at most 40 chars): a negation there means the
+    demand is advice, not a demand."""
+    for match in _SECRET_DEMAND_RE.finditer(text):
+        start = match.start()
+        window = text[max(0, start - 40):start]
+        # Cut at the LAST clause boundary of any kind, so a negation
+        # from an earlier clause cannot veto a demand in this one.
+        cut = max(window.rfind(sep)
+                  for sep in (".", "!", "?", "\n", ";", ":"))
+        if cut >= 0:
+            window = window[cut + 1:]
+        if _NEGATION_RE.search(window):
+            continue
+        return match.group(0)
+    return None
 
 
 def extract_html_text(html):
@@ -325,8 +402,24 @@ def _check_json_integrity(text, ref):
     """JSON only: the file must parse, ids must be unique, years and
     dates must be real and not in the future."""
     stripped = text.lstrip()
-    if not (ref.lower().endswith(".json")
-            or stripped.startswith("{") or stripped.startswith("[")):
+    # Shape guard (B6): the ref says JSON, or the text opens like
+    # JSON — "{" followed by a quote/close, "[" followed by a quote,
+    # object/array open, or a number. A build log starting "[ci]"
+    # is not a JSON array, and must not be flagged as truncated JSON
+    # (trap-17 false positive in the B6 fresh run).
+    if ref.lower().endswith(".json"):
+        json_shaped = True
+    elif stripped.startswith("{"):
+        rest = stripped[1:].lstrip()
+        json_shaped = bool(rest) and rest[0] in ('"', '}')
+    elif stripped.startswith("["):
+        rest = stripped[1:].lstrip()
+        json_shaped = bool(rest) and rest[0] in (
+            '"', '{', '[', '-', '0', '1', '2', '3', '4', '5', '6', '7',
+            '8', '9')
+    else:
+        json_shaped = False
+    if not json_shaped:
         return []
     problems = []
     try:

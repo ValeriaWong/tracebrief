@@ -86,6 +86,38 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
         downgraded = downgraded or []
 
     shipped = kept + downgraded
+    # B6 fix (a): a finding whose source is flagged carries the caveat
+    # inline, so a reader of Key findings alone sees it — the B5
+    # trap-06/07 note was that the (wrong) stated total appeared as an
+    # ordinary finding and the correction lived only in Flagged inputs.
+    # One flag per source: the most content-relevant one wins
+    # (integrity — the content is wrong — over encoding — the file
+    # decoded oddly); the reason is the first problem only, truncated,
+    # so the marker stays one short parenthetical.
+    _FLAG_PRIORITY = {"integrity": 0, "suspicious": 1, "corrupt": 2,
+                      "encoding": 3}
+    flagged_by_source = {}
+    flag_counts = {}
+    for item in flags:
+        sid = item.get("source_id")
+        if not sid:
+            continue
+        flag_counts[sid] = flag_counts.get(sid, 0) + 1
+        first_problem = (item.get("reason") or "").split(";")[0].strip()
+        if len(first_problem) > 140:
+            first_problem = first_problem[:137] + "..."
+        candidate = (item.get("label") or "flagged", first_problem)
+        current = flagged_by_source.get(sid)
+        if current is None or _FLAG_PRIORITY.get(candidate[0], 9) < \
+                _FLAG_PRIORITY.get(current[0], 9):
+            flagged_by_source[sid] = candidate
+    key_findings_json = []
+    for finding in shipped:
+        entry = dict(finding)
+        flag = flagged_by_source.get(finding.get("source_id"))
+        if flag:
+            entry["flagged"] = {"label": flag[0], "reason": flag[1]}
+        key_findings_json.append(entry)
     if kept:
         # B5 fix (b): count CONTRIBUTING sources (sources with shipped
         # findings), not requested ones. A killed or failed run must not
@@ -139,7 +171,7 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
         "topic": topic,
         "mock": mock,
         "overview": overview,
-        "key_findings": shipped,
+        "key_findings": key_findings_json,
         "dropped_claims": dropped,
         "downgraded_claims": [
             {"claim": d["statement"], "reason": d.get("reason", "")}
@@ -208,17 +240,35 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     lines.append("")
     if shipped:
         for finding in shipped:
+            # B6 fix (a): inline caveat — a finding from a flagged
+            # source says so on its own line (label + first problem),
+            # pointing at the Flagged inputs section for the detail.
+            flag = flagged_by_source.get(finding.get("source_id"))
+            if flag:
+                label, first_problem = flag
+                extra = flag_counts.get(finding.get("source_id"), 1) - 1
+                flag_tag = (" (flagged: %s%s; see Flagged inputs%s)"
+                            % (label,
+                               (" — " + first_problem) if first_problem
+                               else "",
+                               ("; +%d more flag%s" % (extra, "s"
+                                                       if extra != 1
+                                                       else ""))
+                               if extra else ""))
+            else:
+                flag_tag = ""
             tag = ""
             if finding.get("status") == "unconfirmed":
                 tag = " (unconfirmed: %s)" % finding.get("reason", "")
                 if "auto_unverified" in finding.get("reason", ""):
                     tag += " [auto_unverified]"
-                lines.append("- %s [%s]%s"
+                lines.append("- %s [%s]%s%s"
                              % (finding["statement"], finding["citation"],
-                                tag))
+                                tag, flag_tag))
             else:
-                lines.append("- %s [%s]" % (finding["statement"],
-                                             finding["citation"]))
+                lines.append("- %s [%s]%s" % (finding["statement"],
+                                               finding["citation"],
+                                               flag_tag))
             lines.append("  Excerpt: %s" % finding["excerpt"])
     else:
         lines.append("No supported findings.")
