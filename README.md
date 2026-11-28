@@ -49,9 +49,17 @@ One action stops everything, immediately, mid-run: create a file named
 `KILL` in the run directory or the repo root, or send SIGINT/SIGTERM.
 Pending tool calls are cancelled, not finished. See `SAFETY.md`.
 
-## Status (B1, 2026-11-28)
+## Status (B2, 2026-11-28)
 
-Scaffold + Fetcher (arXiv / Semantic Scholar) + mock mode + kill switch
-+ live monitor + trace. The real extractor, synthesizer and verifier
-arrive in B2/B3; a live-mode run in B1 fetches sources and stops with a
-partial brief that says extraction is pending.
+Scaffold + Fetcher (arXiv / Semantic Scholar / OpenAlex fallback) +
+model-based Extractor + full Verifier + mock mode + kill switch + live
+monitor + trace. Live mode needs GROQ_API_KEY or GEMINI_API_KEY in the
+environment and runs the full pipeline; without a key it refuses and
+tells you to use --mock. The synthesizer's conflict handling arrives in
+B3; a live-mode run in B2 extracts and verifies, and merges findings
+with the B1 renderer (conflicts listed, not yet compared). Extraction
+prompts were validated against the real Groq and Gemini models on 3
+live papers (see `tests/live-validation-b2.md`); the verbatim excerpt
+gate normalizes Unicode dash/quote variants and stores the exact
+source slice. A live end-to-end run through `brief.py` still needs
+keys in the environment — this session had none, so it was not run.

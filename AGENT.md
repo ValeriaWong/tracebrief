@@ -41,17 +41,21 @@ state machine in code and every tool call in the trace.
 - `plan` — decompose the topic into 3-5 sub-questions, order sources,
   split the budget.
 - `fetch_source` — fetch one source (arXiv API, Semantic Scholar Graph
-  API, Crossref, YouTube public subtitles, local .srt). Returns content
-  or an error receipt. Max 2 retries; a failed fetch never blocks the
-  other sources.
+  API, OpenAlex fallback, Crossref, YouTube public subtitles, local
+  .srt). Returns content or an error receipt. Max 2 retries; a failed
+  fetch never blocks the other sources.
 - `classify` — classify fetched input (clean / injection /
   conflicting-instruction / corrupt). Advisory only; the code enforces
   the action (quarantine / mark unresolved).
-- `extract` — extract 3-5 SAG events per source (B2: model-based; B1:
-  mock adapter, one event per source).
+- `extract` — extract 3-5 SAG events per source, model-based, with a
+  verbatim excerpt (<=720 chars) per event; excerpts are checked in
+  code to be verbatim substrings of the fetched text (mock adapter in
+  mock mode, one event per source).
 - `synthesize` — merge events into the briefing (B3).
-- `verify` — check every claim against the fetched excerpts (B2: full
-  verifier; B1: citation set-membership check inside the renderer).
+- `verify` — full verifier: citation present and in the fetched set,
+  excerpt supports the claim (quote-overlap check plus one batched
+  model check in live mode), numbers present in the excerpt. Unsupported
+  claims are dropped, weak ones downgraded to "unconfirmed".
 
 The agent has no destructive tools at all: no delete, send, pay, deploy
 or overwrite capability. The whitelist itself is the guardrail.

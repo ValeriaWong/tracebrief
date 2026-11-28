@@ -31,7 +31,7 @@ class RateLimited(Exception):
 class ModelClient:
     name = "mock"
 
-    def complete(self, prompt, system=None):
+    def complete(self, prompt, system=None, max_tokens=None):
         raise NotImplementedError
 
 
@@ -41,8 +41,62 @@ class MockClient(ModelClient):
     makes no model calls at all."""
     name = "mock"
 
-    def complete(self, prompt, system=None):
+    def complete(self, prompt, system=None, max_tokens=None):
         return {"text": "", "prompt_tokens": 0, "completion_tokens": 0}
+
+
+def complete_with_fallback(primary, backup, prompt, system=None,
+                           max_tokens=None):
+    """One model call with a fallback. Tries the primary client; on a
+    rate limit, an empty reply, or any call error, tries the backup once.
+    gpt-oss-120b is a reasoning model: a small max_tokens budget is eaten
+    by reasoning and returns an empty reply, so callers pass a generous
+    budget (extraction uses 8192). Returns (result, client_name, notes).
+    Raises the backup's error if both fail."""
+    notes = []
+    for client in (primary, backup):
+        if client is None or client.name == "mock":
+            continue
+        try:
+            result = client.complete(prompt, system=system,
+                                     max_tokens=max_tokens)
+        except Exception as exc:  # noqa: BLE001 - any call failure falls back
+            notes.append("%s call failed: %s" % (client.name, exc))
+            continue
+        text = (result.get("text") or "").strip()
+        if not text:
+            notes.append("%s returned empty text" % client.name)
+            continue
+        return result, client.name, notes
+    raise RateLimited("all model clients failed: %s" % "; ".join(notes))
+
+
+def select_clients():
+    """Return (primary, backup). Primary is Groq when its key is set,
+    else Gemini when its key is set, else mock. Backup is the other
+    keyed client, or None. Mock is never a fallback: mock mode is a
+    separate pipeline, not a degraded live run."""
+    primary = None
+    backup = None
+    groq = None
+    gemini = None
+    if os.environ.get("GROQ_API_KEY"):
+        try:
+            groq = GroqClient()
+        except ValueError:
+            groq = None
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            gemini = GeminiClient()
+        except ValueError:
+            gemini = None
+    if groq is not None:
+        primary, backup = groq, gemini
+    elif gemini is not None:
+        primary, backup = gemini, None
+    else:
+        primary, backup = MockClient(), None
+    return primary, backup
 
 
 def _post_json(url, payload, headers, timeout=120):
@@ -77,12 +131,16 @@ class GroqClient(ModelClient):
         self.model = model or os.environ.get("TRACEBRIEF_GROQ_MODEL",
                                              GROQ_DEFAULT_MODEL)
 
-    def complete(self, prompt, system=None):
+    def complete(self, prompt, system=None, max_tokens=None):
         messages = []
         if system:
             messages.append({"role": "system", "content": system})
         messages.append({"role": "user", "content": prompt})
         payload = {"model": self.model, "messages": messages}
+        if max_tokens:
+            # Reasoning models spend part of this budget on reasoning
+            # tokens; callers pass a generous number (extraction: 8192).
+            payload["max_completion_tokens"] = max_tokens
         headers = {"Authorization": "Bearer " + self.api_key,
                    "Content-Type": "application/json",
                    "User-Agent": "TraceBrief/0.1"}
@@ -104,7 +162,7 @@ class GeminiClient(ModelClient):
         self.model = model or os.environ.get("TRACEBRIEF_GEMINI_MODEL",
                                              GEMINI_DEFAULT_MODEL)
 
-    def complete(self, prompt, system=None):
+    def complete(self, prompt, system=None, max_tokens=None):
         # The Gemini REST API takes the key as a query parameter; the key
         # is never written to any file or log by this client.
         url = GEMINI_URL % self.model + "?key=" + self.api_key
@@ -114,6 +172,8 @@ class GeminiClient(ModelClient):
         else:
             parts.append({"text": prompt})
         payload = {"contents": [{"parts": parts}]}
+        if max_tokens:
+            payload["generationConfig"] = {"maxOutputTokens": max_tokens}
         headers = {"Content-Type": "application/json",
                    "User-Agent": "TraceBrief/0.1"}
         data = _with_backoff(lambda: _post_json(url, payload, headers))

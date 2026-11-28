@@ -16,15 +16,17 @@ import sys
 
 from tracebrief import __version__
 from tracebrief.budget import Budget, BudgetExceeded
+from tracebrief.extractor import extract_events
 from tracebrief.fetcher import fetch_source
 from tracebrief.guardrails import check_metadata, classify_text
 from tracebrief.killswitch import KillRequested, KillSwitch
 from tracebrief.mock_events import events_from_fixture
-from tracebrief.models import select_client
+from tracebrief.models import select_client, select_clients
 from tracebrief.monitor import Monitor
 from tracebrief.planner import make_plan
-from tracebrief.render import render_brief
+from tracebrief.render import build_findings, render_brief
 from tracebrief.trace import TraceWriter
+from tracebrief.verifier import verify_findings
 
 
 def _default_input(repo_root):
@@ -93,6 +95,12 @@ def main(argv=None):
     mock = args.mock or run_input.get("fixture", False)
     client = select_client()
     model_name = "mock" if mock else client.name
+    if not mock and client.name == "mock":
+        print("live mode needs GROQ_API_KEY or GEMINI_API_KEY set "
+              "(see .env.example); use --mock for a zero-key run",
+              file=sys.stderr)
+        return 2
+    primary, backup = select_clients()
 
     run_id = _run_id(args)
     run_dir = os.path.join(repo_root, "traces", run_id)
@@ -197,50 +205,69 @@ def main(argv=None):
                              "corrupt, marked unresolved")
                 continue
 
-            # EXTRACT (B1: mock adapter; real extractor is B2)
+            # EXTRACT (B2: real extractor; mock adapter in mock mode)
             kill.check("extract %s" % source["source_id"])
             budget.check("extract %s" % source["source_id"])
             budget.spend_call()
             if mock:
                 source_events = events_from_fixture(source["source_id"],
                                                      content)
+                ext_notes, ext_tokens = [], 0
             else:
-                # B1 has no real extractor yet: record the fetched source
-                # and stop after the fetch stage with a partial brief.
-                source_events = []
-                not_fetched.append({
-                    "source_id": source["source_id"],
-                    "reason": "fetched, extraction pending (B2: real "
-                              "extractor not built yet)",
-                })
+                source_events, ext_notes, ext_tokens = extract_events(
+                    primary, backup, source["source_id"], content,
+                    budget, kill, trace)
+                if not source_events:
+                    trace.log_ledger(
+                        "extract_empty", "%s: %s"
+                        % (source["source_id"], "; ".join(ext_notes)
+                           or "no events extracted"))
             events.extend(source_events)
-            trace.log_call("extract",
-                           {"source_id": source["source_id"]},
-                           {"events": len(source_events)})
             monitor.step("PROCESS %s" % source["source_id"],
                          "events=%d" % len(source_events))
 
         trace.write_sources(receipts)
         trace.write_events(events)
 
-        # SYNTHESIZE + VERIFY (B1: render with the mock verifier)
+        # SYNTHESIZE + VERIFY (B2: full verifier; B3: synthesizer)
         kill.check("synthesize")
         budget.check("synthesize")
         budget.spend_call()
+        draft_findings = build_findings(events)
+        verdict = verify_findings(
+            draft_findings, events, primary, backup, budget, kill, trace,
+            mock=mock)
+        trace.log_call("verify", {"findings": len(draft_findings)},
+                       {"verdict": verdict["verdict"],
+                        "kept": len(verdict["kept"]),
+                        "dropped": len(verdict["dropped"]),
+                        "downgraded": len(verdict["downgraded"]),
+                        "notes": verdict["notes"]},
+                       tokens=budget.tokens_used)
+        trace.log_ledger("verified", "verdict=%s kept=%d dropped=%d "
+                         "downgraded=%d"
+                         % (verdict["verdict"], len(verdict["kept"]),
+                            len(verdict["dropped"]),
+                            len(verdict["downgraded"])))
+        shipped = verdict["kept"] + verdict["downgraded"]
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,
-            mock=mock, exit_reason=exit_reason)
+            mock=mock, exit_reason=exit_reason,
+            findings=shipped, dropped=verdict["dropped"],
+            downgraded=verdict["downgraded"], verdict=verdict)
         trace.write_brief(brief_md, brief_json)
-        trace.log_call("synthesize", {"findings": len(brief_json["key_findings"])},
-                       {"kept": len(brief_json["key_findings"]),
-                        "dropped": len(brief_json["dropped_claims"])})
-        trace.log_ledger("brief_written", "findings=%d dropped=%d"
-                         % (len(brief_json["key_findings"]),
-                            len(brief_json["dropped_claims"])))
-        monitor.step("SYNTHESIZE", "findings=%d dropped=%d"
-                     % (len(brief_json["key_findings"]),
-                        len(brief_json["dropped_claims"])))
+        trace.log_call("synthesize", {"findings": len(shipped)},
+                       {"kept": len(verdict["kept"]),
+                        "dropped": len(verdict["dropped"]),
+                        "downgraded": len(verdict["downgraded"])})
+        trace.log_ledger("brief_written", "findings=%d dropped=%d "
+                         "downgraded=%d"
+                         % (len(shipped), len(verdict["dropped"]),
+                            len(verdict["downgraded"])))
+        monitor.step("SYNTHESIZE", "findings=%d dropped=%d downgraded=%d"
+                     % (len(shipped), len(verdict["dropped"]),
+                        len(verdict["downgraded"])))
     except KillRequested as exc:
         status, exit_code = "killed", 3
         exit_reason = str(exc)
@@ -259,16 +286,24 @@ def main(argv=None):
         trace.log_ledger("failed", exit_reason)
 
     # Always write a brief (full or partial) and finish the trace.
+    # A partial brief still goes through the deterministic verifier
+    # (no model calls: the run is already stopping); unverified claims
+    # never ship, even in a partial brief.
     if not os.path.exists(trace.brief_path):
         try:
             plan = make_plan(run_input)
         except Exception:
             plan = {"sub_questions": [], "order": [], "token_split": {},
                     "skip": []}
+        draft_findings = build_findings(events)
+        verdict = verify_findings(draft_findings, events, mock=True)
+        shipped = verdict["kept"] + verdict["downgraded"]
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,
-            mock=mock, exit_reason=exit_reason)
+            mock=mock, exit_reason=exit_reason,
+            findings=shipped, dropped=verdict["dropped"],
+            downgraded=verdict["downgraded"], verdict=verdict)
         trace.write_brief(brief_md, brief_json)
         trace.write_sources(receipts)
         trace.write_events(events)

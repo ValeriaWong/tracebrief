@@ -6,9 +6,10 @@ retried more than twice; polite pools are respected (arXiv: 1 request per
 3 seconds).
 
 Sources supported in B1:
-- paper with ref "arXiv:<id>": arXiv API first, Semantic Scholar fallback.
+- paper with ref "arXiv:<id>": arXiv API first, Semantic Scholar
+  fallback, OpenAlex third (B2: S2 anonymous returns 429 on shared IP).
 - paper with ref "DOI:<doi>": Crossref for metadata, Semantic Scholar
-  for the abstract.
+  for the abstract, OpenAlex third.
 - video with a local .srt path (mock fixture or user-supplied subtitles).
 - mock mode: fixture files only, no network at all.
 
@@ -30,6 +31,7 @@ USER_AGENT = "TraceBrief/0.1 (Agentware hackathon research agent; contact: trace
 ARXIV_API = "https://export.arxiv.org/api/query"
 S2_API = "https://api.semanticscholar.org/graph/v1/paper"
 CROSSREF_API = "https://api.crossref.org/works"
+OPENALEX_API = "https://api.openalex.org/works"
 
 _last_arxiv_call = 0.0
 
@@ -90,6 +92,62 @@ def _s2_fetch(identifier):
         "year": data.get("year"),
         "text": data.get("abstract") or "",
         "url": data.get("url") or "",
+    }
+
+
+def _openalex_reconstruct(inverted):
+    """Rebuild an abstract from OpenAlex's inverted index
+    (word -> [positions]). Returns "" when there is no abstract."""
+    if not inverted:
+        return ""
+    placed = []
+    for word, positions in inverted.items():
+        for pos in positions:
+            placed.append((pos, word))
+    placed.sort()
+    return " ".join(word for _, word in placed)
+
+
+def _openalex_fetch(identifier):
+    """OpenAlex by arXiv id or DOI. Third fallback in the fetch chain
+    (arXiv -> Semantic Scholar -> OpenAlex), added in B2 because the
+    Semantic Scholar anonymous endpoint returns 429 from this VM's
+    shared IP. Retries 429s internally (up to 3 attempts) instead of
+    bouncing the whole chain. No key, no registration."""
+    if identifier.startswith("arXiv:"):
+        path = "arxiv:" + identifier[len("arXiv:"):]
+    elif identifier.upper().startswith("DOI:"):
+        path = "doi:" + identifier[len("DOI:"):]
+    else:
+        path = identifier
+    url = "%s/%s" % (OPENALEX_API, urllib.parse.quote(path, safe=":/"))
+    last_error = None
+    for attempt in range(3):
+        try:
+            raw = _http_get(url)
+            break
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code == 429 and attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+    else:
+        raise last_error
+    data = json.loads(raw.decode("utf-8"))
+    authors = []
+    for a in data.get("authorships", []):
+        name = (a.get("author") or {}).get("display_name")
+        if name:
+            authors.append(name)
+    loc = data.get("primary_location") or {}
+    return {
+        "title": data.get("title"),
+        "authors": authors,
+        "year": data.get("publication_year"),
+        "text": _openalex_reconstruct(data.get("abstract_inverted_index")),
+        "url": (loc.get("landing_page_url") or data.get("doi")
+                or data.get("id") or ""),
     }
 
 
@@ -178,7 +236,11 @@ def fetch_source(source, mock=False, fixtures_dir=None):
                     content = _arxiv_fetch(arxiv_id)
                 except Exception as exc:  # arXiv down or empty: S2 fallback
                     last_error = "arXiv: %s" % exc
-                    content = _s2_fetch(ref)
+                    try:
+                        content = _s2_fetch(ref)
+                    except Exception as exc2:  # S2 429 on shared IP: OpenAlex
+                        last_error = "%s; S2: %s" % (last_error, exc2)
+                        content = _openalex_fetch(ref)
                 return content, _receipt(source, "ok", content["url"],
                                          len(content.get("text", "")))
             if kind == "paper" and ref.upper().startswith("DOI:"):
@@ -189,7 +251,11 @@ def fetch_source(source, mock=False, fixtures_dir=None):
                         content = _crossref_fetch(doi)
                 except Exception as exc:
                     last_error = "S2: %s" % exc
-                    content = _crossref_fetch(doi)
+                    try:
+                        content = _crossref_fetch(doi)
+                    except Exception as exc2:
+                        last_error = "%s; Crossref: %s" % (last_error, exc2)
+                        content = _openalex_fetch(ref)
                 return content, _receipt(source, "ok", content["url"],
                                          len(content.get("text", "")))
             if kind in ("video-subtitles", "video") and ref.endswith(".srt"):
