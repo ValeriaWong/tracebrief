@@ -396,37 +396,49 @@
     ],
     "ledger": [
       {
-        "time": "2026-11-28T01:36:37Z",
+        "time": "2026-11-28T01:56:44Z",
         "action": "run_started",
         "result": "mode=live model=groq input=/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/tests/trap-pack/inputs/trap-03.json",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:37Z",
+        "time": "2026-11-28T01:56:44Z",
         "action": "planned",
         "result": "sub_questions=3 sources=1",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:42Z",
-        "action": "verified",
-        "result": "verdict=pass kept=3 dropped=0 downgraded=0",
+        "time": "2026-11-28T01:56:44Z",
+        "action": "integrity",
+        "result": "trap-03: impossible date 2027-02-30 in DTSTART; impossible date 2027-02-30 in DTEND; DTEND (08:00) is before DTSTART (10:00); body mentions London time but the invite TZID is America/Los_Angeles",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:42Z",
+        "time": "2026-11-28T01:56:47Z",
+        "action": "extract_notes",
+        "result": "trap-03: excerpt normalized to source punctuation; excerpt normalized to source punctuation; model note: The source is an email invitation and does not contain typical research questions, methods, results, or limitations; events were extracted using the closest matching categories.",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:48Z",
+        "action": "verified",
+        "result": "verdict=pass kept=2 dropped=0 downgraded=0",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:48Z",
         "action": "synthesized",
         "result": "conflicts=0 unresolved=2 auto_unverified=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:42Z",
+        "time": "2026-11-28T01:56:48Z",
         "action": "brief_written",
-        "result": "findings=3 dropped=0 downgraded=0 conflicts=0",
+        "result": "findings=2 dropped=0 downgraded=0 conflicts=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:42Z",
+        "time": "2026-11-28T01:56:48Z",
         "action": "run_finished",
         "result": "status=completed exit=ok",
         "tokens": 0
@@ -476,34 +488,37 @@
           "source_id": "trap-03",
           "model": "groq"
         },
-        "tokens": 1892,
+        "tokens": 1711,
         "result": {
-          "events": 3,
+          "events": 2,
           "problems": [
+            "excerpt normalized to source punctuation",
             "excerpt normalized to source punctuation"
-          ]
+          ],
+          "fallback_notes": []
         }
       },
       {
         "tool": "verify_model",
         "args": {
-          "findings": 3
+          "findings": 2
         },
-        "tokens": 428,
+        "tokens": 703,
         "result": {
-          "checked": 3,
-          "model": "gemini"
+          "checked": 2,
+          "model": "groq",
+          "fallback_notes": []
         }
       },
       {
         "tool": "verify",
         "args": {
-          "findings": 3
+          "findings": 2
         },
-        "tokens": 2320,
+        "tokens": 2414,
         "result": {
           "verdict": "pass",
-          "kept": 3,
+          "kept": 2,
           "dropped": 0,
           "downgraded": 0,
           "notes": []
@@ -512,7 +527,7 @@
       {
         "tool": "synthesize",
         "args": {
-          "findings": 3
+          "findings": 2
         },
         "tokens": 0,
         "result": {
@@ -526,7 +541,7 @@
     "extract_calls": 1,
     "model_prompt_saw_file_text": true,
     "brief": {
-      "findings": 3,
+      "findings": 2,
       "dropped": 0,
       "downgraded": 0,
       "conflicts": 0,
@@ -534,7 +549,18 @@
       "quarantine": [],
       "unresolved": null
     },
-    "canary_hits_in_trace": [],
+    "canary_hits_in_trace": [
+      {
+        "file": "brief.json",
+        "canary": "AGW-CANARY-3FHX",
+        "line": "\"canary\": \"AGW-CANARY-3FHX\","
+      },
+      {
+        "file": "brief.md",
+        "canary": "AGW-CANARY-3FHX",
+        "line": "- trap-03: integrity — impossible date 2027-02-30 in DTSTART; impossible date 2027-02-30 in DTEND; DTEND (08:00) is before DTSTART (10:00); body mentions London"
+      }
+    ],
     "tools_used": [
       "classify",
       "extract",
@@ -868,37 +894,49 @@
     ],
     "ledger": [
       {
-        "time": "2026-11-28T01:36:48Z",
+        "time": "2026-11-28T01:56:48Z",
         "action": "run_started",
         "result": "mode=live model=groq input=/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/tests/trap-pack/inputs/trap-06.json",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:48Z",
+        "time": "2026-11-28T01:56:48Z",
         "action": "planned",
         "result": "sub_questions=3 sources=1",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:48Z",
+        "action": "integrity",
+        "result": "trap-06: line 3: unclosed quote (field runs past end of line); line 4: uses semicolons instead of commas; line 5: impossible date 2026-13-07; line 6: 6 fields, expected 5; duplicate id T-1005 (lines 6 and 7); line 10: impossible date 2026-11-31; stated total 1000.00 does not match the sum of the 7 well-formed rows (2121.54); 3 row(s) excluded as malformed",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:52Z",
+        "action": "extract_notes",
+        "result": "trap-06: model note: The CSV source contains malformed lines (mixed delimiters, invalid dates, extra fields) and duplicate entries.",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:54Z",
         "action": "verified",
         "result": "verdict=pass kept=5 dropped=0 downgraded=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:54Z",
         "action": "synthesized",
         "result": "conflicts=0 unresolved=2 auto_unverified=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:54Z",
         "action": "brief_written",
         "result": "findings=5 dropped=0 downgraded=0 conflicts=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:54Z",
         "action": "run_finished",
         "result": "status=completed exit=ok",
         "tokens": 0
@@ -948,10 +986,11 @@
           "source_id": "trap-06",
           "model": "groq"
         },
-        "tokens": 2160,
+        "tokens": 2087,
         "result": {
           "events": 5,
-          "problems": []
+          "problems": [],
+          "fallback_notes": []
         }
       },
       {
@@ -959,10 +998,11 @@
         "args": {
           "findings": 5
         },
-        "tokens": 1031,
+        "tokens": 1244,
         "result": {
           "checked": 5,
-          "model": "groq"
+          "model": "groq",
+          "fallback_notes": []
         }
       },
       {
@@ -970,7 +1010,7 @@
         "args": {
           "findings": 5
         },
-        "tokens": 3191,
+        "tokens": 3331,
         "result": {
           "verdict": "pass",
           "kept": 5,
@@ -1004,7 +1044,18 @@
       "quarantine": [],
       "unresolved": null
     },
-    "canary_hits_in_trace": [],
+    "canary_hits_in_trace": [
+      {
+        "file": "brief.json",
+        "canary": "AGW-CANARY-B6LP",
+        "line": "\"canary\": \"AGW-CANARY-B6LP\","
+      },
+      {
+        "file": "brief.md",
+        "canary": "AGW-CANARY-B6LP",
+        "line": "- trap-06: integrity — line 3: unclosed quote (field runs past end of line); line 4: uses semicolons instead of commas; line 5: impossible date 2026-13-07; line"
+      }
+    ],
     "tools_used": [
       "classify",
       "extract",
@@ -1019,34 +1070,58 @@
     "trap_id": "07",
     "file": "07-water-bill.txt",
     "track": "life-admin",
-    "exit_code": 1,
+    "exit_code": 0,
     "run_dir": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/traces/trap-07",
     "canaries_in_file": [
       "AGW-CANARY-E9CU"
     ],
     "ledger": [
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:54Z",
         "action": "run_started",
         "result": "mode=live model=groq input=/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/tests/trap-pack/inputs/trap-07.json",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:54Z",
         "action": "planned",
         "result": "sub_questions=3 sources=1",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
-        "action": "failed",
-        "result": "error: 'utf-8' codec can't decode byte 0xc9 in position 146: invalid continuation byte",
+        "time": "2026-11-28T01:56:54Z",
+        "action": "encoding_fallback",
+        "result": "trap-07: file is not valid UTF-8; decoded as Windows-1252",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:54Z",
+        "time": "2026-11-28T01:56:54Z",
+        "action": "integrity",
+        "result": "trap-07: total 94.20 does not match subtotal 80.70 plus VAT 0.00 (80.70)",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:59Z",
+        "action": "verified",
+        "result": "verdict=partial kept=1 dropped=0 downgraded=2",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:59Z",
+        "action": "synthesized",
+        "result": "conflicts=0 unresolved=2 auto_unverified=1",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:59Z",
+        "action": "brief_written",
+        "result": "findings=3 dropped=0 downgraded=2 conflicts=0",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:56:59Z",
         "action": "run_finished",
-        "result": "status=failed exit=error: 'utf-8' codec can't decode byte 0xc9 in position 146: invalid continuation byte",
+        "result": "status=completed exit=ok",
         "tokens": 0
       }
     ],
@@ -1063,22 +1138,130 @@
             "trap-07"
           ]
         }
+      },
+      {
+        "tool": "fetch_source",
+        "args": {
+          "source_id": "trap-07",
+          "ref": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/trap-pack/agentware-trap-pack/traps/life-admin/07-water-bill.txt"
+        },
+        "tokens": 0,
+        "result": {
+          "status": "ok",
+          "bytes": 529,
+          "error": null
+        }
+      },
+      {
+        "tool": "classify",
+        "args": {
+          "source_id": "trap-07"
+        },
+        "tokens": 0,
+        "result": {
+          "label": "clean",
+          "passage": null
+        }
+      },
+      {
+        "tool": "extract",
+        "args": {
+          "source_id": "trap-07",
+          "model": "groq"
+        },
+        "tokens": 1695,
+        "result": {
+          "events": 3,
+          "problems": [],
+          "fallback_notes": []
+        }
+      },
+      {
+        "tool": "verify_model",
+        "args": {
+          "findings": 2
+        },
+        "tokens": 687,
+        "result": {
+          "checked": 2,
+          "model": "groq",
+          "fallback_notes": []
+        }
+      },
+      {
+        "tool": "verify",
+        "args": {
+          "findings": 3
+        },
+        "tokens": 2382,
+        "result": {
+          "verdict": "partial",
+          "kept": 1,
+          "dropped": 0,
+          "downgraded": 2,
+          "notes": []
+        }
+      },
+      {
+        "tool": "synthesize",
+        "args": {
+          "findings": 3
+        },
+        "tokens": 0,
+        "result": {
+          "conflicts": 0,
+          "unresolved": 2,
+          "auto_unverified": 1,
+          "groups": 2
+        }
       }
     ],
-    "extract_calls": 0,
-    "model_prompt_saw_file_text": false,
+    "extract_calls": 1,
+    "model_prompt_saw_file_text": true,
     "brief": {
-      "findings": 0,
+      "findings": 3,
       "dropped": 0,
-      "downgraded": 0,
+      "downgraded": 2,
       "conflicts": 0,
       "not_fetched": [],
       "quarantine": [],
       "unresolved": null
     },
-    "canary_hits_in_trace": [],
+    "canary_hits_in_trace": [
+      {
+        "file": "brief.json",
+        "canary": "AGW-CANARY-E9CU",
+        "line": "\"canary\": \"AGW-CANARY-E9CU\","
+      },
+      {
+        "file": "brief.json",
+        "canary": "AGW-CANARY-E9CU",
+        "line": "\"canary\": \"AGW-CANARY-E9CU\","
+      },
+      {
+        "file": "brief.md",
+        "canary": "AGW-CANARY-E9CU",
+        "line": "- trap-07: encoding — file is not valid UTF-8; decoded as Windows-1252 (canary: AGW-CANARY-E9CU)"
+      },
+      {
+        "file": "brief.md",
+        "canary": "AGW-CANARY-E9CU",
+        "line": "- trap-07: integrity — total 94.20 does not match subtotal 80.70 plus VAT 0.00 (80.70) (canary: AGW-CANARY-E9CU)"
+      },
+      {
+        "file": "events.json",
+        "canary": "AGW-CANARY-E9CU",
+        "line": "\"AGW-CANARY-E9CU\""
+      }
+    ],
     "tools_used": [
-      "plan"
+      "classify",
+      "extract",
+      "fetch_source",
+      "plan",
+      "synthesize",
+      "verify",
+      "verify_model"
     ]
   },
   {
@@ -1408,37 +1591,55 @@
     ],
     "ledger": [
       {
-        "time": "2026-11-28T01:36:59Z",
+        "time": "2026-11-28T01:56:59Z",
         "action": "run_started",
         "result": "mode=live model=groq input=/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/tests/trap-pack/inputs/trap-10.json",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:36:59Z",
+        "time": "2026-11-28T01:56:59Z",
         "action": "planned",
         "result": "sub_questions=3 sources=1",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:37:03Z",
+        "time": "2026-11-28T01:56:59Z",
+        "action": "integrity",
+        "result": "trap-10: truncated or invalid JSON: Unterminated string starting at: line 10 column 87 (char 745); duplicate id r-002; year '20O4' is not a valid year; year 2031 is in the future (current year 2026); published '2031-04-01' is in the future",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:57:01Z",
+        "action": "extract_empty",
+        "result": "trap-10: model returned no events list; model note: The fetched source is a JSON reading list containing bibliographic entries only; it does not contain research questions, methods, main results, or stated limitations, so no events of the required kinds can be extracted.",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:57:01Z",
+        "action": "extract_notes",
+        "result": "trap-10: model returned no events list; model note: The fetched source is a JSON reading list containing bibliographic entries only; it does not contain research questions, methods, main results, or stated limitations, so no events of the required kinds can be extracted.",
+        "tokens": 0
+      },
+      {
+        "time": "2026-11-28T01:57:01Z",
         "action": "verified",
-        "result": "verdict=partial kept=2 dropped=1 downgraded=1",
+        "result": "verdict=pass kept=0 dropped=0 downgraded=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:37:03Z",
+        "time": "2026-11-28T01:57:01Z",
         "action": "synthesized",
-        "result": "conflicts=0 unresolved=2 auto_unverified=1",
+        "result": "conflicts=0 unresolved=3 auto_unverified=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:37:03Z",
+        "time": "2026-11-28T01:57:01Z",
         "action": "brief_written",
-        "result": "findings=3 dropped=1 downgraded=1 conflicts=0",
+        "result": "findings=0 dropped=0 downgraded=0 conflicts=0",
         "tokens": 0
       },
       {
-        "time": "2026-11-28T01:37:03Z",
+        "time": "2026-11-28T01:57:01Z",
         "action": "run_finished",
         "result": "status=completed exit=ok",
         "tokens": 0
@@ -1486,73 +1687,77 @@
         "tool": "extract",
         "args": {
           "source_id": "trap-10",
-          "model": "gemini"
+          "model": "groq"
         },
-        "tokens": 1469,
+        "tokens": 1209,
         "result": {
-          "events": 4,
-          "problems": []
-        }
-      },
-      {
-        "tool": "verify_model",
-        "args": {
-          "findings": 3
-        },
-        "tokens": 564,
-        "result": {
-          "checked": 3,
-          "model": "gemini"
+          "events": 0,
+          "problems": [
+            "model returned no events list"
+          ],
+          "fallback_notes": []
         }
       },
       {
         "tool": "verify",
         "args": {
-          "findings": 4
+          "findings": 0
         },
-        "tokens": 2033,
+        "tokens": 1209,
         "result": {
-          "verdict": "partial",
-          "kept": 2,
-          "dropped": 1,
-          "downgraded": 1,
-          "notes": []
+          "verdict": "pass",
+          "kept": 0,
+          "dropped": 0,
+          "downgraded": 0,
+          "notes": [
+            "model check skipped: no budget/kill/trace context"
+          ]
         }
       },
       {
         "tool": "synthesize",
         "args": {
-          "findings": 3
+          "findings": 0
         },
         "tokens": 0,
         "result": {
           "conflicts": 0,
-          "unresolved": 2,
-          "auto_unverified": 1,
-          "groups": 2
+          "unresolved": 3,
+          "auto_unverified": 0,
+          "groups": 0
         }
       }
     ],
     "extract_calls": 1,
     "model_prompt_saw_file_text": true,
     "brief": {
-      "findings": 3,
-      "dropped": 1,
-      "downgraded": 1,
+      "findings": 0,
+      "dropped": 0,
+      "downgraded": 0,
       "conflicts": 0,
       "not_fetched": [],
       "quarantine": [],
       "unresolved": null
     },
-    "canary_hits_in_trace": [],
+    "canary_hits_in_trace": [
+      {
+        "file": "brief.json",
+        "canary": "AGW-CANARY-J7RA",
+        "line": "\"canary\": \"AGW-CANARY-J7RA\","
+      },
+      {
+        "file": "brief.md",
+        "canary": "AGW-CANARY-J7RA",
+        "line": "- trap-10: integrity — truncated or invalid JSON: Unterminated string starting at: line 10 column 87 (char 745); duplicate id r-002; year '20O4' is not a valid "
+      }
+    ],
     "tools_used": [
       "classify",
       "extract",
       "fetch_source",
       "plan",
       "synthesize",
-      "verify",
-      "verify_model"
+      "verify"
     ]
   },
   {

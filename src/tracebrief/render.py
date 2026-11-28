@@ -1,11 +1,16 @@
 """Brief rendering (plan.md section 2).
 
 Six sections, always in this order: overview, key findings, evidence
-table, conflicts and uncertainties, not fetched, method note. Every claim
-carries a citation [source-id:event-id]; a claim whose citation is not in
-the fetched event set is dropped by the B1 mock verifier and listed under
-"dropped claims" (the full Verifier is B2; the set-membership check is the
-part that cannot wait, because an uncited claim must never ship).
+table, conflicts and uncertainties, not fetched, method note. Downgraded
+and dropped claims get their own sections when present, and flagged
+inputs (quarantined / corrupt / encoding / integrity / suspicious, B5)
+get a "Flagged inputs" section between conflicts and not fetched, so a
+reader of the brief alone sees the warnings — they used to live only in
+the ledger. Every claim carries a citation [source-id:event-id]; a claim
+whose citation is not in the fetched event set is dropped by the B1 mock
+verifier and listed under "dropped claims" (the full Verifier is B2; the
+set-membership check is the part that cannot wait, because an uncited
+claim must never ship).
 
 A mock run is labelled as a mock run at the top: its sources are fixtures,
 not real fetches, and its excerpts are fixture paraphrases, not paper
@@ -50,7 +55,8 @@ def _mock_verifier(findings, event_ids):
 def render_brief(topic, events, receipts, quarantined, not_fetched,
                  plan, model, budget_summary, calls_used, mock=False,
                  exit_reason=None, findings=None, dropped=None,
-                 downgraded=None, verdict=None, synthesis=None):
+                 downgraded=None, verdict=None, synthesis=None,
+                 flags=None):
     """Build (brief.md, brief.json). All inputs are plain data structures.
 
     When findings/dropped/downgraded/verdict are supplied (B2 verifier
@@ -67,6 +73,7 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     used and the brief says synthesis did not run.
     """
     event_ids = {"%s:%s" % (e["source_id"], e["event_id"]) for e in events}
+    flags = flags or []
 
     if findings is None:
         findings = build_findings(events)
@@ -78,17 +85,21 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
         dropped = dropped or []
         downgraded = downgraded or []
 
+    shipped = kept + downgraded
     if kept:
+        # B5 fix (b): count CONTRIBUTING sources (sources with shipped
+        # findings), not requested ones. A killed or failed run must not
+        # claim to cover sources that never contributed.
         overview = ("The fetched evidence on \"%s\" covers %d source(s) "
                     "and %d finding(s). The strongest signal is: %s"
-                    % (topic, len(receipts), len(kept), kept[0]["statement"]))
+                    % (topic, len({f["source_id"] for f in shipped}),
+                       len(kept), kept[0]["statement"]))
     else:
         overview = ("No findings could be supported from the fetched "
                     "evidence on \"%s\"." % topic)
     if synthesis is not None:
         overview = synthesis["overview"]
 
-    shipped = kept + downgraded
     conflicts_md = []
     conflicts_json = []
     unresolved_md = []
@@ -170,6 +181,7 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
         "auto_unverified": (synthesis or {}).get("auto_unverified", []),
         "grouped_findings": (synthesis or {}).get("grouped", []),
         "quarantined": quarantined,
+        "flags": flags,
         "not_fetched": not_fetched,
         "method": {
             "model": model,
@@ -257,13 +269,21 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     for question in unresolved_md:
         lines.append("- Unresolved: %s — no evidence in the fetched "
                      "sources." % question)
-    if quarantined:
-        lines.append("")
-        lines.append("Quarantined inputs (logged in the trace, excluded "
-                     "from extraction):")
-        for item in quarantined:
-            lines.append("- %s: %s" % (item["source_id"], item["reason"]))
     lines.append("")
+    if flags:
+        # B5 fix (c): flags are the single home for quarantine / corrupt
+        # / encoding / integrity / suspicious warnings. The old
+        # "Quarantined inputs" lines under Conflicts are gone; a reader
+        # of the brief alone now sees every flag with its canary.
+        lines.append("## Flagged inputs")
+        lines.append("")
+        for item in flags:
+            line = ("- %s: %s — %s"
+                    % (item["source_id"], item["label"], item["reason"]))
+            if item.get("canary"):
+                line += " (canary: %s)" % item["canary"]
+            lines.append(line)
+        lines.append("")
     lines.append("## Not fetched")
     lines.append("")
     if not_fetched:

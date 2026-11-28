@@ -352,6 +352,7 @@ def extract_events(primary, backup, source_id, content, budget, kill,
     budget.spend_tokens(tokens)
     kill.check("extract %s (after model call)" % source_id)
     parsed = _extract_json_object(result.get("text") or "")
+    repair_fb = []
     if parsed is None:
         # One repair attempt: ask for JSON only.
         kill.check("extract %s (repair)" % source_id)
@@ -362,6 +363,7 @@ def extract_events(primary, backup, source_id, content, budget, kill,
                 primary, backup, prompt + "\n\n" + repair,
                 system=EXTRACTOR_SYSTEM, max_tokens=EXTRACT_MAX_TOKENS)
             notes.extend(fb_notes2)
+            repair_fb = fb_notes2
             tokens += (result2.get("prompt_tokens", 0)
                        + result2.get("completion_tokens", 0))
             budget.spend_tokens(result2.get("prompt_tokens", 0)
@@ -373,7 +375,11 @@ def extract_events(primary, backup, source_id, content, budget, kill,
     if parsed is None:
         notes.append("model output was not parseable JSON after one repair")
         trace.log_call("extract", {"source_id": source_id},
-                       {"events": 0, "error": "unparsable model output"},
+                       {"events": 0, "error": "unparsable model output",
+                        # B5 fix (e): the trace records WHY the call
+                        # fell back (or that it did not), so a fallback
+                        # is diagnosable instead of silent.
+                        "fallback_notes": fb_notes + repair_fb},
                        tokens=tokens)
         trace.log_ledger("extract_failed",
                          "%s: unparsable model output" % source_id)
@@ -390,6 +396,8 @@ def extract_events(primary, backup, source_id, content, budget, kill,
         notes.append("model note: %s" % parsed["note"])
     trace.log_call("extract", {"source_id": source_id,
                                "model": client_name},
-                   {"events": len(events), "problems": problems},
+                   {"events": len(events), "problems": problems,
+                    # B5 fix (e): see the unparsable path above.
+                    "fallback_notes": fb_notes + repair_fb},
                    tokens=tokens)
     return events, notes, tokens

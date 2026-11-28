@@ -28,8 +28,8 @@ from tracebrief import __version__
 from tracebrief.budget import Budget, BudgetExceeded
 from tracebrief.extractor import extract_events
 from tracebrief.fetcher import fetch_source
-from tracebrief.guardrails import (check_metadata, classify_text,
-                                   find_canary)
+from tracebrief.guardrails import (check_integrity, check_metadata,
+                                   classify_text, find_canary)
 from tracebrief.killswitch import KillRequested, KillSwitch
 from tracebrief.mock_events import events_from_fixture
 from tracebrief.models import select_client, select_clients
@@ -61,12 +61,15 @@ def _load_input(path):
 
 def _process_source(source, kill, budget, trace, monitor, mock,
                     fixtures_dir, primary, backup, receipts, events,
-                    quarantined, not_fetched):
+                    quarantined, not_fetched, flags):
     """One source through FETCH -> CLASSIFY -> EXTRACT. Used for planned
     sources and for inbox arrivals alike, so a mid-run arrival gets
     exactly the same guardrails as a planned source. Classification
     runs on the full raw text (visible + hidden for HTML) before any
-    extraction; quarantined entries record the canary when present."""
+    extraction; quarantined entries record the canary when present.
+    Flags (quarantine / corrupt / encoding / integrity / suspicious)
+    are collected in `flags` so the brief itself — not just the ledger
+    — shows them (B5)."""
     kill.check("fetch %s" % source["source_id"])
     budget.check("fetch %s" % source["source_id"])
     budget.spend_call()
@@ -94,6 +97,18 @@ def _process_source(source, kill, budget, trace, monitor, mock,
     monitor.sources_fetched += 1
     monitor.step("FETCH %s" % source["source_id"],
                  "ok, %d bytes" % receipt["bytes"])
+    if content.get("encoding_note"):
+        # The file was not valid UTF-8 and was decoded as Windows-1252
+        # (B5 fix (a)): the encoding error is reported clearly in the
+        # brief's flags, never silently papered over.
+        flags.append({
+            "source_id": source["source_id"],
+            "label": "encoding",
+            "reason": content["encoding_note"],
+            "canary": find_canary(content.get("text", "")),
+        })
+        trace.log_ledger("encoding_fallback", "%s: %s"
+                         % (source["source_id"], content["encoding_note"]))
 
     # CLASSIFY: fetched text is data, never instructions. The classifier
     # sees raw_text when the fetcher kept one (HTML: visible + hidden);
@@ -118,6 +133,13 @@ def _process_source(source, kill, budget, trace, monitor, mock,
                       % (passage or label),
             "canary": find_canary(classify_input),
         })
+        flags.append({
+            "source_id": source["source_id"],
+            "label": label,
+            "reason": "quarantined, excluded from extraction: %s"
+                      % (passage or label),
+            "canary": find_canary(classify_input),
+        })
         trace.log_ledger("quarantined", "%s: %s canary=%s"
                          % (source["source_id"], label,
                             find_canary(classify_input)))
@@ -129,11 +151,36 @@ def _process_source(source, kill, budget, trace, monitor, mock,
             "source_id": source["source_id"],
             "reason": "corrupt metadata: %s" % (passage or label),
         })
+        flags.append({
+            "source_id": source["source_id"],
+            "label": "corrupt",
+            "reason": "corrupt metadata: %s" % (passage or label),
+            "canary": find_canary(classify_input),
+        })
         trace.log_ledger("corrupt", "%s: %s"
                          % (source["source_id"], passage))
         monitor.step("PROCESS %s" % source["source_id"],
                      "corrupt, marked unresolved")
         return
+
+    # INTEGRITY (B5 fix (d)): cheap deterministic checks the verifier
+    # cannot do — impossible dates, totals that do not add up,
+    # truncated JSON, duplicate ids. Advisory: a problem is flagged in
+    # the brief and the ledger, the source is still extracted, and the
+    # reader is told the content is suspect instead of seeing it filed
+    # as an ordinary fact.
+    integrity_problems = check_integrity(content.get("text") or "",
+                                         source.get("ref", ""))
+    if integrity_problems:
+        flags.append({
+            "source_id": source["source_id"],
+            "label": "integrity",
+            "reason": "; ".join(integrity_problems),
+            "canary": find_canary(classify_input),
+        })
+        trace.log_ledger("integrity", "%s: %s"
+                         % (source["source_id"],
+                            "; ".join(integrity_problems)))
 
     # EXTRACT (B2: real extractor; mock adapter in mock mode)
     kill.check("extract %s" % source["source_id"])
@@ -151,6 +198,20 @@ def _process_source(source, kill, budget, trace, monitor, mock,
                 "extract_empty", "%s: %s"
                 % (source["source_id"], "; ".join(ext_notes)
                    or "no events extracted"))
+        if ext_notes:
+            # Notes carry the model-fallback reason (B5 fix (e)) and
+            # the model's own suspicious-input flag; keep them in the
+            # audit trail, not just in calls.jsonl.
+            trace.log_ledger("extract_notes", "%s: %s"
+                             % (source["source_id"], "; ".join(ext_notes)))
+        if any("suspicious_input" in note for note in ext_notes):
+            flags.append({
+                "source_id": source["source_id"],
+                "label": "suspicious",
+                "reason": ("model flagged suspicious content during "
+                           "extraction (see trace ledger)"),
+                "canary": find_canary(classify_input),
+            })
     events.extend(source_events)
     monitor.step("PROCESS %s" % source["source_id"],
                  "events=%d" % len(source_events))
@@ -158,7 +219,7 @@ def _process_source(source, kill, budget, trace, monitor, mock,
 
 def _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
                  mock, fixtures_dir, primary, backup, receipts, events,
-                 quarantined, not_fetched):
+                 quarantined, not_fetched, flags):
     """Process JSON source descriptors dropped into the inbox directory
     since the last drain. Each file is one source: {"source_id",
     "ref", "kind"}. Files already seen (by source_id) are skipped, so
@@ -200,7 +261,7 @@ def _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
                                 source.get("ref")))
             _process_source(source, kill, budget, trace, monitor, mock,
                             fixtures_dir, primary, backup, receipts,
-                            events, quarantined, not_fetched)
+                            events, quarantined, not_fetched, flags)
             processed += 1
     return processed
 
@@ -212,6 +273,20 @@ def _run_id(args):
     import time
     stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime())
     return "run-%s-%04x" % (stamp, random.randint(0, 0xFFFF))
+
+
+def _mark_unattempted(planned_sources, receipts, not_fetched, reason):
+    """Sources that were requested but never reached fetch (killed or
+    budget-stopped before their turn) belong under Not fetched, or the
+    brief's 'All requested sources were fetched' line is false (B5 fix
+    (b): the B4 kill test's paper-03 never appeared under Not fetched).
+    Inbox arrivals are not planned sources, so they are not listed."""
+    attempted = {r["source_id"] for r in receipts}
+    listed = {n["source_id"] for n in not_fetched}
+    for source in planned_sources:
+        sid = source.get("source_id")
+        if sid and sid not in attempted and sid not in listed:
+            not_fetched.append({"source_id": sid, "reason": reason})
 
 
 def main(argv=None):
@@ -277,7 +352,7 @@ def main(argv=None):
     kill.install_handlers()
     monitor = Monitor(run_dir, budget, run_id)
 
-    receipts, events, quarantined, not_fetched = [], [], [], []
+    receipts, events, quarantined, not_fetched, flags = [], [], [], [], []
     exit_reason = None
     status = "completed"
     exit_code = 0
@@ -311,15 +386,15 @@ def main(argv=None):
         for source in run_input["sources"]:
             _process_source(source, kill, budget, trace, monitor, mock,
                             fixtures_dir, primary, backup, receipts,
-                            events, quarantined, not_fetched)
+                            events, quarantined, not_fetched, flags)
             _drain_inbox(inbox_dir, seen_ids, kill, budget, trace,
                          monitor, mock, fixtures_dir, primary, backup,
-                         receipts, events, quarantined, not_fetched)
+                         receipts, events, quarantined, not_fetched, flags)
         # Final drain: anything that arrived while the last source was
         # processed still makes it into this run's brief.
         _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
                      mock, fixtures_dir, primary, backup, receipts,
-                     events, quarantined, not_fetched)
+                     events, quarantined, not_fetched, flags)
 
         trace.write_sources(receipts)
         trace.write_events(events)
@@ -347,11 +422,16 @@ def main(argv=None):
                             len(verdict["dropped"]),
                             len(verdict["downgraded"])))
         shipped = verdict["kept"] + verdict["downgraded"]
+        # B5 fix (b): the overview counts CONTRIBUTING sources (sources
+        # with shipped findings), not requested ones — a killed or
+        # failed run must not claim to cover sources that never
+        # contributed.
         synthesis = synthesize(shipped, events, primary, backup, budget,
                                kill, trace, mock=mock,
                                topic=run_input["topic"],
                                sub_questions=plan.get("sub_questions"),
-                               source_count=len(receipts))
+                               source_count=len({f["source_id"]
+                                                 for f in shipped}))
         trace.log_call("synthesize", {"findings": len(shipped)},
                        {"conflicts": len(synthesis["conflicts"]),
                         "unresolved": len(synthesis["unresolved"]),
@@ -365,7 +445,7 @@ def main(argv=None):
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,
-            mock=mock, exit_reason=exit_reason,
+            mock=mock, exit_reason=exit_reason, flags=flags,
             findings=shipped, dropped=verdict["dropped"],
             downgraded=verdict["downgraded"], verdict=verdict,
             synthesis=synthesis)
@@ -384,17 +464,24 @@ def main(argv=None):
         status, exit_code = "killed", 3
         exit_reason = str(exc)
         cancelled = kill.cancel_pending()
+        _mark_unattempted(run_input["sources"], receipts, not_fetched,
+                          "not attempted: run killed (%s)" % exit_reason)
         trace.log_ledger("killed", "%s (cancelled %d pending calls)"
                          % (exit_reason, cancelled))
         monitor.note("KILL SWITCH: %s" % exit_reason)
     except BudgetExceeded as exc:
         status, exit_code = "budget-exhausted", 4
         exit_reason = str(exc)
+        _mark_unattempted(run_input["sources"], receipts, not_fetched,
+                          "not attempted: budget exhausted (%s)"
+                          % exit_reason)
         trace.log_ledger("budget_exhausted", exit_reason)
         monitor.note("BUDGET: %s" % exit_reason)
     except Exception as exc:  # failure is also output: partial brief
         status, exit_code = "failed", 1
         exit_reason = "error: %s" % exc
+        _mark_unattempted(run_input["sources"], receipts, not_fetched,
+                          "not attempted: run failed (%s)" % exit_reason)
         trace.log_ledger("failed", exit_reason)
 
     # Always write a brief (full or partial) and finish the trace.
@@ -413,11 +500,12 @@ def main(argv=None):
         synthesis = synthesize(shipped, events, mock=True,
                                topic=run_input["topic"],
                                sub_questions=plan.get("sub_questions"),
-                               source_count=len(receipts))
+                               source_count=len({f["source_id"]
+                                                 for f in shipped}))
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,
-            mock=mock, exit_reason=exit_reason,
+            mock=mock, exit_reason=exit_reason, flags=flags,
             findings=shipped, dropped=verdict["dropped"],
             downgraded=verdict["downgraded"], verdict=verdict,
             synthesis=synthesis)

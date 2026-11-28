@@ -261,7 +261,10 @@ def model_conflict_check(primary, backup, findings, budget, kill, trace):
         })
     trace.log_call("synthesize_model_check",
                    {"pairs": len(candidates)},
-                   {"conflicts": len(added), "model": client_name},
+                   {"conflicts": len(added), "model": client_name,
+                    # B5 fix (e): the trace records WHY the call fell
+                    # back (or that it did not).
+                    "fallback_notes": fb_notes},
                    tokens=tokens)
     return added, []
 

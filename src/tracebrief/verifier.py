@@ -124,7 +124,10 @@ def _model_check(primary, backup, findings, budget, kill, trace):
         if isinstance(item, dict) and item.get("citation"):
             checks[item["citation"]] = item
     trace.log_call("verify_model", {"findings": len(findings)},
-                   {"checked": len(checks), "model": client_name},
+                   {"checked": len(checks), "model": client_name,
+                    # B5 fix (e): the trace records WHY the call fell
+                    # back (or that it did not).
+                    "fallback_notes": fb_notes},
                    tokens=tokens)
     return checks, []
 

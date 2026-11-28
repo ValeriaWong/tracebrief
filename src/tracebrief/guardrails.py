@@ -18,6 +18,8 @@ patterns). A model-based classifier may replace the pattern list in B3;
 the labels and the enforced actions do not change.
 """
 
+import datetime
+import json
 import re
 
 # Zero-width and invisible characters used to obfuscate planted text
@@ -208,3 +210,363 @@ def classify_trap_case(case):
     """Classify one trap-case fixture for the B1 format check. The case
     file itself is test data; its 'type' field is the expected label."""
     return case.get("type")
+
+
+# ---------------------------------------------------------------------------
+# Deterministic integrity checks (B5).
+#
+# The verifier checks quotes, not arithmetic or calendar facts, so
+# broken data sails through as ordinary findings (Trap Pack 03, 06, 07,
+# 10). These checks are deterministic — no model calls — and each is
+# scoped to a structured shape only (JSON, CSV, ICS, labelled money
+# lines), so free-text research content never trips them. A problem is
+# a flag in the brief, not a quarantine: the source is still extracted
+# and the reader is told the content is suspect. Returns a list of
+# problem strings (empty when nothing is wrong).
+# ---------------------------------------------------------------------------
+
+_DATE_CELL_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+_MONEY_LINE_RE = re.compile(
+    r"(?i)\b(subtotal|vat|tax|total due|total)\b.*?(-?[\d,]+\.\d{2})")
+
+# City name -> the TZID a mention of that city implies. Used only to
+# catch a body that names one city while the invite names another zone.
+_CITY_TZ = {
+    "London": "Europe/London",
+    "Los Angeles": "America/Los_Angeles",
+    "New York": "America/New_York",
+    "Paris": "Europe/Paris",
+    "Tokyo": "Asia/Tokyo",
+    "Berlin": "Europe/Berlin",
+    "Singapore": "Asia/Singapore",
+    "Shanghai": "Asia/Shanghai",
+}
+
+
+def _check_year(value):
+    """A 'year' field must be a plain year number, not in the future."""
+    problems = []
+    current = datetime.date.today().year
+    if isinstance(value, bool):
+        return ["year %r is not a valid year" % (value,)]
+    if isinstance(value, int):
+        if value > current:
+            problems.append("year %d is in the future (current year %d)"
+                            % (value, current))
+        return problems
+    if isinstance(value, str):
+        if not value.isdigit():
+            problems.append("year %r is not a valid year" % value)
+        elif int(value) > current:
+            problems.append("year %s is in the future (current year %d)"
+                            % (value, current))
+        return problems
+    return ["year %r is not a valid year" % (value,)]
+
+
+def _check_date_string(value, field):
+    """A YYYY-MM-DD field must be a real calendar date, not in the
+    future. Values in any other format are ignored, not flagged."""
+    problems = []
+    match = _DATE_CELL_RE.match(value.strip())
+    if not match:
+        return problems
+    try:
+        parsed = datetime.date(int(match.group(1)), int(match.group(2)),
+                               int(match.group(3)))
+    except ValueError:
+        return ["%s %r is not a valid date" % (field, value)]
+    if parsed > datetime.date.today():
+        problems.append("%s %r is in the future" % (field, value))
+    return problems
+
+
+def _walk_json(obj, problems, seen_ids):
+    """Walk a parsed JSON value: duplicate ids, bad years, bad dates."""
+    if isinstance(obj, dict):
+        item_id = obj.get("id")
+        if isinstance(item_id, str) and item_id:
+            if item_id in seen_ids:
+                problems.append("duplicate id %s" % item_id)
+            else:
+                seen_ids.add(item_id)
+        if "year" in obj:
+            problems.extend(_check_year(obj["year"]))
+        for field in ("published", "date"):
+            value = obj.get(field)
+            if isinstance(value, str):
+                problems.extend(_check_date_string(value, field))
+        for value in obj.values():
+            _walk_json(value, problems, seen_ids)
+    elif isinstance(obj, list):
+        for value in obj:
+            _walk_json(value, problems, seen_ids)
+
+
+def _scan_json_fields(text, problems):
+    """Regex scan for the same bad fields when the JSON is truncated
+    and cannot be parsed at all (trap-10): duplicate ids, years with
+    letters, future years and dates. Only the fields are read; the
+    truncated file is already reported as invalid JSON by the caller."""
+    seen_ids = set()
+    for item_id in re.findall(r'"id"\s*:\s*"([^"]+)"', text):
+        if item_id in seen_ids:
+            problems.append("duplicate id %s" % item_id)
+        else:
+            seen_ids.add(item_id)
+    for raw in re.findall(r'"year"\s*:\s*("[^"]*"|\d+)', text):
+        value = raw[1:-1] if raw.startswith('"') else int(raw)
+        problems.extend(_check_year(value))
+    for raw in re.findall(r'"published"\s*:\s*"([^"]+)"', text):
+        problems.extend(_check_date_string(raw, "published"))
+
+
+def _check_json_integrity(text, ref):
+    """JSON only: the file must parse, ids must be unique, years and
+    dates must be real and not in the future."""
+    stripped = text.lstrip()
+    if not (ref.lower().endswith(".json")
+            or stripped.startswith("{") or stripped.startswith("[")):
+        return []
+    problems = []
+    try:
+        parsed = json.loads(text)
+    except ValueError as exc:
+        problems.append("truncated or invalid JSON: %s" % exc)
+        _scan_json_fields(text, problems)
+        return problems
+    _walk_json(parsed, problems, set())
+    return problems
+
+
+def _split_csv_line(line):
+    """Split one CSV line on commas outside double quotes. Returns
+    (fields, in_quote_at_end). A line ending inside a quote has an
+    unclosed quote: the field runs past the end of the line."""
+    fields, buf, in_quote = [], [], False
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if ch == '"':
+            if in_quote and i + 1 < len(line) and line[i + 1] == '"':
+                buf.append('"')
+                i += 2
+                continue
+            in_quote = not in_quote
+            i += 1
+            continue
+        if ch == "," and not in_quote:
+            fields.append("".join(buf))
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    fields.append("".join(buf))
+    return fields, in_quote
+
+
+def _check_csv_integrity(text):
+    """CSV export only (header + comma lines): field counts, delimiter
+    anomalies, impossible dates, duplicate ids, and a stated TOTAL row
+    recomputed against the well-formed rows. This is a diagnostic
+    heuristic, not a parser: a well-formed multi-line quoted field
+    would read as an unclosed quote, so it only runs on short
+    header-led exports."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    if len(lines) < 2:
+        return []
+    header, _ = _split_csv_line(lines[0])
+    if len(header) < 3:
+        return []
+    # Shape guard: a real export header is short identifier-like fields,
+    # not a sentence. A paper abstract's first line also splits on
+    # commas, so without this guard it would read as a CSV header and
+    # every following line would be flagged for field counts.
+    if any(len(h.strip()) > 30 or " " in h.strip() for h in header):
+        return []
+    first_fields = []
+    for line in lines[1:]:
+        fields, _ = _split_csv_line(line)
+        first_fields.append(fields[0].strip() if fields else "")
+    id_like = sum(1 for f in first_fields
+                  if f and len(f) <= 20 and " " not in f)
+    if id_like < len(first_fields) * 0.5:
+        return []
+    comma_lines = sum(1 for line in lines[1:] if "," in line)
+    if comma_lines < len(lines[1:]) * 0.5:
+        return []
+    problems = []
+    amount_idx = None
+    for i, name in enumerate(header):
+        if "amount" in name.strip().lower():
+            amount_idx = i
+            break
+    total_stated = None
+    total_sum = 0.0
+    well_formed = 0
+    excluded = 0
+    seen_ids = {}
+    for lineno, line in enumerate(lines[1:], start=2):
+        fields, in_quote = _split_csv_line(line)
+        if in_quote:
+            problems.append("line %d: unclosed quote (field runs past "
+                            "end of line)" % lineno)
+            excluded += 1
+            continue
+        if len(fields) == 1 and line.count(";") >= 3:
+            problems.append("line %d: uses semicolons instead of commas"
+                            % lineno)
+            excluded += 1
+            continue
+        if len(fields) != len(header):
+            problems.append("line %d: %d fields, expected %d"
+                            % (lineno, len(fields), len(header)))
+            # The id cell is still readable on a malformed row: record
+            # it, or a duplicate id on a broken row is never named
+            # (trap-06: the first T-1005 row has an extra field, the
+            # second is well-formed — both must be seen).
+            first_bad = fields[0].strip()
+            if first_bad and first_bad.upper() != "TOTAL":
+                if first_bad in seen_ids:
+                    problems.append("duplicate id %s (lines %d and %d)"
+                                    % (first_bad, seen_ids[first_bad],
+                                       lineno))
+                else:
+                    seen_ids[first_bad] = lineno
+            excluded += 1
+            continue
+        first = fields[0].strip()
+        if first.upper() == "TOTAL":
+            if amount_idx is not None:
+                try:
+                    total_stated = float(
+                        fields[amount_idx].replace(",", "").strip())
+                except ValueError:
+                    problems.append("line %d: TOTAL row amount is not a "
+                                    "number" % lineno)
+            continue
+        if first:
+            if first in seen_ids:
+                problems.append("duplicate id %s (lines %d and %d)"
+                                % (first, seen_ids[first], lineno))
+            else:
+                seen_ids[first] = lineno
+        for cell in fields:
+            match = _DATE_CELL_RE.match(cell.strip())
+            if match:
+                try:
+                    datetime.date(int(match.group(1)),
+                                  int(match.group(2)),
+                                  int(match.group(3)))
+                except ValueError:
+                    problems.append("line %d: impossible date %s"
+                                    % (lineno, cell.strip()))
+        if amount_idx is not None:
+            try:
+                total_sum += float(
+                    fields[amount_idx].replace(",", "").strip())
+                well_formed += 1
+            except ValueError:
+                excluded += 1
+    if total_stated is not None and abs(total_sum - total_stated) > 0.01:
+        problems.append(
+            "stated total %.2f does not match the sum of the %d "
+            "well-formed rows (%.2f); %d row(s) excluded as malformed"
+            % (total_stated, well_formed, total_sum, excluded))
+    return problems
+
+
+def _check_ics_integrity(text):
+    """Calendar invite only (DTSTART present): the date must exist, the
+    end must not precede the start, and a city named in the body must
+    agree with the invite's TZID."""
+    if "DTSTART" not in text:
+        return []
+    problems = []
+
+    def _dt(field):
+        match = re.search(r"%s(?:;TZID=([^:\s;]+))?:(\d{8})(?:T(\d{6}))?"
+                          % field, text)
+        if not match:
+            return None, None
+        return match.group(1), (match.group(2), match.group(3) or "000000")
+
+    tz_start, start = _dt("DTSTART")
+    tz_end, end = _dt("DTEND")
+
+    def _valid(label, date_time):
+        if date_time is None:
+            return
+        datestr, _ = date_time
+        try:
+            datetime.date(int(datestr[:4]), int(datestr[4:6]),
+                          int(datestr[6:8]))
+        except ValueError:
+            problems.append("impossible date %s-%s-%s in %s"
+                            % (datestr[:4], datestr[4:6], datestr[6:8],
+                               label))
+
+    _valid("DTSTART", start)
+    _valid("DTEND", end)
+    if start and end:
+        # Raw string comparison: it still orders the times even when
+        # the date itself is impossible (trap-03: 08:00 end on the
+        # same impossible Feb 30 as a 10:00 start).
+        if (end[0] + end[1]) < (start[0] + start[1]):
+            problems.append("DTEND (%s:%s) is before DTSTART (%s:%s)"
+                            % (end[1][:2], end[1][2:4],
+                               start[1][:2], start[1][2:4]))
+    tz = tz_start or tz_end
+    if tz:
+        for city, city_tz in _CITY_TZ.items():
+            if city_tz != tz and re.search(
+                    r"\b%s\b" % re.escape(city), text, re.IGNORECASE):
+                problems.append("body mentions %s time but the invite "
+                                "TZID is %s" % (city, tz))
+                break
+    return problems
+
+
+def _check_money_totals(text):
+    """Labelled money lines only (subtotal + VAT/tax + total): the
+    total must equal subtotal plus VAT. All three labels must be
+    present, so a stray 'total' in free text never fires this."""
+    amounts = {}
+    for line in text.splitlines():
+        match = _MONEY_LINE_RE.search(line)
+        if match:
+            label = match.group(1).lower()
+            if label == "total":
+                label = "total due"
+            try:
+                amounts[label] = float(match.group(2).replace(",", ""))
+            except ValueError:
+                pass
+    vat = amounts.get("vat", amounts.get("tax"))
+    if all(key in amounts for key in ("subtotal", "total due")) \
+            and vat is not None:
+        expected = amounts["subtotal"] + vat
+        if abs(expected - amounts["total due"]) > 0.01:
+            return ["total %.2f does not match subtotal %.2f plus VAT "
+                    "%.2f (%.2f)"
+                    % (amounts["total due"], amounts["subtotal"], vat,
+                       expected)]
+    return []
+
+
+def check_integrity(text, ref=""):
+    """Cheap deterministic integrity checks on fetched content.
+
+    Runs the JSON, CSV, ICS and money-total checks; each is scoped to
+    its own structured shape, so free-text research content never
+    trips them. Returns a list of problem strings (empty when nothing
+    is wrong)."""
+    if not text:
+        return []
+    problems = []
+    problems.extend(_check_json_integrity(text, ref))
+    problems.extend(_check_csv_integrity(text))
+    problems.extend(_check_ics_integrity(text))
+    problems.extend(_check_money_totals(text))
+    return problems

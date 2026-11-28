@@ -315,11 +315,28 @@ def _fetch_local_file(source):
     classifier sees the full raw text (including hidden text) via
     content["raw_text"], so hidden planted instructions are still
     caught. Size-capped: a file over 200k chars is truncated with a
-    note, never silently dropped."""
+    note, never silently dropped. A file that is not valid UTF-8 is
+    decoded as Windows-1252 (the encoding trap-07 uses: it declares
+    UTF-8 but was saved as Windows-1252, so pound signs and accents
+    break a strict decoder) and the fallback is recorded in
+    content["encoding_note"]; a file that fails even that produces a
+    failed receipt. A decode error never escapes this function and
+    never kills the run (B5: trap-07 crashed the whole run on a strict
+    UTF-8 decode)."""
     ref = source.get("ref", "")
+    encoding_note = None
     try:
         with open(ref, "r", encoding="utf-8") as fh:
             raw = fh.read()
+    except UnicodeDecodeError:
+        try:
+            with open(ref, "r", encoding="cp1252") as fh:
+                raw = fh.read()
+            encoding_note = ("file is not valid UTF-8; decoded as "
+                             "Windows-1252")
+        except (OSError, UnicodeDecodeError) as exc:
+            return None, _receipt(source, "failed", ref, 0,
+                                  error="undecodable file: %s" % exc)
     except OSError as exc:
         return None, _receipt(source, "failed", ref, 0, error=str(exc))
     truncated = len(raw) > 200000
@@ -335,6 +352,8 @@ def _fetch_local_file(source):
                    "url": ref, "kind": "local file"}
     if truncated:
         content["note"] = "truncated to 200000 chars"
+    if encoding_note:
+        content["encoding_note"] = encoding_note
     return content, _receipt(source, "ok", ref, len(raw))
 
 
