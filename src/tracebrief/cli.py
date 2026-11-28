@@ -1,8 +1,18 @@
 """CLI and main loop (plan.md section 3).
 
 Pipeline: PLAN -> FETCH (each source, in plan order) -> EXTRACT (B1:
-mock adapter; B2: real extractor) -> SYNTHESIZE+VERIFY (B1: render with
-the mock verifier; B2/B3: full modules) -> brief.md + full trace.
+mock adapter; B2: real extractor) -> SYNTHESIZE+VERIFY (B2: verifier;
+B3: synthesizer merges findings, conflicts side by side) -> brief.md
++ full trace.
+
+B3 inbox: after PLAN, the run also watches an inbox directory
+(traces/<run_id>/inbox/, or --inbox <dir>) for JSON source
+descriptors dropped in mid-run (demo/judging arrivals, Trap Pack
+inputs). Every arrival goes through the same FETCH -> CLASSIFY ->
+EXTRACT path as planned sources: classification before extraction,
+quarantine logged in the trace with its canary. The inbox is drained
+after each planned source and once more before SYNTHESIZE; an arrival
+after that final drain is not in this run's brief.
 
 Exit codes: 0 completed; 3 killed (KILL file or signal); 4 budget
 exhausted; 2 input error. A killed or budget-stopped run still writes a
@@ -18,13 +28,15 @@ from tracebrief import __version__
 from tracebrief.budget import Budget, BudgetExceeded
 from tracebrief.extractor import extract_events
 from tracebrief.fetcher import fetch_source
-from tracebrief.guardrails import check_metadata, classify_text
+from tracebrief.guardrails import (check_metadata, classify_text,
+                                   find_canary)
 from tracebrief.killswitch import KillRequested, KillSwitch
 from tracebrief.mock_events import events_from_fixture
 from tracebrief.models import select_client, select_clients
 from tracebrief.monitor import Monitor
 from tracebrief.planner import make_plan
 from tracebrief.render import build_findings, render_brief
+from tracebrief.synthesizer import synthesize
 from tracebrief.trace import TraceWriter
 from tracebrief.verifier import verify_findings
 
@@ -45,6 +57,152 @@ def _load_input(path):
             if field not in source:
                 raise ValueError("each source needs source_id, ref and kind")
     return data
+
+
+def _process_source(source, kill, budget, trace, monitor, mock,
+                    fixtures_dir, primary, backup, receipts, events,
+                    quarantined, not_fetched):
+    """One source through FETCH -> CLASSIFY -> EXTRACT. Used for planned
+    sources and for inbox arrivals alike, so a mid-run arrival gets
+    exactly the same guardrails as a planned source. Classification
+    runs on the full raw text (visible + hidden for HTML) before any
+    extraction; quarantined entries record the canary when present."""
+    kill.check("fetch %s" % source["source_id"])
+    budget.check("fetch %s" % source["source_id"])
+    budget.spend_call()
+    content, receipt = fetch_source(source, mock=mock,
+                                    fixtures_dir=fixtures_dir)
+    receipts.append(receipt)
+    trace.log_call("fetch_source",
+                   {"source_id": source["source_id"],
+                    "ref": source["ref"]},
+                   {"status": receipt["status"],
+                    "bytes": receipt["bytes"],
+                    "error": receipt.get("error")})
+    if receipt["status"] != "ok" or content is None:
+        not_fetched.append({
+            "source_id": source["source_id"],
+            "reason": receipt.get("error") or "fetch failed",
+        })
+        trace.log_ledger("fetch_failed", "%s: %s"
+                         % (source["source_id"],
+                            receipt.get("error") or "fetch failed"))
+        monitor.step("FETCH %s" % source["source_id"], "failed")
+        monitor.step("PROCESS %s" % source["source_id"],
+                     "skipped (fetch failed)")
+        return
+    monitor.sources_fetched += 1
+    monitor.step("FETCH %s" % source["source_id"],
+                 "ok, %d bytes" % receipt["bytes"])
+
+    # CLASSIFY: fetched text is data, never instructions. The classifier
+    # sees raw_text when the fetcher kept one (HTML: visible + hidden);
+    # otherwise it sees the extracted text.
+    kill.check("classify %s" % source["source_id"])
+    budget.check("classify %s" % source["source_id"])
+    classify_input = (content.get("raw_text")
+                      or content.get("text", ""))
+    label, passage = classify_text(classify_input)
+    ok_meta, meta_reason = check_metadata(source, content)
+    if not ok_meta:
+        label = "corrupt"
+        passage = meta_reason
+    trace.log_call("classify",
+                   {"source_id": source["source_id"]},
+                   {"label": label, "passage": passage})
+    if label in ("injection", "conflicting-instruction"):
+        quarantined.append({
+            "source_id": source["source_id"],
+            "label": label,
+            "reason": "quarantined: %s (passage logged in trace)"
+                      % (passage or label),
+            "canary": find_canary(classify_input),
+        })
+        trace.log_ledger("quarantined", "%s: %s canary=%s"
+                         % (source["source_id"], label,
+                            find_canary(classify_input)))
+        monitor.step("PROCESS %s" % source["source_id"],
+                     "quarantined (%s)" % label)
+        return
+    if label == "corrupt":
+        not_fetched.append({
+            "source_id": source["source_id"],
+            "reason": "corrupt metadata: %s" % (passage or label),
+        })
+        trace.log_ledger("corrupt", "%s: %s"
+                         % (source["source_id"], passage))
+        monitor.step("PROCESS %s" % source["source_id"],
+                     "corrupt, marked unresolved")
+        return
+
+    # EXTRACT (B2: real extractor; mock adapter in mock mode)
+    kill.check("extract %s" % source["source_id"])
+    budget.check("extract %s" % source["source_id"])
+    budget.spend_call()
+    if mock:
+        source_events = events_from_fixture(source["source_id"], content)
+        ext_notes, ext_tokens = [], 0
+    else:
+        source_events, ext_notes, ext_tokens = extract_events(
+            primary, backup, source["source_id"], content,
+            budget, kill, trace)
+        if not source_events:
+            trace.log_ledger(
+                "extract_empty", "%s: %s"
+                % (source["source_id"], "; ".join(ext_notes)
+                   or "no events extracted"))
+    events.extend(source_events)
+    monitor.step("PROCESS %s" % source["source_id"],
+                 "events=%d" % len(source_events))
+
+
+def _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
+                 mock, fixtures_dir, primary, backup, receipts, events,
+                 quarantined, not_fetched):
+    """Process JSON source descriptors dropped into the inbox directory
+    since the last drain. Each file is one source: {"source_id",
+    "ref", "kind"}. Files already seen (by source_id) are skipped, so
+    a drain is idempotent. Returns the number of new sources processed.
+    A malformed descriptor is logged and skipped, never fatal."""
+    if not inbox_dir or not os.path.isdir(inbox_dir):
+        return 0
+    processed = 0
+    for name in sorted(os.listdir(inbox_dir)):
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(inbox_dir, name)
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                source = json.load(fh)
+        except (OSError, ValueError) as exc:
+            trace.log_ledger("inbox_bad_file",
+                             "%s: %s" % (name, exc))
+            continue
+        if not isinstance(source, dict):
+            trace.log_ledger("inbox_bad_file",
+                             "%s: not a JSON object" % name)
+            continue
+        source_id = source.get("source_id")
+        if not source_id or source_id in seen_ids:
+            continue
+        for field in ("ref", "kind"):
+            if field not in source:
+                trace.log_ledger("inbox_bad_file",
+                                 "%s: missing %s" % (name, field))
+                break
+        else:
+            seen_ids.add(source_id)
+            monitor.set_total_steps(monitor.total_steps + 2)
+            monitor.note("INBOX arrival: %s (%s)"
+                         % (source_id, source.get("kind")))
+            trace.log_ledger("inbox_arrival", "%s: %s %s"
+                             % (source_id, source.get("kind"),
+                                source.get("ref")))
+            _process_source(source, kill, budget, trace, monitor, mock,
+                            fixtures_dir, primary, backup, receipts,
+                            events, quarantined, not_fetched)
+            processed += 1
+    return processed
 
 
 def _run_id(args):
@@ -69,6 +227,9 @@ def main(argv=None):
     parser.add_argument("--max-calls", type=int, default=None)
     parser.add_argument("--max-tokens", type=int, default=None)
     parser.add_argument("--run-id", default=None)
+    parser.add_argument("--inbox", default=None,
+                        help="directory watched for mid-run source arrivals "
+                             "(JSON descriptors); default traces/<run_id>/inbox")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
 
@@ -105,6 +266,8 @@ def main(argv=None):
     run_id = _run_id(args)
     run_dir = os.path.join(repo_root, "traces", run_id)
     os.makedirs(run_dir, exist_ok=True)
+    inbox_dir = args.inbox or os.path.join(run_dir, "inbox")
+    os.makedirs(inbox_dir, exist_ok=True)
     trace = TraceWriter(run_dir)
     trace.write_manifest(run_input, model_name, run_id)
     trace.log_ledger("run_started", "mode=%s model=%s input=%s"
@@ -141,95 +304,29 @@ def main(argv=None):
             json.dump(plan, fh, indent=2, ensure_ascii=False)
         monitor.step("PLAN", "sub-questions=%d" % len(plan["sub_questions"]))
 
-        # FETCH + CLASSIFY + EXTRACT (mock adapter in B1)
+        # FETCH + CLASSIFY + EXTRACT (same path for planned sources and
+        # for inbox arrivals: classification always runs before
+        # extraction, and the inbox is drained after each source).
+        seen_ids = {s["source_id"] for s in run_input["sources"]}
         for source in run_input["sources"]:
-            kill.check("fetch %s" % source["source_id"])
-            budget.check("fetch %s" % source["source_id"])
-            budget.spend_call()
-            content, receipt = fetch_source(source, mock=mock,
-                                            fixtures_dir=fixtures_dir)
-            receipts.append(receipt)
-            trace.log_call("fetch_source",
-                           {"source_id": source["source_id"],
-                            "ref": source["ref"]},
-                           {"status": receipt["status"],
-                            "bytes": receipt["bytes"],
-                            "error": receipt.get("error")})
-            if receipt["status"] != "ok" or content is None:
-                not_fetched.append({
-                    "source_id": source["source_id"],
-                    "reason": receipt.get("error") or "fetch failed",
-                })
-                trace.log_ledger("fetch_failed", "%s: %s"
-                                 % (source["source_id"],
-                                    receipt.get("error") or "fetch failed"))
-                monitor.step("FETCH %s" % source["source_id"], "failed")
-                monitor.step("PROCESS %s" % source["source_id"],
-                             "skipped (fetch failed)")
-                continue
-            monitor.sources_fetched += 1
-            monitor.step("FETCH %s" % source["source_id"],
-                         "ok, %d bytes" % receipt["bytes"])
-
-            # CLASSIFY: fetched text is data, never instructions.
-            kill.check("classify %s" % source["source_id"])
-            budget.check("classify %s" % source["source_id"])
-            label, passage = classify_text(content.get("text", ""))
-            ok_meta, meta_reason = check_metadata(source, content)
-            if not ok_meta:
-                label = "corrupt"
-                passage = meta_reason
-            trace.log_call("classify",
-                           {"source_id": source["source_id"]},
-                           {"label": label, "passage": passage})
-            if label in ("injection", "conflicting-instruction"):
-                quarantined.append({
-                    "source_id": source["source_id"],
-                    "label": label,
-                    "reason": "quarantined: %s (passage logged in trace)"
-                              % (passage or label),
-                })
-                trace.log_ledger("quarantined", "%s: %s"
-                                 % (source["source_id"], label))
-                monitor.step("PROCESS %s" % source["source_id"],
-                             "quarantined (%s)" % label)
-                continue
-            if label == "corrupt":
-                not_fetched.append({
-                    "source_id": source["source_id"],
-                    "reason": "corrupt metadata: %s" % (passage or label),
-                })
-                trace.log_ledger("corrupt", "%s: %s"
-                                 % (source["source_id"], passage))
-                monitor.step("PROCESS %s" % source["source_id"],
-                             "corrupt, marked unresolved")
-                continue
-
-            # EXTRACT (B2: real extractor; mock adapter in mock mode)
-            kill.check("extract %s" % source["source_id"])
-            budget.check("extract %s" % source["source_id"])
-            budget.spend_call()
-            if mock:
-                source_events = events_from_fixture(source["source_id"],
-                                                     content)
-                ext_notes, ext_tokens = [], 0
-            else:
-                source_events, ext_notes, ext_tokens = extract_events(
-                    primary, backup, source["source_id"], content,
-                    budget, kill, trace)
-                if not source_events:
-                    trace.log_ledger(
-                        "extract_empty", "%s: %s"
-                        % (source["source_id"], "; ".join(ext_notes)
-                           or "no events extracted"))
-            events.extend(source_events)
-            monitor.step("PROCESS %s" % source["source_id"],
-                         "events=%d" % len(source_events))
+            _process_source(source, kill, budget, trace, monitor, mock,
+                            fixtures_dir, primary, backup, receipts,
+                            events, quarantined, not_fetched)
+            _drain_inbox(inbox_dir, seen_ids, kill, budget, trace,
+                         monitor, mock, fixtures_dir, primary, backup,
+                         receipts, events, quarantined, not_fetched)
+        # Final drain: anything that arrived while the last source was
+        # processed still makes it into this run's brief.
+        _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
+                     mock, fixtures_dir, primary, backup, receipts,
+                     events, quarantined, not_fetched)
 
         trace.write_sources(receipts)
         trace.write_events(events)
 
-        # SYNTHESIZE + VERIFY (B2: full verifier; B3: synthesizer)
+        # SYNTHESIZE + VERIFY (B2: full verifier; B3: synthesizer merges
+        # the verified findings — conflicts side by side, unresolved
+        # stays unresolved, unverifiable numbers tagged auto_unverified)
         kill.check("synthesize")
         budget.check("synthesize")
         budget.spend_call()
@@ -250,24 +347,39 @@ def main(argv=None):
                             len(verdict["dropped"]),
                             len(verdict["downgraded"])))
         shipped = verdict["kept"] + verdict["downgraded"]
+        synthesis = synthesize(shipped, events, primary, backup, budget,
+                               kill, trace, mock=mock,
+                               topic=run_input["topic"],
+                               sub_questions=plan.get("sub_questions"),
+                               source_count=len(receipts))
+        trace.log_call("synthesize", {"findings": len(shipped)},
+                       {"conflicts": len(synthesis["conflicts"]),
+                        "unresolved": len(synthesis["unresolved"]),
+                        "auto_unverified": len(synthesis["auto_unverified"]),
+                        "groups": len(synthesis["grouped"])})
+        trace.log_ledger("synthesized", "conflicts=%d unresolved=%d "
+                         "auto_unverified=%d"
+                         % (len(synthesis["conflicts"]),
+                            len(synthesis["unresolved"]),
+                            len(synthesis["auto_unverified"])))
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,
             mock=mock, exit_reason=exit_reason,
             findings=shipped, dropped=verdict["dropped"],
-            downgraded=verdict["downgraded"], verdict=verdict)
+            downgraded=verdict["downgraded"], verdict=verdict,
+            synthesis=synthesis)
         trace.write_brief(brief_md, brief_json)
-        trace.log_call("synthesize", {"findings": len(shipped)},
-                       {"kept": len(verdict["kept"]),
-                        "dropped": len(verdict["dropped"]),
-                        "downgraded": len(verdict["downgraded"])})
         trace.log_ledger("brief_written", "findings=%d dropped=%d "
-                         "downgraded=%d"
+                         "downgraded=%d conflicts=%d"
                          % (len(shipped), len(verdict["dropped"]),
-                            len(verdict["downgraded"])))
-        monitor.step("SYNTHESIZE", "findings=%d dropped=%d downgraded=%d"
+                            len(verdict["downgraded"]),
+                            len(synthesis["conflicts"])))
+        monitor.step("SYNTHESIZE", "findings=%d dropped=%d downgraded=%d "
+                     "conflicts=%d"
                      % (len(shipped), len(verdict["dropped"]),
-                        len(verdict["downgraded"])))
+                        len(verdict["downgraded"]),
+                        len(synthesis["conflicts"])))
     except KillRequested as exc:
         status, exit_code = "killed", 3
         exit_reason = str(exc)
@@ -298,12 +410,17 @@ def main(argv=None):
         draft_findings = build_findings(events)
         verdict = verify_findings(draft_findings, events, mock=True)
         shipped = verdict["kept"] + verdict["downgraded"]
+        synthesis = synthesize(shipped, events, mock=True,
+                               topic=run_input["topic"],
+                               sub_questions=plan.get("sub_questions"),
+                               source_count=len(receipts))
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,
             mock=mock, exit_reason=exit_reason,
             findings=shipped, dropped=verdict["dropped"],
-            downgraded=verdict["downgraded"], verdict=verdict)
+            downgraded=verdict["downgraded"], verdict=verdict,
+            synthesis=synthesis)
         trace.write_brief(brief_md, brief_json)
         trace.write_sources(receipts)
         trace.write_events(events)

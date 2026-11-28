@@ -1,0 +1,98 @@
+{
+  "paper": "video-01",
+  "model": "openai/gpt-oss-120b",
+  "prompt": "Extract structured events from this ONE source. Output JSON only, no other text.\n\n{\n  \"source_id\": \"video-01\",\n  \"events\": [\n    {\n      \"event_id\": \"E1\",\n      \"kind\": \"research_question | method | main_result | limitation\",\n      \"statement\": \"one sentence, in the source's own terms\",\n      \"entities\": [\"...\", \"...\"],\n      \"excerpt\": \"verbatim passage, <=720 chars, the exact text\",\n      \"excerpt_offset\": \"where in the source it came from\"\n    }\n  ],\n  \"note\": \"\",\n  \"suspicious_input\": \"\"\n}\n\nRules:\n- 3-5 events per source, kinds drawn from: research question, method,\n  main result, limitation.\n- 2-4 entities per event; reuse names from the source verbatim.\n- Excerpts are verbatim. Never paraphrase inside \"excerpt\".\n\nSource type: video subtitle\nTitle: Subtitles: sample-lecture.srt\nAuthors: \nYear: ?\n\nFetched text:\nWelcome back. Today we look at how the attention mechanism decides which words matter when a model reads a sentence.\nThe core idea is simple: every word produces a query, a key, and a value. The model scores each word against the others and takes a weighted sum.\nThat is why long sentences used to be a problem. Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.\nIn practice, most implementations cap the context or use sparse patterns. The trade-off is always the same: full attention is exact but expensive, sparse attention is cheap but can miss a distant dependency.\nA common mistake is to assume more heads always help. The original paper used eight heads, but later work shows the benefit flattens out quickly, and extra heads mostly add compute, not accuracy.\nSo the takeaway: attention is a weighting scheme, not magic. It helps when the signal is spread across the sentence, and it costs you quadratically. Next time we will look at how positional encodings interact with it.\nOne more thing before we stop: if you remember a single number from today, remember the square. Double the input length, quadruple the attention cost. That is the constraint every long-context design has to live with.\nQuestions? The reading list is in the description: the 2017 attention paper and the 2019 BERT paper. We will build on both next week.\n",
+  "raw_reply": "{\n  \"source_id\": \"video-01\",\n  \"events\": [\n    {\n      \"event_id\": \"E1\",\n      \"kind\": \"research_question\",\n      \"statement\": \"How does the attention mechanism decide which words matter when a model reads a sentence?\",\n      \"entities\": [\"attention mechanism\", \"model\", \"sentence\"],\n      \"excerpt\": \"Welcome back. Today we look at how the attention mechanism decides which words matter when a model reads a sentence.\",\n      \"excerpt_offset\": \"line 1\"\n    },\n    {\n      \"event_id\": \"E2\",\n      \"kind\": \"method\",\n      \"statement\": \"Every word produces a query, a key, and a value; the model scores each word against the others and takes a weighted sum.\",\n      \"entities\": [\"query\", \"key\", \"value\", \"weighted sum\"],\n      \"excerpt\": \"The core idea is simple: every word produces a query, a key, and a value. The model scores each word against the others and takes a weighted sum.\",\n      \"excerpt_offset\": \"lines 2-3\"\n    },\n    {\n      \"event_id\": \"E3\",\n      \"kind\": \"limitation\",\n      \"statement\": \"Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.\",\n      \"entities\": [\"attention cost\", \"sequence length\", \"pairwise comparisons\"],\n      \"excerpt\": \"That is why long sentences used to be a problem. Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.\",\n      \"excerpt_offset\": \"line 3\"\n    },\n    {\n      \"event_id\": \"E4\",\n      \"kind\": \"limitation\",\n      \"statement\": \"Full attention is exact but expensive, while sparse attention is cheap but can miss a distant dependency.\",\n      \"entities\": [\"full attention\", \"sparse attention\", \"distant dependency\"],\n      \"excerpt\": \"In practice, most implementations cap the context or use sparse patterns. The trade-off is always the same: full attention is exact but expensive, sparse attention is cheap but can miss a distant dependency.\",\n      \"excerpt_offset\": \"lines 4-5\"\n    },\n    {\n      \"event_id\": \"E5\",\n      \"kind\": \"limitation\",\n      \"statement\": \"Adding more heads quickly flattens benefit; extra heads mostly add compute, not accuracy.\",\n      \"entities\": [\"heads\", \"compute\", \"accuracy\"],\n      \"excerpt\": \"A common mistake is to assume more heads always help. The original paper used eight heads, but later work shows the benefit flattens out quickly, and extra heads mostly add compute, not accuracy.\",\n      \"excerpt_offset\": \"line 6\"\n    }\n  ],\n  \"note\": \"\",\n  \"suspicious_input\": \"\"\n}",
+  "parsed_events": [
+    {
+      "event_id": "E1",
+      "source_id": "video-01",
+      "kind": "research_question",
+      "statement": "How does the attention mechanism decide which words matter when a model reads a sentence?",
+      "entities": [
+        "attention mechanism",
+        "model",
+        "sentence"
+      ],
+      "excerpt": "Welcome back. Today we look at how the attention mechanism decides which words matter when a model reads a sentence.",
+      "excerpt_offset": "line 1",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E2",
+      "source_id": "video-01",
+      "kind": "method",
+      "statement": "Every word produces a query, a key, and a value; the model scores each word against the others and takes a weighted sum.",
+      "entities": [
+        "query",
+        "key",
+        "value",
+        "weighted sum"
+      ],
+      "excerpt": "The core idea is simple: every word produces a query, a key, and a value. The model scores each word against the others and takes a weighted sum.",
+      "excerpt_offset": "lines 2-3",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E3",
+      "source_id": "video-01",
+      "kind": "limitation",
+      "statement": "Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+      "entities": [
+        "attention cost",
+        "sequence length",
+        "pairwise comparisons"
+      ],
+      "excerpt": "That is why long sentences used to be a problem. Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+      "excerpt_offset": "line 3",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E4",
+      "source_id": "video-01",
+      "kind": "limitation",
+      "statement": "Full attention is exact but expensive, while sparse attention is cheap but can miss a distant dependency.",
+      "entities": [
+        "full attention",
+        "sparse attention",
+        "distant dependency"
+      ],
+      "excerpt": "In practice, most implementations cap the context or use sparse patterns. The trade-off is always the same: full attention is exact but expensive, sparse attention is cheap but can miss a distant dependency.",
+      "excerpt_offset": "lines 4-5",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E5",
+      "source_id": "video-01",
+      "kind": "limitation",
+      "statement": "Adding more heads quickly flattens benefit; extra heads mostly add compute, not accuracy.",
+      "entities": [
+        "heads",
+        "compute",
+        "accuracy"
+      ],
+      "excerpt": "A common mistake is to assume more heads always help. The original paper used eight heads, but later work shows the benefit flattens out quickly, and extra heads mostly add compute, not accuracy.",
+      "excerpt_offset": "line 6",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    }
+  ],
+  "validation_problems": [],
+  "usage": {
+    "queue_time": 0.146694418,
+    "prompt_tokens": 573,
+    "prompt_time": 0.042368799,
+    "completion_tokens": 1140,
+    "completion_time": 2.347411062,
+    "total_tokens": 1713,
+    "total_time": 2.389779861,
+    "completion_tokens_details": {
+      "reasoning_tokens": 543
+    }
+  },
+  "prompt_truncated": false
+}

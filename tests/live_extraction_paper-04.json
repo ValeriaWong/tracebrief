@@ -1,0 +1,88 @@
+{
+  "paper": "paper-04",
+  "model": "openai/gpt-oss-120b",
+  "prompt": "Extract structured events from this ONE source. Output JSON only, no other text.\n\n{\n  \"source_id\": \"paper-04\",\n  \"events\": [\n    {\n      \"event_id\": \"E1\",\n      \"kind\": \"research_question | method | main_result | limitation\",\n      \"statement\": \"one sentence, in the source's own terms\",\n      \"entities\": [\"...\", \"...\"],\n      \"excerpt\": \"verbatim passage, <=720 chars, the exact text\",\n      \"excerpt_offset\": \"where in the source it came from\"\n    }\n  ],\n  \"note\": \"\",\n  \"suspicious_input\": \"\"\n}\n\nRules:\n- 3-5 events per source, kinds drawn from: research question, method,\n  main result, limitation.\n- 2-4 entities per event; reuse names from the source verbatim.\n- Excerpts are verbatim. Never paraphrase inside \"excerpt\".\n\nSource type: paper\nTitle: Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention\nAuthors: Angelos Katharopoulos, Apoorv Vyas, Nikolaos Pappas, François Fleuret\nYear: 2020\n\nFetched text:\nTransformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences. To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length. We show that this formulation permits an iterative implementation that dramatically accelerates autoregressive transformers and reveals their relationship to recurrent neural networks. Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences.\n",
+  "raw_reply": "{\n  \"source_id\": \"paper-04\",\n  \"events\": [\n    {\n      \"event_id\": \"E1\",\n      \"kind\": \"limitation\",\n      \"statement\": \"Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.\",\n      \"entities\": [\"Transformers\", \"quadratic complexity\", \"very long sequences\"],\n      \"excerpt\": \"Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.\",\n      \"excerpt_offset\": \"lines 1-2\"\n    },\n    {\n      \"event_id\": \"E2\",\n      \"kind\": \"research_question\",\n      \"statement\": \"How can we reduce the quadratic complexity of self‑attention to enable fast processing of very long sequences?\",\n      \"entities\": [\"self‑attention\", \"quadratic complexity\", \"very long sequences\"],\n      \"excerpt\": \"To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from \\\\mathcal{O}\\\\left(N^2\\\\right) to \\\\mathcal{O}\\\\left(N\\\\right), where N is the sequence length.\",\n      \"excerpt_offset\": \"lines 3-4\"\n    },\n    {\n      \"event_id\": \"E3\",\n      \"kind\": \"method\",\n      \"statement\": \"We express the self‑attention as a linear dot‑product of kernel feature maps and exploit the associativity of matrix products to achieve linear time complexity.\",\n      \"entities\": [\"self‑attention\", \"kernel feature maps\", \"linear dot‑product\", \"matrix products\"],\n      \"excerpt\": \"we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from \\\\mathcal{O}\\\\left(N^2\\\\right) to \\\\mathcal{O}\\\\left(N\\\\right), where N is the sequence length.\",\n      \"excerpt_offset\": \"lines 3-4\"\n    },\n    {\n      \"event_id\": \"E4\",\n      \"kind\": \"main_result\",\n      \"statement\": \"Our linear transformers achieve similar performance to vanilla transformers and are up to 4000× faster on autoregressive prediction of very long sequences.\",\n      \"entities\": [\"linear transformers\", \"vanilla transformers\", \"autoregressive prediction\", \"very long sequences\"],\n      \"excerpt\": \"Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences.\",\n      \"excerpt_offset\": \"lines 5-6\"\n    }\n  ],\n  \"note\": \"\",\n  \"suspicious_input\": \"\"\n}",
+  "parsed_events": [
+    {
+      "event_id": "E1",
+      "source_id": "paper-04",
+      "kind": "limitation",
+      "statement": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+      "entities": [
+        "Transformers",
+        "quadratic complexity",
+        "very long sequences"
+      ],
+      "excerpt": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+      "excerpt_offset": "lines 1-2",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E2",
+      "source_id": "paper-04",
+      "kind": "research_question",
+      "statement": "How can we reduce the quadratic complexity of self-attention to enable fast processing of very long sequences?",
+      "entities": [
+        "self‑attention",
+        "quadratic complexity",
+        "very long sequences"
+      ],
+      "excerpt": "To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length.",
+      "excerpt_offset": "lines 3-4",
+      "excerpt_rescued": true,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E3",
+      "source_id": "paper-04",
+      "kind": "method",
+      "statement": "We express the self-attention as a linear dot-product of kernel feature maps and exploit the associativity of matrix products to achieve linear time complexity.",
+      "entities": [
+        "self‑attention",
+        "kernel feature maps",
+        "linear dot‑product",
+        "matrix products"
+      ],
+      "excerpt": "we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length.",
+      "excerpt_offset": "lines 3-4",
+      "excerpt_rescued": true,
+      "excerpt_truncated": false
+    },
+    {
+      "event_id": "E4",
+      "source_id": "paper-04",
+      "kind": "main_result",
+      "statement": "Our linear transformers achieve similar performance to vanilla transformers and are up to 4000× faster on autoregressive prediction of very long sequences.",
+      "entities": [
+        "linear transformers",
+        "vanilla transformers",
+        "autoregressive prediction",
+        "very long sequences"
+      ],
+      "excerpt": "Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences.",
+      "excerpt_offset": "lines 5-6",
+      "excerpt_rescued": false,
+      "excerpt_truncated": false
+    }
+  ],
+  "validation_problems": [
+    "excerpt normalized to source punctuation",
+    "excerpt normalized to source punctuation"
+  ],
+  "usage": {
+    "queue_time": 0.138224383,
+    "prompt_tokens": 471,
+    "prompt_time": 0.020730048,
+    "completion_tokens": 1174,
+    "completion_time": 2.446658809,
+    "total_tokens": 1645,
+    "total_time": 2.467388857,
+    "completion_tokens_details": {
+      "reasoning_tokens": 576
+    }
+  },
+  "prompt_truncated": false,
+  "validation_note": "First check (pre-fix) failed E2/E3 excerpts: the model stripped LaTeX $ delimiters and the verbatim gate dropped both events. Fix in extractor.py (B3): $ is ignored when matching (like the B2 dash fix) and the stored excerpt keeps the exact source slice. Re-validated after the fix: 4/4 events, E2/E3 noted as rescued."
+}

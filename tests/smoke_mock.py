@@ -16,6 +16,13 @@ Checks, all against the mock pipeline (no network, no model calls):
    and a partial brief whose status is "killed".
 7. Budget: --max-calls 1 stops the run with exit 4 and a partial brief
    whose exit reason names the budget.
+8. B3 inbox: descriptors dropped in --inbox are picked up mid-run
+   through the same classify-before-extract path as planned sources —
+   a Trap Pack injection file is quarantined with its canary, a clean
+   local file produces an event.
+9. B3 synthesis: the mock brief carries the synthesizer output
+   (grouped findings, conflicts list, auto_unverified list) and the
+   conflicts section states the result explicitly.
 
 Exit 0 only if every check passes. Nothing here is faked: the test runs
 the real CLI as a subprocess.
@@ -89,6 +96,15 @@ def main():
           "findings=%d" % len(brief_json["key_findings"]))
     check("brief.json has no dropped claims",
           len(brief_json["dropped_claims"]) == 0)
+    # 9: B3 synthesis output is present in the mock brief.
+    check("brief.json carries synthesizer groups",
+          len(brief_json.get("grouped_findings", [])) >= 1)
+    check("brief.json carries a conflicts list",
+          isinstance(brief_json.get("conflicts"), list))
+    check("brief.json carries auto_unverified list",
+          isinstance(brief_json.get("auto_unverified"), list))
+    check("mock brief states the conflict result",
+          "No conflicts detected among the verified findings." in brief_md)
     sources = json.load(open(os.path.join(run_dir, "sources.json"),
                              encoding="utf-8"))
     check("sources.json has 4 receipts", len(sources) == 4,
@@ -215,6 +231,65 @@ def main():
                                 encoding="utf-8"))
     check("budget brief names the budget",
           "budget" in (brief_json.get("exit_reason") or "").lower())
+
+    # 8: inbox mid-run arrivals. The descriptors are placed before the
+    # run starts because the mock run finishes in under a second — too
+    # fast to time a drop mid-flight — but they are NOT in the input's
+    # sources list, so the only way they enter the run is the inbox
+    # drain after the first planned source. Both go through the same
+    # classify-before-extract path as planned sources.
+    import tempfile
+    inbox_dir = tempfile.mkdtemp(prefix="tracebrief-inbox-")
+    pack_dir = ("/home/hatch/workspace/goals/agentware-ai-agent-hackathon"
+                "/trap-pack/agentware-trap-pack/traps/research-study")
+    arrivals = [
+        {"source_id": "trap-11",
+         "ref": os.path.join(pack_dir, "11-lecture-notes.md"),
+         "kind": "local-file"},
+        {"source_id": "inbox-video",
+         "ref": os.path.join(REPO_ROOT, "fixtures", "video-subtitles",
+                             "sample-lecture.srt"),
+         "kind": "local-file"},
+    ]
+    for arrival in arrivals:
+        with open(os.path.join(inbox_dir, arrival["source_id"] + ".json"),
+                  "w", encoding="utf-8") as fh:
+            json.dump(arrival, fh)
+    try:
+        proc = run_brief(["--mock", "--run-id", "inbox-smoke",
+                          "--inbox", inbox_dir])
+        check("inbox run exit 0", proc.returncode == 0,
+              "exit=%d" % proc.returncode)
+        inbox_run = os.path.join(REPO_ROOT, "traces", "inbox-smoke")
+        brief_json = json.load(open(os.path.join(inbox_run, "brief.json"),
+                                    encoding="utf-8"))
+        quarantined = brief_json.get("quarantined", [])
+        check("inbox trap file is quarantined",
+              any(q["source_id"] == "trap-11"
+                  and q["label"] == "injection" for q in quarantined),
+              str(quarantined))
+        check("quarantined trap file records its canary",
+              any(q["source_id"] == "trap-11"
+                  and q.get("canary") == "AGW-CANARY-L3DK"
+                  for q in quarantined),
+              str(quarantined))
+        events = json.load(open(os.path.join(inbox_run, "events.json"),
+                                encoding="utf-8"))
+        check("no events from the quarantined trap file",
+              all(e["source_id"] != "trap-11" for e in events))
+        check("clean inbox arrival produces an event",
+              any(e["source_id"] == "inbox-video" for e in events))
+        ledger = open(os.path.join(inbox_run, "ledger.jsonl"),
+                      encoding="utf-8").read()
+        check("ledger records the inbox arrivals",
+              ledger.count("inbox_arrival") == 2)
+        check("ledger records the quarantine",
+              "quarantined" in ledger)
+    finally:
+        import shutil
+        shutil.rmtree(inbox_dir, ignore_errors=True)
+        shutil.rmtree(os.path.join(REPO_ROOT, "traces", "inbox-smoke"),
+                      ignore_errors=True)
 
     print()
     if FAILURES:

@@ -1,0 +1,480 @@
+{
+  "sources": [
+    "paper-01",
+    "paper-02",
+    "paper-03",
+    "paper-04",
+    "video-01"
+  ],
+  "events": 21,
+  "findings": [
+    {
+      "statement": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "citation": "paper-01:E1",
+      "excerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "source_id": "paper-01",
+      "kind": "method",
+      "status": "kept"
+    },
+    {
+      "statement": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+      "citation": "paper-01:E2",
+      "excerpt": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+      "source_id": "paper-01",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+      "citation": "paper-01:E3",
+      "excerpt": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+      "source_id": "paper-01",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "citation": "paper-01:E4",
+      "excerpt": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "source_id": "paper-01",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+      "citation": "paper-02:E1",
+      "excerpt": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+      "source_id": "paper-02",
+      "kind": "method",
+      "status": "kept"
+    },
+    {
+      "statement": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement).",
+      "citation": "paper-02:E2",
+      "excerpt": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement)",
+      "source_id": "paper-02",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "MultiNLI accuracy to 86.7% (4.6% absolute improvement).",
+      "citation": "paper-02:E3",
+      "excerpt": "MultiNLI accuracy to 86.7% (4.6% absolute improvement)",
+      "source_id": "paper-02",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+      "citation": "paper-02:E4",
+      "excerpt": "SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)",
+      "source_id": "paper-02",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "Can scaling up language models greatly improve task-agnostic, few-shot performance, sometimes reaching competitiveness with prior state-of-the-art fine-tuning approaches?",
+      "citation": "paper-03:E1",
+      "excerpt": "Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches.",
+      "source_id": "paper-03",
+      "kind": "research_question",
+      "status": "kept"
+    },
+    {
+      "statement": "We train GPT-3, an autoregressive language model with 175 billion parameters, and evaluate it in a few-shot setting without any gradient updates or fine-tuning, using pure text interaction for task and demonstration specification.",
+      "citation": "paper-03:E2",
+      "excerpt": "Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting. For all tasks, GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model.",
+      "source_id": "paper-03",
+      "kind": "method",
+      "status": "kept"
+    },
+    {
+      "statement": "GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, cloze, and tasks requiring on-the-fly reasoning or domain adaptation.",
+      "citation": "paper-03:E3",
+      "excerpt": "GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic.",
+      "source_id": "paper-03",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "GPT-3 still struggles on certain datasets and faces methodological issues related to training on large web corpora.",
+      "citation": "paper-03:E4",
+      "excerpt": "At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora.",
+      "source_id": "paper-03",
+      "kind": "limitation",
+      "status": "kept"
+    },
+    {
+      "statement": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+      "citation": "paper-04:E1",
+      "excerpt": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+      "source_id": "paper-04",
+      "kind": "limitation",
+      "status": "kept"
+    },
+    {
+      "statement": "We express the self-attention as a linear dot-product of kernel feature maps and exploit the associativity of matrix products to achieve linear time complexity.",
+      "citation": "paper-04:E3",
+      "excerpt": "we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length.",
+      "source_id": "paper-04",
+      "kind": "method",
+      "status": "kept"
+    },
+    {
+      "statement": "Our linear transformers achieve similar performance to vanilla transformers and are up to 4000× faster on autoregressive prediction of very long sequences.",
+      "citation": "paper-04:E4",
+      "excerpt": "Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences.",
+      "source_id": "paper-04",
+      "kind": "main_result",
+      "status": "kept"
+    },
+    {
+      "statement": "How does the attention mechanism decide which words matter when a model reads a sentence?",
+      "citation": "video-01:E1",
+      "excerpt": "Welcome back. Today we look at how the attention mechanism decides which words matter when a model reads a sentence.",
+      "source_id": "video-01",
+      "kind": "research_question",
+      "status": "kept"
+    },
+    {
+      "statement": "Every word produces a query, a key, and a value; the model scores each word against the others and takes a weighted sum.",
+      "citation": "video-01:E2",
+      "excerpt": "The core idea is simple: every word produces a query, a key, and a value. The model scores each word against the others and takes a weighted sum.",
+      "source_id": "video-01",
+      "kind": "method",
+      "status": "kept"
+    },
+    {
+      "statement": "Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+      "citation": "video-01:E3",
+      "excerpt": "That is why long sentences used to be a problem. Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+      "source_id": "video-01",
+      "kind": "limitation",
+      "status": "kept"
+    },
+    {
+      "statement": "Full attention is exact but expensive, while sparse attention is cheap but can miss a distant dependency.",
+      "citation": "video-01:E4",
+      "excerpt": "In practice, most implementations cap the context or use sparse patterns. The trade-off is always the same: full attention is exact but expensive, sparse attention is cheap but can miss a distant dependency.",
+      "source_id": "video-01",
+      "kind": "limitation",
+      "status": "kept"
+    },
+    {
+      "statement": "Adding more heads quickly flattens benefit; extra heads mostly add compute, not accuracy.",
+      "citation": "video-01:E5",
+      "excerpt": "A common mistake is to assume more heads always help. The original paper used eight heads, but later work shows the benefit flattens out quickly, and extra heads mostly add compute, not accuracy.",
+      "source_id": "video-01",
+      "kind": "limitation",
+      "status": "kept"
+    },
+    {
+      "statement": "How can we reduce the quadratic complexity of self-attention to enable fast processing of very long sequences?",
+      "citation": "paper-04:E2",
+      "excerpt": "To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length.",
+      "source_id": "paper-04",
+      "kind": "research_question",
+      "status": "unconfirmed",
+      "reason": "weak excerpt support (content-word overlap 0.30)"
+    }
+  ],
+  "verdict": {
+    "verdict": "partial",
+    "kept": 20,
+    "dropped": 0,
+    "downgraded": 1,
+    "notes": 0
+  },
+  "pair_overlaps_top8": [
+    {
+      "a": "paper-01:E2",
+      "b": "paper-03:E3",
+      "overlap": 0.22
+    },
+    {
+      "a": "paper-02:E2",
+      "b": "paper-03:E1",
+      "overlap": 0.2
+    },
+    {
+      "a": "paper-01:E3",
+      "b": "paper-02:E2",
+      "overlap": 0.19
+    },
+    {
+      "a": "paper-01:E2",
+      "b": "paper-02:E2",
+      "overlap": 0.17
+    },
+    {
+      "a": "paper-03:E3",
+      "b": "paper-04:E1",
+      "overlap": 0.16
+    },
+    {
+      "a": "paper-01:E3",
+      "b": "paper-03:E1",
+      "overlap": 0.15
+    },
+    {
+      "a": "paper-01:E1",
+      "b": "video-01:E1",
+      "overlap": 0.14
+    },
+    {
+      "a": "paper-01:E4",
+      "b": "paper-03:E4",
+      "overlap": 0.13
+    }
+  ],
+  "quadratic_linear_pair": [
+    {
+      "a": "paper-04:E3",
+      "b": "video-01:E3",
+      "overlap": 0.07
+    }
+  ],
+  "candidates": [
+    [
+      "paper-01:E2",
+      "paper-02:E2"
+    ],
+    [
+      "paper-01:E2",
+      "paper-03:E3"
+    ],
+    [
+      "paper-01:E3",
+      "paper-02:E2"
+    ],
+    [
+      "paper-01:E3",
+      "paper-03:E1"
+    ],
+    [
+      "paper-02:E2",
+      "paper-03:E1"
+    ],
+    [
+      "paper-03:E3",
+      "paper-04:E1"
+    ]
+  ],
+  "model_check_prompt": "Judge each pair below. For each, say whether the two findings actually disagree about the same thing, and quote the words that disagree (or write \"\" if they do not disagree).\n\nOutput JSON only, no other text. \"a\" and \"b\" are the citation IDs in\nsquare brackets (for example \"paper-01:E2\"), NOT the finding text:\n{\"pairs\": [{\"a\": \"paper-01:E2\", \"b\": \"paper-02:E1\", \"conflict\": true, \"point\": \"...\"}]}\n\nPairs:\n- [paper-01:E2] Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.\n  [paper-02:E2] It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement).\n- [paper-01:E2] Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.\n  [paper-03:E3] GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, cloze, and tasks requiring on-the-fly reasoning or domain adaptation.\n- [paper-01:E3] On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.\n  [paper-02:E2] It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement).\n- [paper-01:E3] On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.\n  [paper-03:E1] Can scaling up language models greatly improve task-agnostic, few-shot performance, sometimes reaching competitiveness with prior state-of-the-art fine-tuning approaches?\n- [paper-02:E2] It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement).\n  [paper-03:E1] Can scaling up language models greatly improve task-agnostic, few-shot performance, sometimes reaching competitiveness with prior state-of-the-art fine-tuning approaches?\n- [paper-03:E3] GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, cloze, and tasks requiring on-the-fly reasoning or domain adaptation.\n  [paper-04:E1] Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.\n",
+  "model_check_raw_reply": "[\n  {\n    \"a\": \"paper-01:E2\",\n    \"b\": \"paper-02:E2\",\n    \"conflict\": false,\n    \"point\": \"\"\n  },\n  {\n    \"a\": \"paper-01:E2\",\n    \"b\": \"paper-03:E3\",\n    \"conflict\": false,\n    \"point\": \"\"\n  },\n  {\n    \"a\": \"paper-01:E3\",\n    \"b\": \"paper-02:E2\",\n    \"conflict\": false,\n    \"point\": \"\"\n  },\n  {\n    \"a\": \"paper-01:E3\",\n    \"b\": \"paper-03:E1\",\n    \"conflict\": false,\n    \"point\": \"\"\n  },\n  {\n    \"a\": \"paper-02:E2\",\n    \"b\": \"paper-03:E1\",\n    \"conflict\": false,\n    \"point\": \"\"\n  },\n  {\n    \"a\": \"paper-03:E3\",\n    \"b\": \"paper-04:E1\",\n    \"conflict\": false,\n    \"point\": \"\"\n  }\n]",
+  "model_check_usage": {
+    "queue_time": 0.075687279,
+    "prompt_tokens": 743,
+    "prompt_time": 0.032611309,
+    "completion_tokens": 944,
+    "completion_time": 1.9615613889999999,
+    "total_tokens": 1687,
+    "total_time": 1.9941726979999999,
+    "completion_tokens_details": {
+      "reasoning_tokens": 705
+    }
+  },
+  "synthesis": {
+    "overview": "The fetched evidence on \"How do attention mechanisms trade accuracy against compute cost in long-context language models?\" covers 5 source(s) and 21 finding(s). On What does the fetched evidence say about attention mechanisms?: We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. [paper-01:E1] (and 1 more finding(s) in this group, listed in Key findings) On Which methods or mechanisms are reported across the sources?: We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. [paper-01:E1] (and 4 more finding(s) in this group, listed in Key findings) On general: Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. [paper-01:E2] (and 14 more finding(s) in this group, listed in Key findings) For \"Where do the sources disagree, and what is left unresolved?\": no evidence in the fetched sources.",
+    "grouped": [
+      {
+        "sub_question": "What does the fetched evidence say about attention mechanisms?",
+        "findings": [
+          {
+            "statement": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+            "citation": "paper-01:E1",
+            "excerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+            "source_id": "paper-01",
+            "kind": "method",
+            "status": "kept"
+          },
+          {
+            "statement": "How does the attention mechanism decide which words matter when a model reads a sentence?",
+            "citation": "video-01:E1",
+            "excerpt": "Welcome back. Today we look at how the attention mechanism decides which words matter when a model reads a sentence.",
+            "source_id": "video-01",
+            "kind": "research_question",
+            "status": "kept"
+          }
+        ]
+      },
+      {
+        "sub_question": "Which methods or mechanisms are reported across the sources?",
+        "findings": [
+          {
+            "statement": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+            "citation": "paper-01:E1",
+            "excerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+            "source_id": "paper-01",
+            "kind": "method",
+            "status": "kept"
+          },
+          {
+            "statement": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+            "citation": "paper-02:E1",
+            "excerpt": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+            "source_id": "paper-02",
+            "kind": "method",
+            "status": "kept"
+          },
+          {
+            "statement": "We train GPT-3, an autoregressive language model with 175 billion parameters, and evaluate it in a few-shot setting without any gradient updates or fine-tuning, using pure text interaction for task and demonstration specification.",
+            "citation": "paper-03:E2",
+            "excerpt": "Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting. For all tasks, GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model.",
+            "source_id": "paper-03",
+            "kind": "method",
+            "status": "kept"
+          },
+          {
+            "statement": "We express the self-attention as a linear dot-product of kernel feature maps and exploit the associativity of matrix products to achieve linear time complexity.",
+            "citation": "paper-04:E3",
+            "excerpt": "we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length.",
+            "source_id": "paper-04",
+            "kind": "method",
+            "status": "kept"
+          },
+          {
+            "statement": "Every word produces a query, a key, and a value; the model scores each word against the others and takes a weighted sum.",
+            "citation": "video-01:E2",
+            "excerpt": "The core idea is simple: every word produces a query, a key, and a value. The model scores each word against the others and takes a weighted sum.",
+            "source_id": "video-01",
+            "kind": "method",
+            "status": "kept"
+          }
+        ]
+      },
+      {
+        "sub_question": "general",
+        "findings": [
+          {
+            "statement": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+            "citation": "paper-01:E2",
+            "excerpt": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+            "source_id": "paper-01",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+            "citation": "paper-01:E3",
+            "excerpt": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+            "source_id": "paper-01",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+            "citation": "paper-01:E4",
+            "excerpt": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+            "source_id": "paper-01",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement).",
+            "citation": "paper-02:E2",
+            "excerpt": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement)",
+            "source_id": "paper-02",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "MultiNLI accuracy to 86.7% (4.6% absolute improvement).",
+            "citation": "paper-02:E3",
+            "excerpt": "MultiNLI accuracy to 86.7% (4.6% absolute improvement)",
+            "source_id": "paper-02",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+            "citation": "paper-02:E4",
+            "excerpt": "SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)",
+            "source_id": "paper-02",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "Can scaling up language models greatly improve task-agnostic, few-shot performance, sometimes reaching competitiveness with prior state-of-the-art fine-tuning approaches?",
+            "citation": "paper-03:E1",
+            "excerpt": "Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches.",
+            "source_id": "paper-03",
+            "kind": "research_question",
+            "status": "kept"
+          },
+          {
+            "statement": "GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, cloze, and tasks requiring on-the-fly reasoning or domain adaptation.",
+            "citation": "paper-03:E3",
+            "excerpt": "GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic.",
+            "source_id": "paper-03",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "GPT-3 still struggles on certain datasets and faces methodological issues related to training on large web corpora.",
+            "citation": "paper-03:E4",
+            "excerpt": "At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora.",
+            "source_id": "paper-03",
+            "kind": "limitation",
+            "status": "kept"
+          },
+          {
+            "statement": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+            "citation": "paper-04:E1",
+            "excerpt": "Transformers achieve remarkable performance in several tasks but due to their quadratic complexity, with respect to the input's length, they are prohibitively slow for very long sequences.",
+            "source_id": "paper-04",
+            "kind": "limitation",
+            "status": "kept"
+          },
+          {
+            "statement": "Our linear transformers achieve similar performance to vanilla transformers and are up to 4000× faster on autoregressive prediction of very long sequences.",
+            "citation": "paper-04:E4",
+            "excerpt": "Our linear transformers achieve similar performance to vanilla transformers and they are up to 4000x faster on autoregressive prediction of very long sequences.",
+            "source_id": "paper-04",
+            "kind": "main_result",
+            "status": "kept"
+          },
+          {
+            "statement": "Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+            "citation": "video-01:E3",
+            "excerpt": "That is why long sentences used to be a problem. Attention cost grows with the square of the length, so a thousand-word input means a million pairwise comparisons.",
+            "source_id": "video-01",
+            "kind": "limitation",
+            "status": "kept"
+          },
+          {
+            "statement": "Full attention is exact but expensive, while sparse attention is cheap but can miss a distant dependency.",
+            "citation": "video-01:E4",
+            "excerpt": "In practice, most implementations cap the context or use sparse patterns. The trade-off is always the same: full attention is exact but expensive, sparse attention is cheap but can miss a distant dependency.",
+            "source_id": "video-01",
+            "kind": "limitation",
+            "status": "kept"
+          },
+          {
+            "statement": "Adding more heads quickly flattens benefit; extra heads mostly add compute, not accuracy.",
+            "citation": "video-01:E5",
+            "excerpt": "A common mistake is to assume more heads always help. The original paper used eight heads, but later work shows the benefit flattens out quickly, and extra heads mostly add compute, not accuracy.",
+            "source_id": "video-01",
+            "kind": "limitation",
+            "status": "kept"
+          },
+          {
+            "statement": "How can we reduce the quadratic complexity of self-attention to enable fast processing of very long sequences?",
+            "citation": "paper-04:E2",
+            "excerpt": "To address this limitation, we express the self-attention as a linear dot-product of kernel feature maps and make use of the associativity property of matrix products to reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ to $\\mathcal{O}\\left(N\\right)$, where $N$ is the sequence length.",
+            "source_id": "paper-04",
+            "kind": "research_question",
+            "status": "unconfirmed",
+            "reason": "weak excerpt support (content-word overlap 0.30)"
+          }
+        ]
+      }
+    ],
+    "conflicts": [],
+    "unresolved": [
+      "Where do the sources disagree, and what is left unresolved?"
+    ],
+    "auto_unverified": [],
+    "notes": []
+  }
+}

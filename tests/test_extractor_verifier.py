@@ -193,6 +193,43 @@ def main():
           events2 and any("punctuation" in n for n in problems2),
           "problems=%s" % (problems2,))
 
+    # 1b: LaTeX "$" stripped by the model is rescued, not dropped.
+    # Live case (B3, arXiv:2006.16236): the model re-typed
+    # "$\\mathcal{O}(N^2)$" as "\\mathcal{O}(N^2)$" without the "$"
+    # delimiters. The gate must keep the event and store the exact
+    # source slice, "$" included.
+    fake3 = FakeClient([{"text": json.dumps({
+        "source_id": "paper-04", "events": [{
+            "event_id": "E1", "kind": "method",
+            "statement": "Linear attention reduces the complexity from "
+                         "quadratic to linear.",
+            "entities": ["linear attention"],
+            "excerpt": "to reduce the complexity from \\mathcal{O}"
+                       "\\left(N^2\\right) to \\mathcal{O}\\left(N\\right)",
+            "excerpt_offset": "abstract"}], "note": "",
+        "suspicious_input": ""}),
+        "prompt_tokens": 1, "completion_tokens": 1}])
+    latex_content = {
+        "title": "Transformers are RNNs",
+        "authors": ["Angelos Katharopoulos"], "year": 2020,
+        "text": "To address this limitation, we express the self-attention "
+                "as a linear dot-product of kernel feature maps and make "
+                "use of the associativity property of matrix products to "
+                "reduce the complexity from $\\mathcal{O}\\left(N^2\\right)$ "
+                "to $\\mathcal{O}\\left(N\\right)$, where N is the sequence "
+                "length.",
+        "kind": "paper"}
+    events3, problems3, _ = extract_events(
+        fake3, None, "paper-04", latex_content, Budget(), kill, FakeTrace())
+    check("latex-dollar excerpt kept", len(events3) == 1,
+          "events=%d problems=%s" % (len(events3), problems3))
+    check("latex-dollar excerpt keeps the source $",
+          events3 and "$\\mathcal{O}" in events3[0]["excerpt"],
+          "excerpt=%r" % (events3[0]["excerpt"] if events3 else "",))
+    check("latex-dollar excerpt noted",
+          events3 and any("punctuation" in n for n in problems3),
+          "problems=%s" % (problems3,))
+
     # 2: non-verbatim excerpt is dropped, statement rescue works.
     bad = json.loads(GOOD_REPLY["text"])
     bad["events"][0]["excerpt"] = "This sentence is nowhere in the paper."

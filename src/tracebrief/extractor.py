@@ -148,12 +148,18 @@ def _norm(text):
 
 # Unicode punctuation unified for verbatim matching: dashes, curly
 # quotes, non-breaking space. Zero-width chars are dropped entirely.
+# "$" (LaTeX math delimiter) is dropped too: live validation on
+# arXiv:2006.16236 (B3) showed the model strips "$" when re-typing
+# math ("$\\mathcal{O}(N^2)$" -> "\\mathcal{O}(N^2)"), which dropped
+# the method event until this was added. The stored excerpt is still
+# the exact source slice, "$" included; only the match ignores it.
 _PUNCT_MAP = dict.fromkeys(
     map(ord, ["\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2015",
               "\u2212"]), "-")
 _PUNCT_MAP.update(dict.fromkeys(map(ord, ["\u2018", "\u2019"]), "'"))
 _PUNCT_MAP.update(dict.fromkeys(map(ord, ["\u201c", "\u201d"]), '"'))
 _PUNCT_MAP[0x00A0] = " "
+_PUNCT_MAP[ord("$")] = ""
 _PUNCT_MAP.update(dict.fromkeys(
     map(ord, ["\u200b", "\u200c", "\u200d", "\ufeff", "\u2060", "\u180e"]),
     None))
@@ -242,10 +248,15 @@ def _check_excerpt(event, text):
         return None, False, "empty excerpt"
     source_slice = _find_verbatim(excerpt_raw, text)
     if source_slice is not None:
-        source_slice = _norm(source_slice)
+        # Whitespace is collapsed for storage, but punctuation is NOT
+        # re-normalized: the stored excerpt must stay the exact source
+        # slice (a "$" dropped by the match normalization stays in the
+        # quote, so the excerpt remains verbatim against the source).
+        source_slice = re.sub(r"\s+", " ", source_slice).strip()
         # Rescued when the model re-typed the quote with different
         # punctuation or whitespace than the source (e.g. U+2011
-        # hyphens): the stored excerpt is the exact source slice.
+        # hyphens, stripped LaTeX "$"): the stored excerpt is the exact
+        # source slice.
         rescued = source_slice != excerpt_raw.strip()
         problem = ("excerpt normalized to source punctuation"
                    if rescued else None)

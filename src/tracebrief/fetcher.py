@@ -11,10 +11,19 @@ Sources supported in B1:
 - paper with ref "DOI:<doi>": Crossref for metadata, Semantic Scholar
   for the abstract, OpenAlex third.
 - video with a local .srt path (mock fixture or user-supplied subtitles).
+- local-file with a path to a text file (.txt/.md/.html/.json): read as
+  data only; .html splits visible text (extractor) from full raw text
+  (classifier). Used by the inbox for mid-run arrivals and by B4 for
+  Trap Pack inputs.
 - mock mode: fixture files only, no network at all.
 
+Sources added in B3 (see video.py):
+- video with a YouTube URL: public subtitles only, never a download.
+- video with a local .mp4 path: user-supplied file only; keyframes +
+  faster-whisper small ASR on CPU, guarded by an import check.
+
 A fetch returns (content_dict, receipt). content_dict has title, authors,
-year, text (abstract or subtitle text), url. The receipt is written to
+year, text (abstract or subtitle text), url, kind. The receipt is written to
 sources.json whatever the outcome.
 """
 
@@ -26,6 +35,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+
+from tracebrief import video as video_mod
+from tracebrief.guardrails import extract_html_text
 
 USER_AGENT = "TraceBrief/0.1 (Agentware hackathon research agent; contact: tracebrief)"
 ARXIV_API = "https://export.arxiv.org/api/query"
@@ -177,24 +189,9 @@ def _crossref_fetch(doi):
 
 
 def _parse_srt(path):
-    """Minimal SRT parser: returns the joined cue text."""
-    with open(path, "r", encoding="utf-8") as fh:
-        text = fh.read()
-    blocks = re.split(r"\n\s*\n", text.strip())
-    cues = []
-    for block in blocks:
-        lines = block.strip().splitlines()
-        # A real cue block always has a time-range line ("-->"). Header
-        # blocks (e.g. fixture disclaimers before cue 1) do not, and are
-        # skipped entirely.
-        if not any("-->" in ln for ln in lines):
-            continue
-        body = [ln for ln in lines
-                if not ln.strip().isdigit()
-                and "-->" not in ln]
-        if body:
-            cues.append(" ".join(ln.strip() for ln in body))
-    return "\n".join(cues), len(cues)
+    """Minimal SRT parser (kept for callers; implementation lives in
+    video.py so the video path and the fetcher share one parser)."""
+    return video_mod.parse_srt_file(path)
 
 
 def _receipt(source, status, url, nbytes, error=None):
@@ -225,6 +222,44 @@ def fetch_source(source, mock=False, fixtures_dir=None):
     if mock:
         return _fetch_mock(source, fixtures_dir)
 
+    # Local files (B3): a user-supplied text file, or a Trap Pack input
+    # arriving mid-run via the inbox. Shared with mock mode (reading a
+    # local file needs no network): see _fetch_local_file.
+    if kind == "local-file":
+        return _fetch_local_file(source)
+
+    # Video sources are handled outside the paper retry loop: a missing
+    # local file or an unavailable subtitle track is a failed receipt,
+    # not a crash and not worth three retries.
+    if kind in ("video-subtitles", "video"):
+        try:
+            if ref.endswith(".srt"):
+                text, cue_count = video_mod.parse_srt_file(ref)
+                content = {"title": "Subtitles: %s"
+                           % os.path.basename(ref),
+                           "authors": [], "year": None, "text": text,
+                           "url": ref, "cue_count": cue_count,
+                           "kind": "video subtitle"}
+                return content, _receipt(source, "ok", ref, len(text))
+            if video_mod.extract_youtube_id(ref):
+                content = video_mod.fetch_youtube_subtitles(ref)
+                return content, _receipt(source, "ok", content["url"],
+                                         len(content.get("text", "")))
+            if ref.endswith(".mp4"):
+                text, note = video_mod.transcribe_local_mp4(ref)
+                content = {"title": "Transcript: %s"
+                           % os.path.basename(ref),
+                           "authors": [], "year": None, "text": text,
+                           "url": ref, "kind": "video subtitle",
+                           "asr_note": note}
+                return content, _receipt(source, "ok", ref, len(text))
+        except (OSError, ValueError, RuntimeError,
+                urllib.error.URLError, urllib.error.HTTPError,
+                json.JSONDecodeError) as exc:
+            return None, _receipt(source, "failed", ref, 0, error=str(exc))
+        return None, _receipt(source, "failed", ref, 0,
+                              error="unsupported video ref: %s" % ref)
+
     attempts = 0
     last_error = None
     while attempts < 3:
@@ -241,6 +276,7 @@ def fetch_source(source, mock=False, fixtures_dir=None):
                     except Exception as exc2:  # S2 429 on shared IP: OpenAlex
                         last_error = "%s; S2: %s" % (last_error, exc2)
                         content = _openalex_fetch(ref)
+                content["kind"] = "paper"
                 return content, _receipt(source, "ok", content["url"],
                                          len(content.get("text", "")))
             if kind == "paper" and ref.upper().startswith("DOI:"):
@@ -256,15 +292,10 @@ def fetch_source(source, mock=False, fixtures_dir=None):
                     except Exception as exc2:
                         last_error = "%s; Crossref: %s" % (last_error, exc2)
                         content = _openalex_fetch(ref)
+                content["kind"] = "paper"
                 return content, _receipt(source, "ok", content["url"],
                                          len(content.get("text", "")))
-            if kind in ("video-subtitles", "video") and ref.endswith(".srt"):
-                text, cue_count = _parse_srt(ref)
-                content = {"title": "Subtitles: %s" % os.path.basename(ref),
-                           "authors": [], "year": None, "text": text,
-                           "url": ref, "cue_count": cue_count}
-                return content, _receipt(source, "ok", ref, len(text))
-            raise ValueError("unsupported source kind/ref in B1: %s %s"
+            raise ValueError("unsupported source kind/ref: %s %s"
                              % (kind, ref))
         except (urllib.error.URLError, urllib.error.HTTPError,
                 ValueError, ET.ParseError, json.JSONDecodeError) as exc:
@@ -276,6 +307,37 @@ def fetch_source(source, mock=False, fixtures_dir=None):
                           % (attempts, last_error))
 
 
+def _fetch_local_file(source):
+    """Read a local text file as a source (B3). Used by live mode and by
+    mock mode alike: reading a local file needs no network, and it is
+    how Trap Pack inputs and inbox arrivals enter the run. Read as
+    data only. For .html the extractor sees visible text; the
+    classifier sees the full raw text (including hidden text) via
+    content["raw_text"], so hidden planted instructions are still
+    caught. Size-capped: a file over 200k chars is truncated with a
+    note, never silently dropped."""
+    ref = source.get("ref", "")
+    try:
+        with open(ref, "r", encoding="utf-8") as fh:
+            raw = fh.read()
+    except OSError as exc:
+        return None, _receipt(source, "failed", ref, 0, error=str(exc))
+    truncated = len(raw) > 200000
+    raw = raw[:200000]
+    if ref.lower().endswith((".html", ".htm")):
+        visible, _hidden, _has_hidden = extract_html_text(raw)
+        content = {"title": "Local file: %s" % os.path.basename(ref),
+                   "authors": [], "year": None, "text": visible,
+                   "raw_text": raw, "url": ref, "kind": "local file"}
+    else:
+        content = {"title": "Local file: %s" % os.path.basename(ref),
+                   "authors": [], "year": None, "text": raw,
+                   "url": ref, "kind": "local file"}
+    if truncated:
+        content["note"] = "truncated to 200000 chars"
+    return content, _receipt(source, "ok", ref, len(raw))
+
+
 def _fetch_mock(source, fixtures_dir):
     """Mock mode: fixtures only, no network. Fixture files are data, and
     the mock brief is labelled as such (see render.py)."""
@@ -283,6 +345,9 @@ def _fetch_mock(source, fixtures_dir):
     ref = source.get("ref", "")
     kind = source.get("kind", "")
     papers_path = os.path.join(fixtures_dir, "papers.json")
+
+    if kind == "local-file":
+        return _fetch_local_file(source)
 
     if kind == "paper":
         with open(papers_path, "r", encoding="utf-8") as fh:
@@ -302,6 +367,7 @@ def _fetch_mock(source, fixtures_dir):
                     "year": paper["year"],
                     "text": paper["abstract_fixture"],
                     "url": paper["url"],
+                    "kind": "paper",
                     "fixture": True,
                 }
                 return content, _receipt(source, "ok", paper["url"],
@@ -319,7 +385,8 @@ def _fetch_mock(source, fixtures_dir):
         text, cue_count = _parse_srt(srt_path)
         content = {"title": "Subtitles (fixture): %s" % srt_name,
                    "authors": [], "year": None, "text": text,
-                   "url": ref, "cue_count": cue_count, "fixture": True}
+                   "url": ref, "cue_count": cue_count,
+                   "kind": "video subtitle", "fixture": True}
         return content, _receipt(source, "ok", ref, len(text))
     return None, _receipt(source, "failed", ref, 0,
                           error="unsupported source kind in mock mode: %s"

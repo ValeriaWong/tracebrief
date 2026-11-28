@@ -25,6 +25,7 @@ def build_findings(events):
             "citation": "%s:%s" % (event["source_id"], event["event_id"]),
             "excerpt": event["excerpt"][:MAX_EXCERPT_CHARS],
             "source_id": event["source_id"],
+            "kind": event.get("kind"),
         })
     return findings
 
@@ -49,13 +50,21 @@ def _mock_verifier(findings, event_ids):
 def render_brief(topic, events, receipts, quarantined, not_fetched,
                  plan, model, budget_summary, calls_used, mock=False,
                  exit_reason=None, findings=None, dropped=None,
-                 downgraded=None, verdict=None):
+                 downgraded=None, verdict=None, synthesis=None):
     """Build (brief.md, brief.json). All inputs are plain data structures.
 
     When findings/dropped/downgraded/verdict are supplied (B2 verifier
     output), they are used as-is: kept + downgraded findings ship,
     dropped claims are listed. Otherwise the B1 mock verifier (citation
     set-membership only) runs over the draft findings.
+
+    When synthesis is supplied (B3 synthesizer output), the overview
+    and the conflicts section come from it: conflicts are shown side
+    by side with both sides and their citations, unresolved
+    sub-questions are listed, and numbers the verifier could not
+    confirm carry an explicit (auto_unverified) tag. Without synthesis
+    (partial briefs, B1/B2-era callers) the old placeholder text is
+    used and the brief says synthesis did not run.
     """
     event_ids = {"%s:%s" % (e["source_id"], e["event_id"]) for e in events}
 
@@ -76,8 +85,45 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     else:
         overview = ("No findings could be supported from the fetched "
                     "evidence on \"%s\"." % topic)
+    if synthesis is not None:
+        overview = synthesis["overview"]
 
     shipped = kept + downgraded
+    conflicts_md = []
+    conflicts_json = []
+    unresolved_md = []
+    if synthesis is not None:
+        for conflict in synthesis.get("conflicts", []):
+            side_a, side_b = conflict["side_a"], conflict["side_b"]
+            conflicts_md.append({
+                "point": conflict["point"],
+                "side_a": side_a,
+                "side_b": side_b,
+                "status": conflict.get("status", "unresolved"),
+                "detected_by": conflict.get("detected_by", ""),
+            })
+            conflicts_json.append({
+                "point": conflict["point"],
+                "side_a": {"citation": side_a.get("citation"),
+                           "statement": side_a.get("statement"),
+                           "excerpt": side_a.get("excerpt")},
+                "side_b": {"citation": side_b.get("citation"),
+                           "statement": side_b.get("statement"),
+                           "excerpt": side_b.get("excerpt")},
+                "status": conflict.get("status", "unresolved"),
+                "detected_by": conflict.get("detected_by", ""),
+            })
+        for question in synthesis.get("unresolved", []):
+            unresolved_md.append(question)
+        if not conflicts_md:
+            conflicts_md = ["No conflicts detected among the verified "
+                            "findings."]
+    elif kept:
+        conflicts_md = ["No conflicts detected among the fetched events. "
+                        "Synthesis did not run for this brief."]
+    else:
+        conflicts_md = ["No evidence was fetched, so no conflict "
+                        "assessment is possible."]
     brief_json = {
         "topic": topic,
         "mock": mock,
@@ -108,12 +154,21 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
             for r in receipts
         ],
         "conflicts_and_uncertainties": (
-            ["No conflicts detected among the fetched events. "
-             "Mock mode extracts one event per source; full conflict "
-             "detection is B3."]
-            if kept else
-            ["No evidence was fetched, so no conflict assessment is possible."]
+            (["Conflict: %s" % c["point"] for c in conflicts_json]
+             + ["Unresolved: %s — no evidence in the fetched sources."
+                % q for q in unresolved_md])
+            or (["No conflicts detected among the verified findings."]
+                if synthesis is not None else
+                ["No conflicts detected among the fetched events. "
+                 "Synthesis did not run for this brief."])
+        ) if kept else (
+            ["No evidence was fetched, so no conflict assessment is "
+             "possible."]
         ),
+        "conflicts": conflicts_json,
+        "unresolved_subquestions": unresolved_md,
+        "auto_unverified": (synthesis or {}).get("auto_unverified", []),
+        "grouped_findings": (synthesis or {}).get("grouped", []),
         "quarantined": quarantined,
         "not_fetched": not_fetched,
         "method": {
@@ -141,10 +196,14 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     lines.append("")
     if shipped:
         for finding in shipped:
+            tag = ""
             if finding.get("status") == "unconfirmed":
-                lines.append("- %s [%s] (unconfirmed: %s)"
+                tag = " (unconfirmed: %s)" % finding.get("reason", "")
+                if "auto_unverified" in finding.get("reason", ""):
+                    tag += " [auto_unverified]"
+                lines.append("- %s [%s]%s"
                              % (finding["statement"], finding["citation"],
-                                finding.get("reason", "")))
+                                tag))
             else:
                 lines.append("- %s [%s]" % (finding["statement"],
                                              finding["citation"]))
@@ -176,8 +235,28 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     lines.append("")
     lines.append("## Conflicts and uncertainties")
     lines.append("")
-    for item in brief_json["conflicts_and_uncertainties"]:
-        lines.append("- %s" % item)
+    if conflicts_md and isinstance(conflicts_md[0], dict):
+        for conflict in conflicts_md:
+            side_a, side_b = conflict["side_a"], conflict["side_b"]
+            lines.append("- Conflict: %s" % conflict["point"])
+            lines.append("  - Side A [%s]: %s"
+                         % (side_a.get("citation"),
+                            side_a.get("statement")))
+            lines.append("    Excerpt: %s" % side_a.get("excerpt"))
+            lines.append("  - Side B [%s]: %s"
+                         % (side_b.get("citation"),
+                            side_b.get("statement")))
+            lines.append("    Excerpt: %s" % side_b.get("excerpt"))
+            lines.append("  - Status: %s — both sides are kept; this brief "
+                         "does not pick a winner. (detected by %s)"
+                         % (conflict.get("status", "unresolved"),
+                            conflict.get("detected_by", "synthesizer")))
+    else:
+        for item in conflicts_md:
+            lines.append("- %s" % item)
+    for question in unresolved_md:
+        lines.append("- Unresolved: %s — no evidence in the fetched "
+                     "sources." % question)
     if quarantined:
         lines.append("")
         lines.append("Quarantined inputs (logged in the trace, excluded "
