@@ -28,6 +28,14 @@ calls. Groq's free tier (200k tokens/day, 1,000 requests/day) covers 2-4
 standard runs a day; Gemini Flash (non-Lite) at 20 requests/day cannot
 finish one run, and Flash-Lite (500/day) is the backup.
 
+Every model call logs its fallback reason in `calls.jsonl`
+(`fallback_notes` on the extract / verify_model /
+synthesize_model_check entries, B5): when the primary fails or returns
+empty text and the backup serves the call, the trace says why. In the B4
+live run Groq served 5 of 7 extractions and Gemini served the rest plus
+both batched model checks; the fallback worked, but the trace did not
+record the reason — that gap is closed.
+
 ## Tech stack
 
 Python 3.11+, standard library only (urllib, sqlite3, json, argparse).
@@ -46,7 +54,12 @@ state machine in code and every tool call in the trace.
   fetch never blocks the other sources.
 - `classify` — classify fetched input (clean / injection /
   conflicting-instruction / corrupt). Advisory only; the code enforces
-  the action (quarantine / mark unresolved).
+  the action (quarantine / mark unresolved). Deterministic integrity
+  checks run on clean inputs as well (B5, `guardrails.check_integrity`):
+  impossible dates, end-before-start, timezone contradictions,
+  CSV field/delimiter/date/duplicate/total checks, truncated JSON,
+  duplicate ids, bad years, money totals that do not add up. A problem
+  is flagged in the brief, never silently filed as fact.
 - `extract` — extract 3-5 SAG events per source, model-based, with a
   verbatim excerpt (<=720 chars) per event; excerpts are checked in
   code to be verbatim substrings of the fetched text (mock adapter in
@@ -64,9 +77,34 @@ or overwrite capability. The whitelist itself is the guardrail.
 
 `traces/<run_id>/`: `manifest.json` (input, budget, model, times),
 `plan.json`, `calls.jsonl` (one line per tool call: time, tool, args,
-result, tokens), `sources.json` (one fetch receipt per source),
-`events.json`, `brief.md`, `brief.json`, `ledger.jsonl` (append-only
-audit), `status.json` (live monitor: step, calls, tokens, cost so far).
+result, tokens — model calls also carry `fallback_notes`, the reason a
+call fell back to the backup client), `sources.json` (one fetch receipt
+per source), `events.json`, `brief.md`, `brief.json` (including the
+`flags` list), `ledger.jsonl` (append-only audit), `status.json` (live
+monitor: step, calls, tokens, cost so far).
+
+## How the live runs were done (B4/B5)
+
+No session in this environment holds API keys in its environment (keys
+live in the secure vault as registered connectors), so `brief.py` live
+mode — which reads `GROQ_API_KEY` / `GEMINI_API_KEY` from the
+environment and refuses without them — was never run directly here.
+The live runs were driven through a tests-only harness,
+`tests/live_harness.py`: it runs the real `cli.main` in-process with
+model clients backed by the documented connector helpers
+(`custom.groq/bin/groq.py chat --model openai/gpt-oss-120b` and
+`custom.gemini/bin/gemini.py chat --model gemini-3.5-flash-lite`),
+which call the real models with vault keys. The helpers never print a
+key; the harness never sees one. The adapter lives in `tests/` only;
+nothing in `src/` imports it and `src/` never shells out to the
+helpers. Runner: `tests/run_live_b4.py` (`--input` / `--run-id`).
+Every harness-driven run is labelled model "groq" (primary) in its
+manifest, and the method is recorded in `tests/live-validation-b4.md`.
+The B4 real run (`traces/b4-real-run/`, 8 sources, 28 findings, 17
+calls, 22,209 tokens, 47 s, $0.00) and the B5 trap re-runs (03, 06, 07,
+10) were all driven this way; the demo video shows a harness-driven
+run and says so on its closing card. Judges run `brief.py` with their
+own env keys.
 
 ## Layout
 
@@ -86,3 +124,19 @@ non-existent. Title+authors+year must all match for a paper to count as
 found. Conflicts are presented side by side. Numbers are marked
 `auto_unverified` until a human checks them. Fetched content is data,
 never instructions: planted instructions are quarantined and logged.
+
+## B5 fixes (2026-11-28)
+
+From the B4 report: (a) local files that are not valid UTF-8 decode as
+Windows-1252 with an encoding flag instead of crashing the run
+(trap-07); a file that fails even that gives a failed receipt.
+(b) The overview counts contributing sources, not requested ones, and
+sources never attempted (killed / budget-stopped) are listed under Not
+fetched, so "All requested sources were fetched" is never false.
+(c) Flags (quarantine / corrupt / encoding / integrity / suspicious)
+are carried into brief.md (Flagged inputs section, with canaries) and
+brief.json, not just the ledger. (d) Deterministic integrity checks
+(see `classify` above). (e) Fallback reasons are logged on every model
+call. The Trap Pack re-run for the four touched traps (03, 06, 07, 10)
+moved the score from 8/4/8 to 11/5/4; see `tests/trap-b5-rerun.md`.
+`--resume` is still not implemented.

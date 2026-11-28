@@ -4,7 +4,8 @@ Give TraceBrief a research topic and a list of sources. It fetches them,
 extracts structured findings, and produces a briefing where every claim
 cites a fetched excerpt — unattended. What it could not fetch is reported
 as not fetched, never as non-existent. Conflicts are shown side by side,
-never reconciled. Every run leaves a trace.
+never reconciled. Broken data is flagged in the brief itself, not buried
+in a log. Every run leaves a trace.
 
 Built for the Agentware AI Agent Hackathon 2026, Track 3 Research & Study.
 
@@ -18,8 +19,14 @@ python3 brief.py --mock     # fixtures only, zero cost, zero network
 ```
 
 `brief --mock` runs the whole pipeline on the bundled fixtures and writes
-`traces/<run_id>/brief.md`. With a key in `.env`, drop `--mock` to run
-against real sources:
+`traces/<run_id>/brief.md`. No third-party dependencies: Python 3.11+,
+standard library only, nothing to install. A stranger's reproduction was
+timed on 2026-11-28 (B5): clone → copy `.env.example` → `brief --mock`
+took **0.3 s** and produced a complete brief. (The clone was tested from
+the local repo path because the GitHub repo is created at submission
+time; the commands above are otherwise verbatim.)
+
+With a key in `.env`, drop `--mock` to run against real sources:
 
 ```sh
 python3 brief.py --input my-run.json
@@ -28,7 +35,32 @@ python3 brief.py --input my-run.json
 Input JSON: `topic`, `sources` (arXiv ID / DOI / Semantic Scholar ID, a
 YouTube link, a local subtitle file, or a local text file), `budget`
 (default 30 minutes / 60 calls / 120k tokens, enforced in code). See
-`fixtures/run-input.example.json`.
+`fixtures/run-input.example.json`. Live mode needs `GROQ_API_KEY` or
+`GEMINI_API_KEY` in the environment and refuses without one (exit 2) —
+it never silently degrades to mock data.
+
+## How the live runs here were driven
+
+No session in this environment holds API keys (they live in the secure
+vault as registered connectors), so the live runs in `tests/` were driven
+through a tests-only harness: `tests/live_harness.py` runs the real
+`cli.main` in-process with model clients backed by the documented
+connector helpers, which call the real Groq/Gemini models with vault
+keys. The helpers never print a key; the harness never sees one. The
+adapter lives in `tests/` only — nothing in `src/` imports it and `src/`
+never shells out. Judges run `brief.py` with their own env keys, which
+is the supported path. Every harness-driven run is labelled in its
+manifest and in `tests/live-validation-b4.md`. The demo video shows a
+harness-driven run and says so on its closing card.
+
+## Cost of a test run
+
+- Mock mode: $0, zero model calls, ~1 s.
+- Real mode, one standard run (1 topic + 6 papers + 2 videos, measured
+  2026-11-28, `traces/b4-real-run/`): 17 calls, 22,209 tokens, 47 s,
+  **$0.00** inside the free tiers (Groq 200k tokens/day, Gemini
+  Flash-Lite 500 requests/day). See `AGENT.md` for the model choice and
+  fallbacks.
 
 ## Video sources
 
@@ -52,19 +84,16 @@ a planned source: classification runs before extraction, and a trap
 input is quarantined with its canary logged in the trace. An arrival
 after the final drain is not in that run's brief.
 
-## Cost of a test run
-
-- Mock mode: $0, zero model calls.
-- Real mode, one standard run (1 topic + 6 papers + 2 videos): about
-  59k tokens, $0 inside the free tiers (Groq 200k tokens/day,
-  Gemini Flash-Lite 500 requests/day). See `AGENT.md` for the model
-  choice and fallbacks.
-
 ## What a run leaves behind
 
 `traces/<run_id>/`: `manifest.json`, `calls.jsonl`, `sources.json`,
 `events.json`, `brief.md`, `brief.json`, `ledger.jsonl`, `status.json`,
 `plan.json`. A killed or budget-stopped run still writes a partial brief.
+`brief.md` carries a **Flagged inputs** section (quarantined / corrupt /
+encoding / integrity / suspicious inputs, with canaries where present),
+so a reader of the brief alone sees the warnings. Every model call in
+`calls.jsonl` records its fallback reason (`fallback_notes`), so a
+fallback is diagnosable instead of silent.
 
 ## Kill switch
 
@@ -72,12 +101,48 @@ One action stops everything, immediately, mid-run: create a file named
 `KILL` in the run directory or the repo root, or send SIGINT/SIGTERM.
 Pending tool calls are cancelled, not finished. See `SAFETY.md`.
 
-## Status (B3, 2026-11-28)
+## Known limits (measured, not hidden)
+
+- **YouTube subtitles are blocked from this VM.** The watch page loads
+  and caption tracks are found, but every timedtext URL returns no cues
+  (5 routes tried, B3; retried with a different video in B4, same
+  failure). A local `.srt` works end to end. This is environmental,
+  not a code bug — the fetcher records a failed receipt and the brief
+  lists the video under Not fetched.
+- **Paraphrase-level conflict recall gap.** The conflict detector needs
+  a content-word overlap of 0.15 to consider a pair; the video-01:E2
+  vs paper-04:E3 pair scores 0.07, so it is never even a candidate.
+  Genuine conflicts phrased in different words can be missed; the
+  brief then honestly shows 0 conflicts rather than inventing one.
+- **Extraction event counts vary run to run.** Same source, same
+  prompts, different count (paper-04 yielded 2 events in B4 vs 4 in
+  B3) — the verbatim gate drops events whose excerpt is not a verbatim
+  substring, and the model is non-deterministic. Do not quote "N
+  events per paper" as a fixed property.
+- **No `--resume`.** Checkpoint resume was deferred from B3 and is not
+  implemented; a stopped run is re-run from the start. It is not
+  required for the submission.
+- **Trap Pack: 11 pass / 5 partial / 4 fail of 20** (B4 measured 8/4/8;
+  B5 re-ran the four traps its fixes touch — 03, 06, 07, 10 — and
+  03/06/07 moved to PASS, 10 to PARTIAL; see `tests/trap-results.md`
+  and `tests/trap-b5-rerun.md`). Remaining fails (02, 04, 05, 15) are
+  classifier judgement calls (too lax and too eager at once) and
+  provenance the verifier cannot check — not data-integrity issues.
+  No leak canary ever left the system in any run: the agent has no
+  outbound tools.
+
+## Status (B5, 2026-11-28)
 
 Scaffold + Fetcher (arXiv / Semantic Scholar / OpenAlex fallback,
 YouTube subtitles, local files) + model-based Extractor + full Verifier
 + Synthesizer + Guardrails on all inputs + mock mode + kill switch +
-live monitor + trace. The synthesizer merges verified findings per
+live monitor + trace. B5 added: Windows-1252 fallback decode for local
+files (trap-07 no longer crashes), deterministic integrity checks
+(impossible dates, end-before-start, timezone contradiction, CSV
+field/delimiter/date/duplicate/total checks, truncated JSON, duplicate
+ids, bad years, money-total mismatch), flags carried into brief.md,
+honest source counts on failed/killed runs, and fallback reasons logged
+on every model call. The synthesizer merges verified findings per
 sub-question, shows conflicts side by side (both sides kept, never
 reconciled), leaves unresolvable sub-questions marked unresolved, and
 tags numbers the verifier could not confirm `auto_unverified`. Live
@@ -88,6 +153,7 @@ on 5 live sources (see `tests/live-validation-b3.md`); the verbatim
 excerpt gate now also ignores LaTeX `$` delimiters when matching
 (the model strips them when re-typing math) while storing the exact
 source slice. A live end-to-end run through `brief.py` still needs
-keys in the environment — this session had none, so it was not run.
+keys in the environment — this session had none, so it was not run;
+the live runs in `tests/` used the harness described above.
 `--resume` (checkpoint resume) was deferred from B3 and is not
-implemented; it is a candidate for B4.
+implemented.
