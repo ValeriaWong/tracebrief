@@ -1,0 +1,25 @@
+{
+  "topic": "Kill-switch test run.",
+  "sources": [
+    {
+      "source_id": "paper-01",
+      "kind": "paper",
+      "ref": "arXiv:1706.03762"
+    },
+    {
+      "source_id": "paper-02",
+      "kind": "paper",
+      "ref": "arXiv:1810.04805"
+    },
+    {
+      "source_id": "paper-03",
+      "kind": "paper",
+      "ref": "arXiv:2005.14165"
+    }
+  ],
+  "budget": {
+    "max_minutes": 10,
+    "max_calls": 20,
+    "max_tokens": 60000
+  }
+}
