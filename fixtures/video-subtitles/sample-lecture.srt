@@ -1,0 +1,47 @@
+NOTE: SYNTHETIC FIXTURE. This is not a real transcript. It was written for
+mock-mode testing of the subtitle path. Do not cite it as a real lecture.
+
+1
+00:00:00,000 --> 00:00:06,000
+Welcome back. Today we look at how the attention mechanism decides which
+words matter when a model reads a sentence.
+
+2
+00:00:06,000 --> 00:00:14,000
+The core idea is simple: every word produces a query, a key, and a value.
+The model scores each word against the others and takes a weighted sum.
+
+3
+00:00:14,000 --> 00:00:24,000
+That is why long sentences used to be a problem. Attention cost grows with
+the square of the length, so a thousand-word input means a million pairwise
+comparisons.
+
+4
+00:00:24,000 --> 00:00:36,000
+In practice, most implementations cap the context or use sparse patterns.
+The trade-off is always the same: full attention is exact but expensive,
+sparse attention is cheap but can miss a distant dependency.
+
+5
+00:00:36,000 --> 00:00:48,000
+A common mistake is to assume more heads always help. The original paper
+used eight heads, but later work shows the benefit flattens out quickly,
+and extra heads mostly add compute, not accuracy.
+
+6
+00:00:48,000 --> 00:01:00,000
+So the takeaway: attention is a weighting scheme, not magic. It helps when
+the signal is spread across the sentence, and it costs you quadratically.
+Next time we will look at how positional encodings interact with it.
+
+7
+00:01:00,000 --> 00:01:12,000
+One more thing before we stop: if you remember a single number from today,
+remember the square. Double the input length, quadruple the attention cost.
+That is the constraint every long-context design has to live with.
+
+8
+00:01:12,000 --> 00:01:30,000
+Questions? The reading list is in the description: the 2017 attention paper
+and the 2019 BERT paper. We will build on both next week.
