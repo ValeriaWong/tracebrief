@@ -1,0 +1,244 @@
+[
+  {
+    "entities": [
+      "retrieval-augmented generation (RAG)",
+      "parametric memory",
+      "non-parametric memory"
+    ],
+    "event_id": "E1",
+    "excerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) -- models which combine pre-trained parametric and non-parametric memory for language generation.",
+    "excerpt_offset": "Paragraph 1, sentence 5",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-01",
+    "statement": "The authors explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) models which combine pre-trained parametric and non-parametric memory for language generation."
+  },
+  {
+    "entities": [
+      "RAG models",
+      "Wikipedia",
+      "neural retriever"
+    ],
+    "event_id": "E2",
+    "excerpt": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.",
+    "excerpt_offset": "Paragraph 1, sentence 6",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-01",
+    "statement": "The authors introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever."
+  },
+  {
+    "entities": [
+      "RAG",
+      "retrieved passages"
+    ],
+    "event_id": "E3",
+    "excerpt": "We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, the other can use different passages per token.",
+    "excerpt_offset": "Paragraph 1, sentence 7",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-01",
+    "statement": "The authors compare two RAG formulations, one conditioning on the same retrieved passages across the whole generated sequence and the other using different passages per token."
+  },
+  {
+    "entities": [
+      "RAG models",
+      "open domain QA tasks",
+      "seq2seq models"
+    ],
+    "event_id": "E4",
+    "excerpt": "We fine-tune and evaluate our models on a wide range of knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+    "excerpt_offset": "Paragraph 1, sentence 8",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-01",
+    "statement": "The authors fine-tune and evaluate their models on knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures."
+  },
+  {
+    "entities": [
+      "language model pre-training",
+      "latent knowledge retriever",
+      "Wikipedia"
+    ],
+    "event_id": "E1",
+    "excerpt": "To capture knowledge in a more modular and interpretable way, we augment language model pre-training with a latent knowledge retriever, which allows the model to retrieve and attend over documents from a large corpus such as Wikipedia, used during pre-training, fine-tuning and inference.",
+    "excerpt_offset": "Paragraph 2, sentence 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-02",
+    "statement": "The authors investigate how to capture knowledge in a more modular and interpretable way by augmenting language model pre-training with a latent knowledge retriever."
+  },
+  {
+    "entities": [
+      "knowledge retriever",
+      "masked language modeling"
+    ],
+    "event_id": "E2",
+    "excerpt": "For the first time, we show how to pre-train such a knowledge retriever in an unsupervised manner, using masked language modeling as the learning signal and backpropagating through a retrieval step that considers millions of documents.",
+    "excerpt_offset": "Paragraph 2, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-02",
+    "statement": "The method pre-trains a knowledge retriever in an unsupervised manner using masked language modeling as the learning signal and backpropagating through a retrieval step considering millions of documents."
+  },
+  {
+    "entities": [
+      "Retrieval-Augmented Language Model pre-training (REALM)",
+      "Open-domain Question Answering (Open-QA)"
+    ],
+    "event_id": "E3",
+    "excerpt": "We compare against state-of-the-art models for both explicit and implicit knowledge storage on three popular Open-QA benchmarks, and find that we outperform all previous methods by a significant margin (4-16% absolute accuracy), while also providing qualitative benefits such as interpretability and modularity.",
+    "excerpt_offset": "Paragraph 3, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-02",
+    "statement": "REALM outperforms all previous methods by a significant margin of 4-16% absolute accuracy on three popular Open-QA benchmarks while providing qualitative benefits like interpretability and modularity."
+  },
+  {
+    "entities": [
+      "Atlas",
+      "retrieval augmented models"
+    ],
+    "event_id": "E1",
+    "excerpt": "Retrieval augmented models are known to excel at knowledge intensive tasks without the need for as many parameters, but it is unclear whether they work in few-shot settings.",
+    "excerpt_offset": "paragraph 1, sentence 3",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-03",
+    "statement": "The authors investigate whether retrieval augmented models work in few-shot settings for knowledge intensive tasks."
+  },
+  {
+    "entities": [
+      "Atlas"
+    ],
+    "event_id": "E2",
+    "excerpt": "In this work we present Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+    "excerpt_offset": "paragraph 1, sentence 4",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-03",
+    "statement": "The work presents Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples."
+  },
+  {
+    "entities": [
+      "Atlas",
+      "MMLU",
+      "KILT",
+      "NaturalQuestions"
+    ],
+    "event_id": "E3",
+    "excerpt": "We perform evaluations on a wide range of tasks, including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index, showing that it can easily be updated.",
+    "excerpt_offset": "paragraph 1, sentence 5",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-03",
+    "statement": "The authors perform evaluations on a wide range of tasks including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index."
+  },
+  {
+    "entities": [
+      "Atlas",
+      "Natural Questions"
+    ],
+    "event_id": "E4",
+    "excerpt": "Notably, Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+    "excerpt_offset": "paragraph 1, sentence 6",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-03",
+    "statement": "Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters."
+  },
+  {
+    "entities": [
+      "Retrieval-Augmented Generation (RAG)",
+      "Information Retrieval (IR)",
+      "Large Language Models"
+    ],
+    "event_id": "E1",
+    "excerpt": "We focus, in particular, on the type of passages IR systems within a RAG solution should retrieve. Our analysis considers multiple factors, such as the relevance of the passages included in the prompt context, their position, and their number.",
+    "excerpt_offset": "paragraph 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "self-01",
+    "statement": "The authors examine the retrieval strategy of RAG systems by focusing on the type of passages IR systems should retrieve, considering factors like relevance, position, and number."
+  },
+  {
+    "entities": [
+      "Large Language Model"
+    ],
+    "event_id": "E2",
+    "excerpt": "One counter-intuitive finding of this work is that the retriever's highest-scoring documents that are not directly relevant to the query (e.g., do not contain the answer) negatively impact the effectiveness of the LLM.",
+    "excerpt_offset": "paragraph 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-01",
+    "statement": "The retriever's highest-scoring documents that are not directly relevant to the query negatively impact the effectiveness of the Large Language Model."
+  },
+  {
+    "entities": [
+      "LLM"
+    ],
+    "event_id": "E3",
+    "excerpt": "Even more surprising, we discovered that adding random documents in the prompt improves the LLM accuracy by up to 35%.",
+    "excerpt_offset": "paragraph 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-01",
+    "statement": "Adding random documents in the prompt improves the Large Language Model accuracy by up to 35%."
+  },
+  {
+    "entities": [
+      "Large Language Models",
+      "Persian-speaking Muslim community"
+    ],
+    "event_id": "E1",
+    "excerpt": "The advent of Large Language Models (LLMs) has revolutionized Natural Language Processing, yet their application in high-stakes, specialized domains like religious question answering is hindered by challenges like hallucination and unfaithfulness to authoritative sources. This issue is particularly critical for the Persian-speaking Muslim community, where accuracy and trustworthiness are paramount.",
+    "excerpt_offset": "Paragraph 1, sentence 1-2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "self-03",
+    "statement": "The authors address the challenges of hallucination and unfaithfulness in Large Language Models when applied to religious question answering for the Persian-speaking Muslim community."
+  },
+  {
+    "entities": [
+      "FARSIQA",
+      "FAIR-RAG"
+    ],
+    "event_id": "E2",
+    "excerpt": "To address this gap, we introduce FARSIQA, a novel, end-to-end system for Faithful Advanced Question Answering in the Persian Islamic domain. FARSIQA is built upon our innovative FAIR-RAG architecture: a Faithful, Adaptive, Iterative Refinement framework for RAG.",
+    "excerpt_offset": "Paragraph 1, sentence 4-5",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "self-03",
+    "statement": "The authors introduce FARSIQA, an end-to-end system based on the FAIR-RAG architecture that uses a dynamic, self-correcting process to decompose complex queries and iteratively fill information gaps."
+  },
+  {
+    "entities": [
+      "FARSIQA",
+      "IslamicPCQA benchmark"
+    ],
+    "event_id": "E3",
+    "excerpt": "Rigorous evaluation on the challenging IslamicPCQA benchmark shows state-of-the-art performance: the system achieves a remarkable 97.0% in Negative Rejection - a 40-point improvement over baselines - and a high Answer Correctness score of 74.3%.",
+    "excerpt_offset": "Paragraph 1, sentence 8",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-03",
+    "statement": "Evaluation on the IslamicPCQA benchmark shows that FARSIQA achieves 97.0% in Negative Rejection and an Answer Correctness score of 74.3%."
+  }
+]

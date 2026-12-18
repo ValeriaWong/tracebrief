@@ -53,6 +53,18 @@ is the supported path. Every harness-driven run is labelled in its
 manifest and in `tests/live-validation-b4.md`. The demo video shows a
 harness-driven run and says so on its closing card.
 
+Update (2026-12-18): `traces/m5-live-run/` is brief.py itself in live
+mode, driven exactly as a stranger would: `python3 brief.py --input
+tests/m5-run-input.json --run-id m5-live-run` with the key in the
+environment. The environment value was a vault surrogate (the runtime
+swaps in the real free-tier Gemini key on the approved request; the
+real key was never exposed to the process, a file, or this repo).
+Groq was rate-limited that day (429, auth passed), so the run used
+Gemini only: 19 calls, 17,972 tokens, $0, 16 findings, 1 claim
+dropped by the verifier, sub-questions answered 3/4. Reproduce with
+your own free key: `GEMINI_API_KEY=... python3 brief.py --input
+tests/m5-run-input.json` (or set `GROQ_API_KEY` instead).
+
 ## Cost of a test run
 
 - Mock mode: $0, zero model calls, ~1 s.

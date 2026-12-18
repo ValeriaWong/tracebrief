@@ -1,0 +1,77 @@
+{
+  "sub_questions": [
+    "How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?",
+    "To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?",
+    "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?",
+    "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?"
+  ],
+  "sub_question_details": [
+    {
+      "question": "How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?",
+      "perspective": "Foundational Definitions and Mechanisms",
+      "reason": "Examines the theoretical interplay between internal weights and external context in shaping output veracity.",
+      "search_queries": [
+        "Retrieval-Augmented Generation parametric memory hallucinations",
+        "mechanisms of external knowledge integration in LLMs"
+      ]
+    },
+    {
+      "question": "To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?",
+      "perspective": "Empirical Evidence and Benchmark Performance",
+      "reason": "Measures concrete performance gains and error reductions across standardized QA datasets.",
+      "search_queries": [
+        "benchmark evaluation hallucination reduction RAG",
+        "quantitative analysis of RAG on knowledge-intensive QA"
+      ]
+    },
+    {
+      "question": "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?",
+      "perspective": "Structural Failure Modes and Vulnerabilities",
+      "reason": "Identifies specific failure mechanisms caused by imperfect retrieval results and context friction.",
+      "search_queries": [
+        "noise sensitivity and conflicting context in RAG",
+        "failure modes of retrieval-augmented generation hallucinations"
+      ]
+    },
+    {
+      "question": "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?",
+      "perspective": "Open Challenges and Mitigation Frontiers",
+      "reason": "Explores cutting-edge solutions designed to overcome current architectural bottlenecks in RAG.",
+      "search_queries": [
+        "adaptive retrieval self-correction RAG hallucinations",
+        "mitigating faithfulness failures in retrieval-augmented generation"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "name": "Foundational Definitions and Mechanisms",
+      "focus": "Defines Retrieval-Augmented Generation and examines how external knowledge integration alters parametric memory to curb fabrication."
+    },
+    {
+      "name": "Empirical Evidence and Benchmark Performance",
+      "focus": "Evaluates quantitative reductions in hallucinations across standardized question-answering and knowledge-intensive NLP benchmarks."
+    },
+    {
+      "name": "Structural Failure Modes and Vulnerabilities",
+      "focus": "Investigates persistent failure points, including noise sensitivity, conflicting retrieved contexts, and parametric-context friction."
+    },
+    {
+      "name": "Open Challenges and Mitigation Frontiers",
+      "focus": "Explores current research frontiers in adaptive retrieval, self-correction loops, and attribution robustness."
+    }
+  ],
+  "order": [
+    "paper-01",
+    "paper-02",
+    "paper-03"
+  ],
+  "token_split": {
+    "fetch": 24000,
+    "extract": 48000,
+    "synthesize": 30000,
+    "verify": 18000
+  },
+  "skip": [],
+  "planner": "storm-v2 (perspective-guided, model-generated)"
+}

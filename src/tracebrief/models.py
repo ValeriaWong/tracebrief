@@ -163,9 +163,9 @@ class GeminiClient(ModelClient):
                                              GEMINI_DEFAULT_MODEL)
 
     def complete(self, prompt, system=None, max_tokens=None):
-        # The Gemini REST API takes the key as a query parameter; the key
-        # is never written to any file or log by this client.
-        url = GEMINI_URL % self.model + "?key=" + self.api_key
+        # The Gemini REST API accepts the key in the x-goog-api-key
+        # header; header placement keeps the key out of URLs and logs.
+        url = GEMINI_URL % self.model
         parts = []
         if system:
             parts.append({"text": system + "\n\n" + prompt})
@@ -175,7 +175,8 @@ class GeminiClient(ModelClient):
         if max_tokens:
             payload["generationConfig"] = {"maxOutputTokens": max_tokens}
         headers = {"Content-Type": "application/json",
-                   "User-Agent": "TraceBrief/0.1"}
+                   "User-Agent": "TraceBrief/0.1",
+                   "x-goog-api-key": self.api_key}
         data = _with_backoff(lambda: _post_json(url, payload, headers))
         candidates = data.get("candidates", [])
         text = ""

@@ -1,0 +1,15 @@
+{"time": "2026-12-18T09:48:50Z", "action": "run_started", "result": "mode=live model=gemini input=tests/m5-run-input.json", "tokens": 0}
+{"time": "2026-12-18T09:49:01Z", "action": "planner_v2", "result": "perspectives=Foundational Definitions and Mechanisms, Empirical Evidence and Benchmark Performance, Structural Failure Modes and Vulnerabilities, Open Challenges and Mitigation Frontiers sub_questions=4", "tokens": 0}
+{"time": "2026-12-18T09:49:01Z", "action": "planned", "result": "sub_questions=4 sources=3", "tokens": 0}
+{"time": "2026-12-18T09:49:27Z", "action": "crag_round_1", "result": "states=0:correct,1:correct,2:incorrect,3:incorrect excluded=none", "tokens": 0}
+{"time": "2026-12-18T09:49:35Z", "action": "crag_search", "result": "sub_question=2 state=incorrect query='noise sensitivity and conflicting context in RAG' candidates=5", "tokens": 0}
+{"time": "2026-12-18T09:49:35Z", "action": "crag_self_added", "result": "self-01: DOI:10.1145/3626772.3657834 title='The Power of Noise: Redefining Retrieval for RAG Systems' for sub_question=2", "tokens": 0}
+{"time": "2026-12-18T09:49:40Z", "action": "crag_self_added", "result": "self-02: DOI:10.52202/085713-2376 title='SeCon-RAG: A Two-Stage Semantic Filtering and Conflict-Free Framework for Trustworthy RAG' for sub_question=2", "tokens": 0}
+{"time": "2026-12-18T09:49:42Z", "action": "corrupt", "result": "self-02: None", "tokens": 0}
+{"time": "2026-12-18T09:49:53Z", "action": "crag_search", "result": "sub_question=3 state=incorrect query='adaptive retrieval self-correction RAG hallucinations' candidates=5", "tokens": 0}
+{"time": "2026-12-18T09:49:53Z", "action": "crag_self_added", "result": "self-03: arXiv:2510.25621 title='FARSIQA: Faithful and Advanced RAG System for Islamic Question Answering' for sub_question=3", "tokens": 0}
+{"time": "2026-12-18T09:50:00Z", "action": "crag_skipped", "result": "round 2 evaluator unavailable: all model clients failed: gemini call failed: HTTP Error 503: Service Unavailable", "tokens": 0}
+{"time": "2026-12-18T09:50:06Z", "action": "verified", "result": "verdict=partial kept=16 dropped=1 downgraded=0", "tokens": 0}
+{"time": "2026-12-18T09:50:16Z", "action": "synthesized", "result": "conflicts=0 possible=0 unresolved=1 auto_unverified=0 direct_answer=answered answered=3/4", "tokens": 0}
+{"time": "2026-12-18T09:50:16Z", "action": "brief_written", "result": "findings=16 dropped=1 downgraded=0 conflicts=0", "tokens": 0}
+{"time": "2026-12-18T09:50:16Z", "action": "run_finished", "result": "status=completed exit=ok", "tokens": 0}

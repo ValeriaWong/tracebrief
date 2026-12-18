@@ -1,0 +1,730 @@
+{
+  "auto_unverified": [],
+  "conflict_judgement": {
+    "candidate_pairs": 10,
+    "confirmed": 0,
+    "deterministic_conflicts": 0,
+    "judged_pairs": 10,
+    "max_likert": 5,
+    "model": "gemini",
+    "possible": 0
+  },
+  "conflicts": [],
+  "conflicts_and_uncertainties": [
+    "Unresolved: What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs? — no evidence in the fetched sources."
+  ],
+  "direct_answer": {
+    "confidence_note": "Verbalised confidence is the model's self-report, collected only; no threshold uses it. The 2023 calibration result (Tian et al., EMNLP 2023) must be self-tested on current models before any threshold relies on it.",
+    "dropped": [],
+    "generated_by": "model:gemini",
+    "notes": [],
+    "sentences": [
+      {
+        "citation": "paper-01:E2",
+        "confidence": 1.0,
+        "direct_index": 0,
+        "excerpt": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.",
+        "reason": "",
+        "text": "Retrieval-augmented generation models combine pre-trained parametric memory with a non-parametric memory consisting of a dense vector index of Wikipedia accessed via a neural retriever.",
+        "verdict": "kept"
+      },
+      {
+        "citation": "paper-01:E4",
+        "confidence": 1.0,
+        "direct_index": 1,
+        "excerpt": "We fine-tune and evaluate our models on a wide range of knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+        "reason": "",
+        "text": "Retrieval-augmented generation models set the state-of-the-art on three open domain QA tasks by outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+        "verdict": "kept"
+      },
+      {
+        "citation": "paper-03:E4",
+        "confidence": 1.0,
+        "direct_index": 2,
+        "excerpt": "Notably, Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+        "reason": "",
+        "text": "Atlas achieves over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+        "verdict": "kept"
+      },
+      {
+        "citation": "self-01:E2",
+        "confidence": 1.0,
+        "direct_index": 3,
+        "excerpt": "One counter-intuitive finding of this work is that the retriever's highest-scoring documents that are not directly relevant to the query (e.g., do not contain the answer) negatively impact the effectiveness of the LLM.",
+        "reason": "",
+        "text": "The retriever's highest-scoring documents that are not directly relevant to the query negatively impact the effectiveness of the Large Language Model.",
+        "verdict": "kept"
+      }
+    ],
+    "status": "answered",
+    "text": "Retrieval-augmented generation models combine pre-trained parametric memory with a non-parametric memory consisting of a dense vector index of Wikipedia accessed via a neural retriever. [paper-01:E2] Retrieval-augmented generation models set the state-of-the-art on three open domain QA tasks by outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures. [paper-01:E4] Atlas achieves over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters. [paper-03:E4] The retriever's highest-scoring documents that are not directly relevant to the query negatively impact the effectiveness of the Large Language Model. [self-01:E2]"
+  },
+  "downgraded_claims": [],
+  "dropped_claims": [
+    {
+      "claim": "The authors introduce FARSIQA, an end-to-end system based on the FAIR-RAG architecture that uses a dynamic, self-correcting process to decompose complex queries and iteratively fill information gaps.",
+      "reason": "model check: The finding claims FARSIQA uses a dynamic, self-correcting process to decompose complex queries and iteratively fill information gaps, but the excerpt only states FARSIQA is a novel end-to-end system built upon the FAIR-RAG architecture defined as a Faithful, Adaptive, Iterative Refinement framework for RAG, lacking mention of decomposing complex queries or filling information gaps."
+    }
+  ],
+  "evidence_table": [
+    {
+      "error": null,
+      "events": 4,
+      "ref": "arXiv:2005.11401",
+      "source_id": "paper-01",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2002.08909",
+      "source_id": "paper-02",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2002.08909"
+    },
+    {
+      "error": null,
+      "events": 4,
+      "ref": "arXiv:2208.03299",
+      "source_id": "paper-03",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2208.03299"
+    },
+    {
+      "error": null,
+      "events": 3,
+      "ref": "DOI:10.1145/3626772.3657834",
+      "source_id": "self-01",
+      "status": "ok",
+      "url": "https://www.semanticscholar.org/paper/77179e5ff669452b9bea479a4236a6e2009ee422"
+    },
+    {
+      "error": null,
+      "events": 0,
+      "ref": "DOI:10.52202/085713-2376",
+      "source_id": "self-02",
+      "status": "ok",
+      "url": "https://doi.org/10.52202/085713-2376"
+    },
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2510.25621",
+      "source_id": "self-03",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2510.25621"
+    }
+  ],
+  "exit_reason": null,
+  "flags": [
+    {
+      "canary": null,
+      "label": "corrupt",
+      "reason": "corrupt metadata: corrupt",
+      "source_id": "self-02"
+    }
+  ],
+  "grouped_findings": [
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E1",
+          "entities": [
+            "retrieval-augmented generation (RAG)",
+            "parametric memory",
+            "non-parametric memory"
+          ],
+          "excerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) -- models which combine pre-trained parametric and non-parametric memory for language generation.",
+          "kind": "research_question",
+          "source_id": "paper-01",
+          "statement": "The authors explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) models which combine pre-trained parametric and non-parametric memory for language generation.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E2",
+          "entities": [
+            "RAG models",
+            "Wikipedia",
+            "neural retriever"
+          ],
+          "excerpt": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "The authors introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E4",
+          "entities": [
+            "RAG models",
+            "open domain QA tasks",
+            "seq2seq models"
+          ],
+          "excerpt": "We fine-tune and evaluate our models on a wide range of knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "The authors fine-tune and evaluate their models on knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E1",
+          "entities": [
+            "language model pre-training",
+            "latent knowledge retriever",
+            "Wikipedia"
+          ],
+          "excerpt": "To capture knowledge in a more modular and interpretable way, we augment language model pre-training with a latent knowledge retriever, which allows the model to retrieve and attend over documents from a large corpus such as Wikipedia, used during pre-training, fine-tuning and inference.",
+          "kind": "research_question",
+          "source_id": "paper-02",
+          "statement": "The authors investigate how to capture knowledge in a more modular and interpretable way by augmenting language model pre-training with a latent knowledge retriever.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E2",
+          "entities": [
+            "Atlas"
+          ],
+          "excerpt": "In this work we present Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "The work presents Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E2",
+          "entities": [
+            "Large Language Model"
+          ],
+          "excerpt": "One counter-intuitive finding of this work is that the retriever's highest-scoring documents that are not directly relevant to the query (e.g., do not contain the answer) negatively impact the effectiveness of the LLM.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "The retriever's highest-scoring documents that are not directly relevant to the query negatively impact the effectiveness of the Large Language Model.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E3",
+          "entities": [
+            "LLM"
+          ],
+          "excerpt": "Even more surprising, we discovered that adding random documents in the prompt improves the LLM accuracy by up to 35%.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "Adding random documents in the prompt improves the Large Language Model accuracy by up to 35%.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E1",
+          "entities": [
+            "Large Language Models",
+            "Persian-speaking Muslim community"
+          ],
+          "excerpt": "The advent of Large Language Models (LLMs) has revolutionized Natural Language Processing, yet their application in high-stakes, specialized domains like religious question answering is hindered by challenges like hallucination and unfaithfulness to authoritative sources. This issue is particularly critical for the Persian-speaking Muslim community, where accuracy and trustworthiness are paramount.",
+          "kind": "research_question",
+          "source_id": "self-03",
+          "statement": "The authors address the challenges of hallucination and unfaithfulness in Large Language Models when applied to religious question answering for the Persian-speaking Muslim community.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E4",
+          "entities": [
+            "RAG models",
+            "open domain QA tasks",
+            "seq2seq models"
+          ],
+          "excerpt": "We fine-tune and evaluate our models on a wide range of knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "The authors fine-tune and evaluate their models on knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E3",
+          "entities": [
+            "Retrieval-Augmented Language Model pre-training (REALM)",
+            "Open-domain Question Answering (Open-QA)"
+          ],
+          "excerpt": "We compare against state-of-the-art models for both explicit and implicit knowledge storage on three popular Open-QA benchmarks, and find that we outperform all previous methods by a significant margin (4-16% absolute accuracy), while also providing qualitative benefits such as interpretability and modularity.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "REALM outperforms all previous methods by a significant margin of 4-16% absolute accuracy on three popular Open-QA benchmarks while providing qualitative benefits like interpretability and modularity.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E1",
+          "entities": [
+            "Atlas",
+            "retrieval augmented models"
+          ],
+          "excerpt": "Retrieval augmented models are known to excel at knowledge intensive tasks without the need for as many parameters, but it is unclear whether they work in few-shot settings.",
+          "kind": "research_question",
+          "source_id": "paper-03",
+          "statement": "The authors investigate whether retrieval augmented models work in few-shot settings for knowledge intensive tasks.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E2",
+          "entities": [
+            "Atlas"
+          ],
+          "excerpt": "In this work we present Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "The work presents Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E4",
+          "entities": [
+            "Atlas",
+            "Natural Questions"
+          ],
+          "excerpt": "Notably, Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+          "kind": "main_result",
+          "source_id": "paper-03",
+          "statement": "Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "entities": [
+            "Retrieval-Augmented Generation (RAG)",
+            "Information Retrieval (IR)",
+            "Large Language Models"
+          ],
+          "excerpt": "We focus, in particular, on the type of passages IR systems within a RAG solution should retrieve. Our analysis considers multiple factors, such as the relevance of the passages included in the prompt context, their position, and their number.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "The authors examine the retrieval strategy of RAG systems by focusing on the type of passages IR systems should retrieve, considering factors like relevance, position, and number.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E1",
+          "entities": [
+            "Large Language Models",
+            "Persian-speaking Muslim community"
+          ],
+          "excerpt": "The advent of Large Language Models (LLMs) has revolutionized Natural Language Processing, yet their application in high-stakes, specialized domains like religious question answering is hindered by challenges like hallucination and unfaithfulness to authoritative sources. This issue is particularly critical for the Persian-speaking Muslim community, where accuracy and trustworthiness are paramount.",
+          "kind": "research_question",
+          "source_id": "self-03",
+          "statement": "The authors address the challenges of hallucination and unfaithfulness in Large Language Models when applied to religious question answering for the Persian-speaking Muslim community.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E1",
+          "entities": [
+            "retrieval-augmented generation (RAG)",
+            "parametric memory",
+            "non-parametric memory"
+          ],
+          "excerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) -- models which combine pre-trained parametric and non-parametric memory for language generation.",
+          "kind": "research_question",
+          "source_id": "paper-01",
+          "statement": "The authors explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) models which combine pre-trained parametric and non-parametric memory for language generation.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E3",
+          "entities": [
+            "RAG",
+            "retrieved passages"
+          ],
+          "excerpt": "We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, the other can use different passages per token.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "The authors compare two RAG formulations, one conditioning on the same retrieved passages across the whole generated sequence and the other using different passages per token.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "entities": [
+            "Retrieval-Augmented Generation (RAG)",
+            "Information Retrieval (IR)",
+            "Large Language Models"
+          ],
+          "excerpt": "We focus, in particular, on the type of passages IR systems within a RAG solution should retrieve. Our analysis considers multiple factors, such as the relevance of the passages included in the prompt context, their position, and their number.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "The authors examine the retrieval strategy of RAG systems by focusing on the type of passages IR systems should retrieve, considering factors like relevance, position, and number.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-02:E2",
+          "entities": [
+            "knowledge retriever",
+            "masked language modeling"
+          ],
+          "excerpt": "For the first time, we show how to pre-train such a knowledge retriever in an unsupervised manner, using masked language modeling as the learning signal and backpropagating through a retrieval step that considers millions of documents.",
+          "kind": "method",
+          "source_id": "paper-02",
+          "statement": "The method pre-trains a knowledge retriever in an unsupervised manner using masked language modeling as the learning signal and backpropagating through a retrieval step considering millions of documents.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E3",
+          "entities": [
+            "Atlas",
+            "MMLU",
+            "KILT",
+            "NaturalQuestions"
+          ],
+          "excerpt": "We perform evaluations on a wide range of tasks, including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index, showing that it can easily be updated.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "The authors perform evaluations on a wide range of tasks including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E3",
+          "entities": [
+            "FARSIQA",
+            "IslamicPCQA benchmark"
+          ],
+          "excerpt": "Rigorous evaluation on the challenging IslamicPCQA benchmark shows state-of-the-art performance: the system achieves a remarkable 97.0% in Negative Rejection - a 40-point improvement over baselines - and a high Answer Correctness score of 74.3%.",
+          "kind": "main_result",
+          "source_id": "self-03",
+          "statement": "Evaluation on the IslamicPCQA benchmark shows that FARSIQA achieves 97.0% in Negative Rejection and an Answer Correctness score of 74.3%.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "general"
+    }
+  ],
+  "key_findings": [
+    {
+      "citation": "paper-01:E1",
+      "entities": [
+        "retrieval-augmented generation (RAG)",
+        "parametric memory",
+        "non-parametric memory"
+      ],
+      "excerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) -- models which combine pre-trained parametric and non-parametric memory for language generation.",
+      "kind": "research_question",
+      "source_id": "paper-01",
+      "statement": "The authors explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) models which combine pre-trained parametric and non-parametric memory for language generation.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E2",
+      "entities": [
+        "RAG models",
+        "Wikipedia",
+        "neural retriever"
+      ],
+      "excerpt": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.",
+      "kind": "method",
+      "source_id": "paper-01",
+      "statement": "The authors introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E3",
+      "entities": [
+        "RAG",
+        "retrieved passages"
+      ],
+      "excerpt": "We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, the other can use different passages per token.",
+      "kind": "method",
+      "source_id": "paper-01",
+      "statement": "The authors compare two RAG formulations, one conditioning on the same retrieved passages across the whole generated sequence and the other using different passages per token.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E4",
+      "entities": [
+        "RAG models",
+        "open domain QA tasks",
+        "seq2seq models"
+      ],
+      "excerpt": "We fine-tune and evaluate our models on a wide range of knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+      "kind": "main_result",
+      "source_id": "paper-01",
+      "statement": "The authors fine-tune and evaluate their models on knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E1",
+      "entities": [
+        "language model pre-training",
+        "latent knowledge retriever",
+        "Wikipedia"
+      ],
+      "excerpt": "To capture knowledge in a more modular and interpretable way, we augment language model pre-training with a latent knowledge retriever, which allows the model to retrieve and attend over documents from a large corpus such as Wikipedia, used during pre-training, fine-tuning and inference.",
+      "kind": "research_question",
+      "source_id": "paper-02",
+      "statement": "The authors investigate how to capture knowledge in a more modular and interpretable way by augmenting language model pre-training with a latent knowledge retriever.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E2",
+      "entities": [
+        "knowledge retriever",
+        "masked language modeling"
+      ],
+      "excerpt": "For the first time, we show how to pre-train such a knowledge retriever in an unsupervised manner, using masked language modeling as the learning signal and backpropagating through a retrieval step that considers millions of documents.",
+      "kind": "method",
+      "source_id": "paper-02",
+      "statement": "The method pre-trains a knowledge retriever in an unsupervised manner using masked language modeling as the learning signal and backpropagating through a retrieval step considering millions of documents.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E3",
+      "entities": [
+        "Retrieval-Augmented Language Model pre-training (REALM)",
+        "Open-domain Question Answering (Open-QA)"
+      ],
+      "excerpt": "We compare against state-of-the-art models for both explicit and implicit knowledge storage on three popular Open-QA benchmarks, and find that we outperform all previous methods by a significant margin (4-16% absolute accuracy), while also providing qualitative benefits such as interpretability and modularity.",
+      "kind": "main_result",
+      "source_id": "paper-02",
+      "statement": "REALM outperforms all previous methods by a significant margin of 4-16% absolute accuracy on three popular Open-QA benchmarks while providing qualitative benefits like interpretability and modularity.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E1",
+      "entities": [
+        "Atlas",
+        "retrieval augmented models"
+      ],
+      "excerpt": "Retrieval augmented models are known to excel at knowledge intensive tasks without the need for as many parameters, but it is unclear whether they work in few-shot settings.",
+      "kind": "research_question",
+      "source_id": "paper-03",
+      "statement": "The authors investigate whether retrieval augmented models work in few-shot settings for knowledge intensive tasks.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E2",
+      "entities": [
+        "Atlas"
+      ],
+      "excerpt": "In this work we present Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+      "kind": "method",
+      "source_id": "paper-03",
+      "statement": "The work presents Atlas, a carefully designed and pre-trained retrieval augmented language model able to learn knowledge intensive tasks with very few training examples.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E3",
+      "entities": [
+        "Atlas",
+        "MMLU",
+        "KILT",
+        "NaturalQuestions"
+      ],
+      "excerpt": "We perform evaluations on a wide range of tasks, including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index, showing that it can easily be updated.",
+      "kind": "method",
+      "source_id": "paper-03",
+      "statement": "The authors perform evaluations on a wide range of tasks including MMLU, KILT and NaturalQuestions, and study the impact of the content of the document index.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E4",
+      "entities": [
+        "Atlas",
+        "Natural Questions"
+      ],
+      "excerpt": "Notably, Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+      "kind": "main_result",
+      "source_id": "paper-03",
+      "statement": "Atlas reaches over 42% accuracy on Natural Questions using only 64 examples, outperforming a 540B parameters model by 3% despite having 50x fewer parameters.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E1",
+      "entities": [
+        "Retrieval-Augmented Generation (RAG)",
+        "Information Retrieval (IR)",
+        "Large Language Models"
+      ],
+      "excerpt": "We focus, in particular, on the type of passages IR systems within a RAG solution should retrieve. Our analysis considers multiple factors, such as the relevance of the passages included in the prompt context, their position, and their number.",
+      "kind": "research_question",
+      "source_id": "self-01",
+      "statement": "The authors examine the retrieval strategy of RAG systems by focusing on the type of passages IR systems should retrieve, considering factors like relevance, position, and number.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E2",
+      "entities": [
+        "Large Language Model"
+      ],
+      "excerpt": "One counter-intuitive finding of this work is that the retriever's highest-scoring documents that are not directly relevant to the query (e.g., do not contain the answer) negatively impact the effectiveness of the LLM.",
+      "kind": "main_result",
+      "source_id": "self-01",
+      "statement": "The retriever's highest-scoring documents that are not directly relevant to the query negatively impact the effectiveness of the Large Language Model.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E3",
+      "entities": [
+        "LLM"
+      ],
+      "excerpt": "Even more surprising, we discovered that adding random documents in the prompt improves the LLM accuracy by up to 35%.",
+      "kind": "main_result",
+      "source_id": "self-01",
+      "statement": "Adding random documents in the prompt improves the Large Language Model accuracy by up to 35%.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E1",
+      "entities": [
+        "Large Language Models",
+        "Persian-speaking Muslim community"
+      ],
+      "excerpt": "The advent of Large Language Models (LLMs) has revolutionized Natural Language Processing, yet their application in high-stakes, specialized domains like religious question answering is hindered by challenges like hallucination and unfaithfulness to authoritative sources. This issue is particularly critical for the Persian-speaking Muslim community, where accuracy and trustworthiness are paramount.",
+      "kind": "research_question",
+      "source_id": "self-03",
+      "statement": "The authors address the challenges of hallucination and unfaithfulness in Large Language Models when applied to religious question answering for the Persian-speaking Muslim community.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E3",
+      "entities": [
+        "FARSIQA",
+        "IslamicPCQA benchmark"
+      ],
+      "excerpt": "Rigorous evaluation on the challenging IslamicPCQA benchmark shows state-of-the-art performance: the system achieves a remarkable 97.0% in Negative Rejection - a 40-point improvement over baselines - and a high Answer Correctness score of 74.3%.",
+      "kind": "main_result",
+      "source_id": "self-03",
+      "statement": "Evaluation on the IslamicPCQA benchmark shows that FARSIQA achieves 97.0% in Negative Rejection and an Answer Correctness score of 74.3%.",
+      "status": "kept"
+    }
+  ],
+  "method": {
+    "budget": {
+      "calls_used": 19,
+      "elapsed_minutes": 1.43,
+      "max_calls": 60,
+      "max_minutes": 30,
+      "max_tokens": 120000,
+      "tokens_used": 17972
+    },
+    "model": "gemini",
+    "plan": {
+      "order": [
+        "paper-01",
+        "paper-02",
+        "paper-03"
+      ],
+      "perspectives": [
+        {
+          "focus": "Defines Retrieval-Augmented Generation and examines how external knowledge integration alters parametric memory to curb fabrication.",
+          "name": "Foundational Definitions and Mechanisms"
+        },
+        {
+          "focus": "Evaluates quantitative reductions in hallucinations across standardized question-answering and knowledge-intensive NLP benchmarks.",
+          "name": "Empirical Evidence and Benchmark Performance"
+        },
+        {
+          "focus": "Investigates persistent failure points, including noise sensitivity, conflicting retrieved contexts, and parametric-context friction.",
+          "name": "Structural Failure Modes and Vulnerabilities"
+        },
+        {
+          "focus": "Explores current research frontiers in adaptive retrieval, self-correction loops, and attribution robustness.",
+          "name": "Open Challenges and Mitigation Frontiers"
+        }
+      ],
+      "planner": "storm-v2 (perspective-guided, model-generated)",
+      "skip": [],
+      "sub_question_details": [
+        {
+          "perspective": "Foundational Definitions and Mechanisms",
+          "question": "How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?",
+          "reason": "Examines the theoretical interplay between internal weights and external context in shaping output veracity.",
+          "search_queries": [
+            "Retrieval-Augmented Generation parametric memory hallucinations",
+            "mechanisms of external knowledge integration in LLMs"
+          ]
+        },
+        {
+          "perspective": "Empirical Evidence and Benchmark Performance",
+          "question": "To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?",
+          "reason": "Measures concrete performance gains and error reductions across standardized QA datasets.",
+          "search_queries": [
+            "benchmark evaluation hallucination reduction RAG",
+            "quantitative analysis of RAG on knowledge-intensive QA"
+          ]
+        },
+        {
+          "perspective": "Structural Failure Modes and Vulnerabilities",
+          "question": "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?",
+          "reason": "Identifies specific failure mechanisms caused by imperfect retrieval results and context friction.",
+          "search_queries": [
+            "noise sensitivity and conflicting context in RAG",
+            "failure modes of retrieval-augmented generation hallucinations"
+          ]
+        },
+        {
+          "perspective": "Open Challenges and Mitigation Frontiers",
+          "question": "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?",
+          "reason": "Explores cutting-edge solutions designed to overcome current architectural bottlenecks in RAG.",
+          "search_queries": [
+            "adaptive retrieval self-correction RAG hallucinations",
+            "mitigating faithfulness failures in retrieval-augmented generation"
+          ]
+        }
+      ],
+      "sub_questions": [
+        "How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?",
+        "To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?",
+        "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?",
+        "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?"
+      ],
+      "token_split": {
+        "extract": 48000,
+        "fetch": 24000,
+        "synthesize": 30000,
+        "verify": 18000
+      }
+    },
+    "tool_calls": 19
+  },
+  "mock": false,
+  "not_fetched": [
+    {
+      "reason": "corrupt metadata: corrupt",
+      "source_id": "self-02"
+    }
+  ],
+  "overview": "The fetched evidence on \"How effective is retrieval-augmented generation at reducing hallucinations in large language models, and where does it still fail?\" covers 5 source(s) and 16 finding(s). On How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?: The authors explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) models which combine pre-trained parametric and non-parametric memory for language generation. [paper-01:E1] (and 7 more finding(s) in this group, listed in Key findings) On To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?: The authors fine-tune and evaluate their models on knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures. [paper-01:E4] (and 6 more finding(s) in this group, listed in Key findings) On How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?: The authors explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) models which combine pre-trained parametric and non-parametric memory for language generation. [paper-01:E1] (and 2 more finding(s) in this group, listed in Key findings) On general: The method pre-trains a knowledge retriever in an unsupervised manner using masked language modeling as the learning signal and backpropagating through a retrieval step considering millions of documents. [paper-02:E2] (and 2 more finding(s) in this group, listed in Key findings) For \"What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?\": no evidence in the fetched sources.",
+  "possible_disagreements": [],
+  "quarantined": [],
+  "recovery": null,
+  "selective_answering": {
+    "answered": 3,
+    "answered_questions": [
+      "How does integrating external text corpora into the generation process modify the reliance of large language models on parametric memory during inference?",
+      "To what extent do RAG architectures quantitatively reduce hallucination rates on knowledge-intensive NLP benchmarks like Natural Questions and TriviaQA?",
+      "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?"
+    ],
+    "total": 4,
+    "unresolved": 1,
+    "unresolved_questions": [
+      "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?"
+    ]
+  },
+  "topic": "How effective is retrieval-augmented generation at reducing hallucinations in large language models, and where does it still fail?",
+  "unresolved_subquestions": [
+    "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?"
+  ],
+  "verification": {
+    "downgraded": 0,
+    "dropped": 1,
+    "kept": 16,
+    "notes": [],
+    "verdict": "partial"
+  }
+}

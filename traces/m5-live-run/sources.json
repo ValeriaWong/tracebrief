@@ -1,0 +1,65 @@
+[
+  {
+    "bytes": 1630,
+    "fetched_at": "2026-12-18T09:49:03Z",
+    "kind": "paper",
+    "ref": "arXiv:2005.11401",
+    "source_id": "paper-01",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+    "bytes": 1296,
+    "fetched_at": "2026-12-18T09:49:10Z",
+    "kind": "paper",
+    "ref": "arXiv:2002.08909",
+    "source_id": "paper-02",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2002.08909"
+  },
+  {
+    "bytes": 976,
+    "fetched_at": "2026-12-18T09:49:17Z",
+    "kind": "paper",
+    "ref": "arXiv:2208.03299",
+    "source_id": "paper-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2208.03299"
+  },
+  {
+    "added_for": "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?",
+    "bytes": 1475,
+    "fetched_at": "2026-12-18T09:49:37Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "DOI:10.1145/3626772.3657834",
+    "search_query": "noise sensitivity and conflicting context in RAG",
+    "source_id": "self-01",
+    "status": "ok",
+    "url": "https://www.semanticscholar.org/paper/77179e5ff669452b9bea479a4236a6e2009ee422"
+  },
+  {
+    "added_for": "How do retrieval noise, distractor passages, and conflicting retrieved contexts induce hallucinations in RAG systems?",
+    "bytes": 0,
+    "fetched_at": "2026-12-18T09:49:42Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "DOI:10.52202/085713-2376",
+    "search_query": "noise sensitivity and conflicting context in RAG",
+    "source_id": "self-02",
+    "status": "ok",
+    "url": "https://doi.org/10.52202/085713-2376"
+  },
+  {
+    "added_for": "What are the latest methodological advancements in adaptive retrieval and self-correction loops for mitigating faithfulness failures in LLMs?",
+    "bytes": 1654,
+    "fetched_at": "2026-12-18T09:49:55Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2510.25621",
+    "search_query": "adaptive retrieval self-correction RAG hallucinations",
+    "source_id": "self-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2510.25621"
+  }
+]
