@@ -31,6 +31,7 @@ def build_findings(events):
             "excerpt": event["excerpt"][:MAX_EXCERPT_CHARS],
             "source_id": event["source_id"],
             "kind": event.get("kind"),
+            "entities": event.get("entities") or [],
         })
     return findings
 
@@ -134,28 +135,65 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
 
     conflicts_md = []
     conflicts_json = []
+    possible_md = []
+    possible_json = []
     unresolved_md = []
+    direct_answer = (synthesis or {}).get("direct_answer") or {
+        "status": "insufficient_evidence",
+        "text": ("The fetched evidence is insufficient to answer this "
+                 "question directly."),
+        "sentences": [], "dropped": [], "generated_by": "none",
+        "notes": ["synthesis did not run for this brief"],
+    }
+    selective = (synthesis or {}).get("selective_answering") or {
+        "answered": 0, "unresolved": 0,
+        "total": len(plan.get("sub_questions") or []),
+        "answered_questions": [], "unresolved_questions": [],
+    }
+    conflict_judgement = (synthesis or {}).get("conflict_judgement")
+
+    def _conflict_record(conflict):
+        side_a, side_b = conflict["side_a"], conflict["side_b"]
+        record = {
+            "point": conflict["point"],
+            "side_a": {"citation": side_a.get("citation"),
+                       "statement": side_a.get("statement"),
+                       "excerpt": side_a.get("excerpt")},
+            "side_b": {"citation": side_b.get("citation"),
+                       "statement": side_b.get("statement"),
+                       "excerpt": side_b.get("excerpt")},
+            "status": conflict.get("status", "unresolved"),
+            "detected_by": conflict.get("detected_by", ""),
+        }
+        if conflict.get("likert_score") is not None:
+            record["likert_score"] = conflict["likert_score"]
+            record["judgement_reason"] = conflict.get(
+                "judgement_reason", "")
+            record["candidate_reasons"] = conflict.get(
+                "candidate_reasons", [])
+        return record
+
     if synthesis is not None:
         for conflict in synthesis.get("conflicts", []):
-            side_a, side_b = conflict["side_a"], conflict["side_b"]
             conflicts_md.append({
                 "point": conflict["point"],
-                "side_a": side_a,
-                "side_b": side_b,
+                "side_a": conflict["side_a"],
+                "side_b": conflict["side_b"],
                 "status": conflict.get("status", "unresolved"),
                 "detected_by": conflict.get("detected_by", ""),
+                "likert_score": conflict.get("likert_score"),
             })
-            conflicts_json.append({
+            conflicts_json.append(_conflict_record(conflict))
+        for conflict in synthesis.get("possible_disagreements", []):
+            possible_md.append({
                 "point": conflict["point"],
-                "side_a": {"citation": side_a.get("citation"),
-                           "statement": side_a.get("statement"),
-                           "excerpt": side_a.get("excerpt")},
-                "side_b": {"citation": side_b.get("citation"),
-                           "statement": side_b.get("statement"),
-                           "excerpt": side_b.get("excerpt")},
-                "status": conflict.get("status", "unresolved"),
-                "detected_by": conflict.get("detected_by", ""),
+                "side_a": conflict["side_a"],
+                "side_b": conflict["side_b"],
+                "likert_score": conflict.get("likert_score"),
+                "judgement_reason": conflict.get("judgement_reason",
+                                                 ""),
             })
+            possible_json.append(_conflict_record(conflict))
         for question in synthesis.get("unresolved", []):
             unresolved_md.append(question)
         if not conflicts_md:
@@ -198,6 +236,9 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
         ],
         "conflicts_and_uncertainties": (
             (["Conflict: %s" % c["point"] for c in conflicts_json]
+             + ["Possible disagreement (Likert %s/10, not a confirmed "
+                "conflict): %s" % (c.get("likert_score"), c["point"])
+                for c in possible_json]
              + ["Unresolved: %s — no evidence in the fetched sources."
                 % q for q in unresolved_md])
             or (["No conflicts detected among the verified findings."]
@@ -208,7 +249,11 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
             ["No evidence was fetched, so no conflict assessment is "
              "possible."]
         ),
+        "direct_answer": direct_answer,
+        "selective_answering": selective,
         "conflicts": conflicts_json,
+        "possible_disagreements": possible_json,
+        "conflict_judgement": conflict_judgement,
         "unresolved_subquestions": unresolved_md,
         "auto_unverified": (synthesis or {}).get("auto_unverified", []),
         "grouped_findings": (synthesis or {}).get("grouped", []),
@@ -231,6 +276,18 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
                      "Do not cite this brief as research.")
         lines.append("")
     lines.append("# Brief: %s" % topic)
+    lines.append("")
+    lines.append("## Direct answer")
+    lines.append("")
+    lines.append(direct_answer.get("text") or
+                 "The fetched evidence is insufficient to answer this "
+                 "question directly.")
+    lines.append("")
+    lines.append("Sub-questions answered: %d/%d; unresolved "
+                 "(insufficient evidence): %d."
+                 % (selective.get("answered", 0),
+                    selective.get("total", 0),
+                    selective.get("unresolved", 0)))
     lines.append("")
     lines.append("## Overview")
     lines.append("")
@@ -309,13 +366,30 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
                          % (side_b.get("citation"),
                             side_b.get("statement")))
             lines.append("    Excerpt: %s" % side_b.get("excerpt"))
+            likert = conflict.get("likert_score")
             lines.append("  - Status: %s — both sides are kept; this brief "
-                         "does not pick a winner. (detected by %s)"
+                         "does not pick a winner. (detected by %s%s)"
                          % (conflict.get("status", "unresolved"),
-                            conflict.get("detected_by", "synthesizer")))
+                            conflict.get("detected_by", "synthesizer"),
+                            ("; Likert %s/10" % likert)
+                            if likert is not None else ""))
     else:
         for item in conflicts_md:
             lines.append("- %s" % item)
+    for conflict in possible_md:
+        side_a, side_b = conflict["side_a"], conflict["side_b"]
+        lines.append("- Possible disagreement (Likert %s/10; 6-8 is "
+                     "not counted as a confirmed conflict): %s"
+                     % (conflict.get("likert_score"), conflict["point"]))
+        lines.append("  - Side A [%s]: %s"
+                     % (side_a.get("citation"),
+                        side_a.get("statement")))
+        lines.append("  - Side B [%s]: %s"
+                     % (side_b.get("citation"),
+                        side_b.get("statement")))
+        if conflict.get("judgement_reason"):
+            lines.append("  - Judgement: %s"
+                         % conflict["judgement_reason"])
     for question in unresolved_md:
         lines.append("- Unresolved: %s — no evidence in the fetched "
                      "sources." % question)
@@ -348,6 +422,23 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
     lines.append("- Tool calls: %d" % calls_used)
     lines.append("- Budget: %s" % budget_summary)
     lines.append("- Sub-questions: %s" % "; ".join(plan["sub_questions"]))
+    if conflict_judgement:
+        lines.append(
+            "- Conflict judgement: %d candidate pair(s), %d judged, "
+            "%d confirmed (Likert > 8), %d possible (6-8), "
+            "max Likert %s, %d deterministic conflict(s)."
+            % (conflict_judgement.get("candidate_pairs", 0),
+               conflict_judgement.get("judged_pairs", 0),
+               conflict_judgement.get("confirmed", 0),
+               conflict_judgement.get("possible", 0),
+               conflict_judgement.get("max_likert"),
+               conflict_judgement.get("deterministic_conflicts", 0)))
+    lines.append("- Direct answer: status %s, generated by %s, "
+                 "%d sentence(s) shipped, %d dropped by the verifier."
+                 % (direct_answer.get("status"),
+                    direct_answer.get("generated_by"),
+                    len(direct_answer.get("sentences") or []),
+                    len(direct_answer.get("dropped") or [])))
     if exit_reason:
         lines.append("- Exit reason: %s" % exit_reason)
     lines.append("")

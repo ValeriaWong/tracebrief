@@ -659,14 +659,31 @@ def main(argv=None):
                                                  for f in shipped}))
         trace.log_call("synthesize", {"findings": len(shipped)},
                        {"conflicts": len(synthesis["conflicts"]),
+                        "possible_disagreements":
+                            len(synthesis["possible_disagreements"]),
+                        "conflict_judgement":
+                            synthesis["conflict_judgement"],
+                        "direct_answer_status":
+                            synthesis["direct_answer"]["status"],
+                        "direct_answer_sentences":
+                            len(synthesis["direct_answer"]["sentences"]),
+                        "direct_answer_dropped":
+                            len(synthesis["direct_answer"]["dropped"]),
+                        "selective_answering":
+                            synthesis["selective_answering"],
                         "unresolved": len(synthesis["unresolved"]),
                         "auto_unverified": len(synthesis["auto_unverified"]),
                         "groups": len(synthesis["grouped"])})
-        trace.log_ledger("synthesized", "conflicts=%d unresolved=%d "
-                         "auto_unverified=%d"
+        trace.log_ledger("synthesized", "conflicts=%d possible=%d "
+                         "unresolved=%d auto_unverified=%d "
+                         "direct_answer=%s answered=%d/%d"
                          % (len(synthesis["conflicts"]),
+                            len(synthesis["possible_disagreements"]),
                             len(synthesis["unresolved"]),
-                            len(synthesis["auto_unverified"])))
+                            len(synthesis["auto_unverified"]),
+                            synthesis["direct_answer"]["status"],
+                            synthesis["selective_answering"]["answered"],
+                            synthesis["selective_answering"]["total"]))
         brief_md, brief_json = render_brief(
             run_input["topic"], events, receipts, quarantined, not_fetched,
             plan, model_name, budget.summary(), budget.calls_used,

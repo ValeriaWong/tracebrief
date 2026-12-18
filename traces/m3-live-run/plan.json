@@ -1,0 +1,87 @@
+{
+  "sub_questions": [
+    "What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?",
+    "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+    "How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?",
+    "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?",
+    "Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?"
+  ],
+  "sub_question_details": [
+    {
+      "question": "What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?",
+      "perspective": "Foundations & Terminology",
+      "reason": "Establishes a precise conceptual and mathematical baseline for what counts as emergence.",
+      "search_queries": [
+        "emergent ability scaling law language model",
+        "definition emergence large language model"
+      ]
+    },
+    {
+      "question": "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+      "perspective": "Mechanistic Explanations",
+      "reason": "Connects observed ability spikes to measurable changes inside the model.",
+      "search_queries": [
+        "phase transition representation language model",
+        "internal dynamics emergent abilities LLM"
+      ]
+    },
+    {
+      "question": "How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?",
+      "perspective": "Benchmark & Metric Critique",
+      "reason": "Evaluates whether evaluation design inflates the perception of emergence.",
+      "search_queries": [
+        "benchmark leakage emergent abilities",
+        "BIG-bench evaluation bias language model"
+      ]
+    },
+    {
+      "question": "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?",
+      "perspective": "Practical Implications & Trade‑offs",
+      "reason": "Compares real‑world trade‑offs of using emergence versus more controlled adaptation methods.",
+      "search_queries": [
+        "cost reliability emergent abilities fine-tuning",
+        "efficiency emergent performance scaling"
+      ]
+    },
+    {
+      "question": "Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?",
+      "perspective": "Benchmark & Metric Critique",
+      "reason": "Tests if different evaluation lenses dissolve the emergence signal.",
+      "search_queries": [
+        "calibration emergent ability LLM",
+        "robustness metric emergence language model"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "name": "Foundations & Terminology",
+      "focus": "Clarify what constitutes ‘emergent abilities’, define emergence, scaling laws, and standard evaluation metrics used in LLM research."
+    },
+    {
+      "name": "Mechanistic Explanations",
+      "focus": "Investigate internal model dynamics, phase transitions, and representation changes that could give rise to apparent emergent behavior."
+    },
+    {
+      "name": "Benchmark & Metric Critique",
+      "focus": "Analyze how current benchmarks and scoring methods may amplify or fabricate emergent patterns, including dataset leakage and task design biases."
+    },
+    {
+      "name": "Practical Implications & Trade‑offs",
+      "focus": "Assess the costs, reliability, and deployment risks of relying on emergent abilities versus targeted fine‑tuning or prompting strategies."
+    }
+  ],
+  "order": [
+    "paper-01",
+    "paper-02",
+    "paper-03"
+  ],
+  "token_split": {
+    "fetch": 24000,
+    "extract": 48000,
+    "synthesize": 30000,
+    "verify": 18000
+  },
+  "skip": [],
+  "planner": "storm-v2 (perspective-guided, model-generated)"
+}

@@ -1,0 +1,930 @@
+{
+  "auto_unverified": [],
+  "conflict_judgement": {
+    "candidate_pairs": 10,
+    "confirmed": 0,
+    "deterministic_conflicts": 0,
+    "judged_pairs": 10,
+    "max_likert": 8,
+    "model": "gemini",
+    "possible": 1
+  },
+  "conflicts": [],
+  "conflicts_and_uncertainties": [
+    "Possible disagreement (Likert 8/10, not a confirmed conflict): definition and source of emergent abilities"
+  ],
+  "direct_answer": {
+    "confidence_note": "Verbalised confidence is the model's self-report, collected only; no threshold uses it. The 2023 calibration result (Tian et al., EMNLP 2023) must be self-tested on current models before any threshold relies on it.",
+    "dropped": [],
+    "generated_by": "model:gemini",
+    "notes": [],
+    "sentences": [
+      {
+        "citation": "paper-01:E2",
+        "confidence": 1.0,
+        "direct_index": 0,
+        "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+        "reason": "",
+        "text": "An ability is considered emergent if it is not present in smaller models but is present in larger models.",
+        "verdict": "kept"
+      },
+      {
+        "citation": "paper-02:E1",
+        "confidence": 1.0,
+        "direct_index": 1,
+        "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+        "reason": "",
+        "text": "For a particular task and model family, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+        "verdict": "kept"
+      },
+      {
+        "citation": "paper-02:E3",
+        "confidence": 1.0,
+        "direct_index": 2,
+        "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+        "reason": "",
+        "text": "Alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+        "verdict": "kept"
+      },
+      {
+        "citation": "paper-03:E4",
+        "confidence": 1.0,
+        "direct_index": 3,
+        "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+        "reason": "",
+        "text": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+        "verdict": "kept"
+      }
+    ],
+    "status": "answered",
+    "text": "An ability is considered emergent if it is not present in smaller models but is present in larger models. [paper-01:E2] For a particular task and model family, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale. [paper-02:E1] Alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models. [paper-02:E3] Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications. [paper-03:E4]"
+  },
+  "downgraded_claims": [],
+  "dropped_claims": [
+    {
+      "claim": "We propose studying pruning through decision representation.",
+      "reason": "model check: Excerpt only contains the first sentence of the claim; the additional details about metrics and iterative pruning are not present."
+    }
+  ],
+  "evidence_table": [
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2206.07682",
+      "source_id": "paper-01",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2206.07682"
+    },
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2304.15004",
+      "source_id": "paper-02",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2304.15004"
+    },
+    {
+      "error": null,
+      "events": 4,
+      "ref": "arXiv:2503.05788",
+      "source_id": "paper-03",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2503.05788"
+    },
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2605.07271",
+      "source_id": "self-01",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2605.07271"
+    },
+    {
+      "error": null,
+      "events": 1,
+      "ref": "arXiv:2611.19848",
+      "source_id": "self-02",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2611.19848"
+    },
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2508.02711",
+      "source_id": "self-03",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2508.02711"
+    }
+  ],
+  "exit_reason": null,
+  "flags": [],
+  "grouped_findings": [
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E1",
+          "entities": [
+            "language models",
+            "downstream tasks"
+          ],
+          "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E2",
+          "entities": [
+            "smaller models",
+            "larger models"
+          ],
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E3",
+          "entities": [
+            "additional scaling",
+            "language models"
+          ],
+          "excerpt": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E1",
+          "entities": [
+            "large language models",
+            "emergent abilities",
+            "researcher's choice of metric"
+          ],
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "kind": "research_question",
+          "source_id": "paper-02",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E3",
+          "entities": [
+            "emergent abilities",
+            "different metrics",
+            "better statistics"
+          ],
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E2",
+          "entities": [
+            "Large Language Models (LLMs)",
+            "scaling laws",
+            "task complexity",
+            "prompting strategies"
+          ],
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E4",
+          "entities": [
+            "emergent abilities",
+            "definition",
+            "predictability"
+          ],
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "kind": "limitation",
+          "source_id": "paper-03",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "entities": [
+            "layer pruning",
+            "Large Language Model (LLM)"
+          ],
+          "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E1",
+          "entities": [
+            "Transformer",
+            "language models"
+          ],
+          "excerpt": "A language model is a complex system whose behavior is determined jointly by the Transformer and the corpus, yet how the representation geometry in the Transformer relates to the actual behavior of language models remains open.",
+          "kind": "research_question",
+          "source_id": "self-02",
+          "statement": "how the representation geometry in the Transformer relates to the actual behavior of language models remains open",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E1",
+          "entities": [
+            "language models",
+            "downstream tasks"
+          ],
+          "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "entities": [
+            "layer pruning",
+            "Large Language Model (LLM)"
+          ],
+          "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E3",
+          "entities": [
+            "Silent Phase",
+            "Decisive Phase",
+            "network"
+          ],
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-02:E1",
+          "entities": [
+            "large language models",
+            "emergent abilities",
+            "researcher's choice of metric"
+          ],
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "kind": "research_question",
+          "source_id": "paper-02",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E2",
+          "entities": [
+            "InstructGPT/GPT-3 family",
+            "BIG‑Bench",
+            "vision tasks"
+          ],
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "kind": "method",
+          "source_id": "paper-02",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E3",
+          "entities": [
+            "emergent abilities",
+            "different metrics",
+            "better statistics"
+          ],
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E2",
+          "entities": [
+            "Large Language Models (LLMs)",
+            "scaling laws",
+            "task complexity",
+            "prompting strategies"
+          ],
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E4",
+          "entities": [
+            "emergent abilities",
+            "definition",
+            "predictability"
+          ],
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "kind": "limitation",
+          "source_id": "paper-03",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E1",
+          "entities": [
+            "language models",
+            "downstream tasks"
+          ],
+          "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E2",
+          "entities": [
+            "smaller models",
+            "larger models"
+          ],
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E1",
+          "entities": [
+            "large language models",
+            "emergent abilities",
+            "researcher's choice of metric"
+          ],
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "kind": "research_question",
+          "source_id": "paper-02",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E2",
+          "entities": [
+            "InstructGPT/GPT-3 family",
+            "BIG‑Bench",
+            "vision tasks"
+          ],
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "kind": "method",
+          "source_id": "paper-02",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E3",
+          "entities": [
+            "emergent abilities",
+            "different metrics",
+            "better statistics"
+          ],
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E2",
+          "entities": [
+            "Large Language Models (LLMs)",
+            "scaling laws",
+            "task complexity",
+            "prompting strategies"
+          ],
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E4",
+          "entities": [
+            "emergent abilities",
+            "definition",
+            "predictability"
+          ],
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "kind": "limitation",
+          "source_id": "paper-03",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "entities": [
+            "layer pruning",
+            "Large Language Model (LLM)"
+          ],
+          "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E1",
+          "entities": [
+            "hybrid PEFT methods",
+            "LLMs",
+            "specialized applications"
+          ],
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "kind": "limitation",
+          "source_id": "self-03",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E2",
+          "entities": [
+            "Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT)",
+            "Adapter",
+            "LoRA",
+            "prefix-tuning"
+          ],
+          "excerpt": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT. BH-PEFT combines Adapter, LoRA, and prefix-tuning to fine-tune feedforward and attention layers of the Transformer.",
+          "kind": "method",
+          "source_id": "self-03",
+          "statement": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-02:E1",
+          "entities": [
+            "large language models",
+            "emergent abilities",
+            "researcher's choice of metric"
+          ],
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "kind": "research_question",
+          "source_id": "paper-02",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E2",
+          "entities": [
+            "InstructGPT/GPT-3 family",
+            "BIG‑Bench",
+            "vision tasks"
+          ],
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "kind": "method",
+          "source_id": "paper-02",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E3",
+          "entities": [
+            "emergent abilities",
+            "different metrics",
+            "better statistics"
+          ],
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E1",
+          "entities": [
+            "Large Language Models (LLMs)",
+            "emergent abilities"
+          ],
+          "excerpt": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "kind": "research_question",
+          "source_id": "paper-03",
+          "statement": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-03:E3",
+          "entities": [
+            "AI systems",
+            "safety",
+            "regulatory oversight"
+          ],
+          "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "kind": "main_result",
+          "source_id": "paper-03",
+          "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E3",
+          "entities": [
+            "BH-PEFT",
+            "PEFT baselines",
+            "uncertainty quantification",
+            "dynamic scenarios"
+          ],
+          "excerpt": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "kind": "main_result",
+          "source_id": "self-03",
+          "statement": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "general"
+    }
+  ],
+  "key_findings": [
+    {
+      "citation": "paper-01:E1",
+      "entities": [
+        "language models",
+        "downstream tasks"
+      ],
+      "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+      "kind": "main_result",
+      "source_id": "paper-01",
+      "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E2",
+      "entities": [
+        "smaller models",
+        "larger models"
+      ],
+      "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+      "kind": "method",
+      "source_id": "paper-01",
+      "statement": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E3",
+      "entities": [
+        "additional scaling",
+        "language models"
+      ],
+      "excerpt": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+      "kind": "main_result",
+      "source_id": "paper-01",
+      "statement": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E1",
+      "entities": [
+        "large language models",
+        "emergent abilities",
+        "researcher's choice of metric"
+      ],
+      "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+      "kind": "research_question",
+      "source_id": "paper-02",
+      "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E2",
+      "entities": [
+        "InstructGPT/GPT-3 family",
+        "BIG‑Bench",
+        "vision tasks"
+      ],
+      "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+      "kind": "method",
+      "source_id": "paper-02",
+      "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E3",
+      "entities": [
+        "emergent abilities",
+        "different metrics",
+        "better statistics"
+      ],
+      "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+      "kind": "main_result",
+      "source_id": "paper-02",
+      "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E1",
+      "entities": [
+        "Large Language Models (LLMs)",
+        "emergent abilities"
+      ],
+      "excerpt": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+      "kind": "research_question",
+      "source_id": "paper-03",
+      "statement": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E2",
+      "entities": [
+        "Large Language Models (LLMs)",
+        "scaling laws",
+        "task complexity",
+        "prompting strategies"
+      ],
+      "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+      "kind": "method",
+      "source_id": "paper-03",
+      "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E3",
+      "entities": [
+        "AI systems",
+        "safety",
+        "regulatory oversight"
+      ],
+      "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+      "kind": "main_result",
+      "source_id": "paper-03",
+      "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E4",
+      "entities": [
+        "emergent abilities",
+        "definition",
+        "predictability"
+      ],
+      "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+      "kind": "limitation",
+      "source_id": "paper-03",
+      "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E1",
+      "entities": [
+        "layer pruning",
+        "Large Language Model (LLM)"
+      ],
+      "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+      "kind": "research_question",
+      "source_id": "self-01",
+      "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E3",
+      "entities": [
+        "Silent Phase",
+        "Decisive Phase",
+        "network"
+      ],
+      "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+      "kind": "main_result",
+      "source_id": "self-01",
+      "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-02:E1",
+      "entities": [
+        "Transformer",
+        "language models"
+      ],
+      "excerpt": "A language model is a complex system whose behavior is determined jointly by the Transformer and the corpus, yet how the representation geometry in the Transformer relates to the actual behavior of language models remains open.",
+      "kind": "research_question",
+      "source_id": "self-02",
+      "statement": "how the representation geometry in the Transformer relates to the actual behavior of language models remains open",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E1",
+      "entities": [
+        "hybrid PEFT methods",
+        "LLMs",
+        "specialized applications"
+      ],
+      "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+      "kind": "limitation",
+      "source_id": "self-03",
+      "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E2",
+      "entities": [
+        "Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT)",
+        "Adapter",
+        "LoRA",
+        "prefix-tuning"
+      ],
+      "excerpt": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT. BH-PEFT combines Adapter, LoRA, and prefix-tuning to fine-tune feedforward and attention layers of the Transformer.",
+      "kind": "method",
+      "source_id": "self-03",
+      "statement": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E3",
+      "entities": [
+        "BH-PEFT",
+        "PEFT baselines",
+        "uncertainty quantification",
+        "dynamic scenarios"
+      ],
+      "excerpt": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+      "kind": "main_result",
+      "source_id": "self-03",
+      "statement": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+      "status": "kept"
+    }
+  ],
+  "method": {
+    "budget": {
+      "calls_used": 20,
+      "elapsed_minutes": 2.03,
+      "max_calls": 60,
+      "max_minutes": 30,
+      "max_tokens": 120000,
+      "tokens_used": 28206
+    },
+    "model": "groq",
+    "plan": {
+      "order": [
+        "paper-01",
+        "paper-02",
+        "paper-03"
+      ],
+      "perspectives": [
+        {
+          "focus": "Clarify what constitutes ‘emergent abilities’, define emergence, scaling laws, and standard evaluation metrics used in LLM research.",
+          "name": "Foundations & Terminology"
+        },
+        {
+          "focus": "Investigate internal model dynamics, phase transitions, and representation changes that could give rise to apparent emergent behavior.",
+          "name": "Mechanistic Explanations"
+        },
+        {
+          "focus": "Analyze how current benchmarks and scoring methods may amplify or fabricate emergent patterns, including dataset leakage and task design biases.",
+          "name": "Benchmark & Metric Critique"
+        },
+        {
+          "focus": "Assess the costs, reliability, and deployment risks of relying on emergent abilities versus targeted fine‑tuning or prompting strategies.",
+          "name": "Practical Implications & Trade‑offs"
+        }
+      ],
+      "planner": "storm-v2 (perspective-guided, model-generated)",
+      "skip": [],
+      "sub_question_details": [
+        {
+          "perspective": "Foundations & Terminology",
+          "question": "What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?",
+          "reason": "Establishes a precise conceptual and mathematical baseline for what counts as emergence.",
+          "search_queries": [
+            "emergent ability scaling law language model",
+            "definition emergence large language model"
+          ]
+        },
+        {
+          "perspective": "Mechanistic Explanations",
+          "question": "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+          "reason": "Connects observed ability spikes to measurable changes inside the model.",
+          "search_queries": [
+            "phase transition representation language model",
+            "internal dynamics emergent abilities LLM"
+          ]
+        },
+        {
+          "perspective": "Benchmark & Metric Critique",
+          "question": "How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?",
+          "reason": "Evaluates whether evaluation design inflates the perception of emergence.",
+          "search_queries": [
+            "benchmark leakage emergent abilities",
+            "BIG-bench evaluation bias language model"
+          ]
+        },
+        {
+          "perspective": "Practical Implications & Trade‑offs",
+          "question": "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?",
+          "reason": "Compares real‑world trade‑offs of using emergence versus more controlled adaptation methods.",
+          "search_queries": [
+            "cost reliability emergent abilities fine-tuning",
+            "efficiency emergent performance scaling"
+          ]
+        },
+        {
+          "perspective": "Benchmark & Metric Critique",
+          "question": "Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?",
+          "reason": "Tests if different evaluation lenses dissolve the emergence signal.",
+          "search_queries": [
+            "calibration emergent ability LLM",
+            "robustness metric emergence language model"
+          ]
+        }
+      ],
+      "sub_questions": [
+        "What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?",
+        "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+        "How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?",
+        "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?",
+        "Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?"
+      ],
+      "token_split": {
+        "extract": 48000,
+        "fetch": 24000,
+        "synthesize": 30000,
+        "verify": 18000
+      }
+    },
+    "tool_calls": 20
+  },
+  "mock": false,
+  "not_fetched": [],
+  "overview": "The fetched evidence on \"Are emergent abilities in large language models real, or an artifact of evaluation metrics?\" covers 6 source(s) and 16 finding(s). On What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?: Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks. [paper-01:E1] (and 8 more finding(s) in this group, listed in Key findings) On Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?: Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks. [paper-01:E1] (and 2 more finding(s) in this group, listed in Key findings) On How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?: We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale. [paper-02:E1] (and 4 more finding(s) in this group, listed in Key findings) On What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?: Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks. [paper-01:E1] (and 9 more finding(s) in this group, listed in Key findings) On Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?: We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale. [paper-02:E1] (and 3 more finding(s) in this group, listed in Key findings) On general: We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight. [paper-03:E3] (and 1 more finding(s) in this group, listed in Key findings)",
+  "possible_disagreements": [
+    {
+      "candidate_reasons": [
+        "same sub-question"
+      ],
+      "detected_by": "model",
+      "judgement_reason": "Paper 01 defines emergence as a genuine qualitative change present in larger models, whereas Paper 02 argues that \"emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.\"",
+      "likert_score": 8,
+      "point": "definition and source of emergent abilities",
+      "side_a": {
+        "citation": "paper-01:E2",
+        "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+        "statement": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models."
+      },
+      "side_b": {
+        "citation": "paper-02:E1",
+        "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+        "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale."
+      },
+      "status": "unresolved"
+    }
+  ],
+  "quarantined": [],
+  "selective_answering": {
+    "answered": 5,
+    "answered_questions": [
+      "What formal definitions of “emergent ability” have been proposed, and how do they map onto observed scaling‑law curves in large language models?",
+      "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+      "How do dataset leakage, few‑shot prompt selection, and benchmark construction (e.g., BIG‑bench, MMLU) contribute to apparent emergent abilities in current evaluations?",
+      "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?",
+      "Do re‑evaluations using alternative metrics such as calibration error, robustness checks, or instruction‑following scores eliminate previously reported emergent jumps, indicating metric artifacts?"
+    ],
+    "total": 5,
+    "unresolved": 0,
+    "unresolved_questions": []
+  },
+  "topic": "Are emergent abilities in large language models real, or an artifact of evaluation metrics?",
+  "unresolved_subquestions": [],
+  "verification": {
+    "downgraded": 0,
+    "dropped": 1,
+    "kept": 16,
+    "notes": [],
+    "verdict": "partial"
+  }
+}

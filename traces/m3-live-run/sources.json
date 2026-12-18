@@ -1,0 +1,65 @@
+[
+  {
+    "bytes": 602,
+    "fetched_at": "2026-12-18T08:21:24Z",
+    "kind": "paper",
+    "ref": "arXiv:2206.07682",
+    "source_id": "paper-01",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2206.07682"
+  },
+  {
+    "bytes": 1584,
+    "fetched_at": "2026-12-18T08:21:30Z",
+    "kind": "paper",
+    "ref": "arXiv:2304.15004",
+    "source_id": "paper-02",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2304.15004"
+  },
+  {
+    "bytes": 1884,
+    "fetched_at": "2026-12-18T08:21:38Z",
+    "kind": "paper",
+    "ref": "arXiv:2503.05788",
+    "source_id": "paper-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2503.05788"
+  },
+  {
+    "added_for": "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+    "bytes": 1016,
+    "fetched_at": "2026-12-18T08:22:02Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2605.07271",
+    "search_query": "phase transition representation language model",
+    "source_id": "self-01",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2605.07271"
+  },
+  {
+    "added_for": "Which internal representation shifts or phase‑transition phenomena have been empirically linked to sudden performance jumps on tasks such as arithmetic or commonsense reasoning?",
+    "bytes": 1387,
+    "fetched_at": "2026-12-18T08:22:12Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2611.19848",
+    "search_query": "phase transition representation language model",
+    "source_id": "self-02",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2611.19848"
+  },
+  {
+    "added_for": "What are the computational cost, reliability, and failure‑mode differences between relying on claimed emergent abilities versus applying targeted fine‑tuning or prompting for the same tasks across model scales?",
+    "bytes": 1832,
+    "fetched_at": "2026-12-18T08:22:28Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2508.02711",
+    "search_query": "cost reliability emergent abilities fine-tuning",
+    "source_id": "self-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2508.02711"
+  }
+]

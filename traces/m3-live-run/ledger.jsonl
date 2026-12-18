@@ -1,0 +1,15 @@
+{"time": "2026-12-18T08:21:11Z", "action": "run_started", "result": "mode=live model=groq input=tests/m3-run-input.json", "tokens": 0}
+{"time": "2026-12-18T08:21:22Z", "action": "planner_v2", "result": "perspectives=Foundations & Terminology, Mechanistic Explanations, Benchmark & Metric Critique, Practical Implications & Trade‑offs sub_questions=5", "tokens": 0}
+{"time": "2026-12-18T08:21:22Z", "action": "planned", "result": "sub_questions=5 sources=3", "tokens": 0}
+{"time": "2026-12-18T08:21:49Z", "action": "crag_round_1", "result": "states=0:correct,1:incorrect,2:correct,3:incorrect,4:correct excluded=none", "tokens": 0}
+{"time": "2026-12-18T08:22:00Z", "action": "crag_search", "result": "sub_question=1 state=incorrect query='phase transition representation language model' candidates=5", "tokens": 0}
+{"time": "2026-12-18T08:22:00Z", "action": "crag_self_added", "result": "self-01: arXiv:2605.07271 title='Understanding Performance Collapse in Layer-Pruned Large Language Models via Decision Representation Transitions' for sub_question=1", "tokens": 0}
+{"time": "2026-12-18T08:22:10Z", "action": "crag_self_added", "result": "self-02: arXiv:2611.19848 title='A phase diagram for training and inference in language models' for sub_question=1", "tokens": 0}
+{"time": "2026-12-18T08:22:16Z", "action": "extract_notes", "result": "self-02: dropped method event: excerpt not found verbatim in source text; dropped main_result event: excerpt not found verbatim in source text", "tokens": 0}
+{"time": "2026-12-18T08:22:27Z", "action": "crag_search", "result": "sub_question=3 state=incorrect query='cost reliability emergent abilities fine-tuning' candidates=5", "tokens": 0}
+{"time": "2026-12-18T08:22:27Z", "action": "crag_self_added", "result": "self-03: arXiv:2508.02711 title='A Bayesian Hybrid Parameter-Efficient Fine-Tuning Method for Large Language Models' for sub_question=3", "tokens": 0}
+{"time": "2026-12-18T08:22:39Z", "action": "crag_round_2", "result": "states=0:correct,1:correct,2:correct,3:ambiguous,4:correct excluded=none", "tokens": 0}
+{"time": "2026-12-18T08:22:48Z", "action": "verified", "result": "verdict=partial kept=16 dropped=1 downgraded=0", "tokens": 0}
+{"time": "2026-12-18T08:23:13Z", "action": "synthesized", "result": "conflicts=0 possible=1 unresolved=0 auto_unverified=0 direct_answer=answered answered=5/5", "tokens": 0}
+{"time": "2026-12-18T08:23:13Z", "action": "brief_written", "result": "findings=16 dropped=1 downgraded=0 conflicts=0", "tokens": 0}
+{"time": "2026-12-18T08:23:13Z", "action": "run_finished", "result": "status=completed exit=ok", "tokens": 0}

@@ -1,0 +1,693 @@
+{
+  "judge_models": [
+    "groq",
+    "gemini"
+  ],
+  "judge_calls": 13,
+  "judge_tokens": 17217,
+  "results": [
+    {
+      "trace_dir": "traces/m3-live-run",
+      "topic": "Are emergent abilities in large language models real, or an artifact of evaluation metrics?",
+      "findings": 20,
+      "direct_answer_findings": 4,
+      "citation_recall": 1.0,
+      "citation_recall_partial_inclusive": 1.0,
+      "citation_precision": 1.0,
+      "entailed": 20,
+      "partial": 0,
+      "relevant": 20,
+      "atomic_facts": 63,
+      "atomic_supported": 63,
+      "factscore": 1.0,
+      "entailment_judgements": [
+        {
+          "citation": "paper-01:E1",
+          "claim_type": "key_finding",
+          "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-01:E2",
+          "claim_type": "key_finding",
+          "statement": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-01:E3",
+          "claim_type": "key_finding",
+          "statement": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+          "excerpt": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-02:E1",
+          "claim_type": "key_finding",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-02:E2",
+          "claim_type": "key_finding",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "key_finding",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-03:E1",
+          "claim_type": "key_finding",
+          "statement": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "excerpt": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-03:E3",
+          "claim_type": "key_finding",
+          "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "key_finding",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "self-01:E1",
+          "claim_type": "key_finding",
+          "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "self-02:E1",
+          "claim_type": "key_finding",
+          "statement": "how the representation geometry in the Transformer relates to the actual behavior of language models remains open",
+          "excerpt": "A language model is a complex system whose behavior is determined jointly by the Transformer and the corpus, yet how the representation geometry in the Transformer relates to the actual behavior of language models remains open.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "self-03:E1",
+          "claim_type": "key_finding",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "self-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT.",
+          "excerpt": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT. BH-PEFT combines Adapter, LoRA, and prefix-tuning to fine-tune feedforward and attention layers of the Transformer.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "self-03:E3",
+          "claim_type": "key_finding",
+          "statement": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "excerpt": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-01:E2",
+          "claim_type": "direct_answer",
+          "statement": "An ability is considered emergent if it is not present in smaller models but is present in larger models.",
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-02:E1",
+          "claim_type": "direct_answer",
+          "statement": "For a particular task and model family, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "direct_answer",
+          "statement": "Alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "direct_answer",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "entailment": "entailed",
+          "relevance": "relevant"
+        }
+      ],
+      "atomic_judgements": [
+        {
+          "citation": "paper-01:E1",
+          "claim_type": "key_finding",
+          "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "atomic_fact": "Scaling up language models has been shown to predictably improve performance on a wide range of downstream tasks.",
+          "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-01:E1",
+          "claim_type": "key_finding",
+          "statement": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "atomic_fact": "Scaling up language models has been shown to predictably improve sample efficiency on a wide range of downstream tasks.",
+          "excerpt": "Scaling up language models has been shown to predictably improve performance and sample efficiency on a wide range of downstream tasks.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-01:E2",
+          "claim_type": "key_finding",
+          "statement": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "atomic_fact": "The authors define an ability as emergent if it is absent in smaller models and present in larger models.",
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-01:E3",
+          "claim_type": "key_finding",
+          "statement": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+          "atomic_fact": "The existence of emergent abilities implies that additional scaling could further expand the range of capabilities of language models.",
+          "excerpt": "The existence of such emergence implies that additional scaling could further expand the range of capabilities of language models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E1",
+          "claim_type": "key_finding",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "atomic_fact": "The authors present an alternative explanation for emergent abilities.",
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E1",
+          "claim_type": "key_finding",
+          "statement": "We present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "atomic_fact": "The alternative explanation is that emergent abilities appear due to the researcher’s choice of metric rather than fundamental changes in model behavior with scale, when analyzing fixed model outputs for a particular task and model family.",
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E2",
+          "claim_type": "key_finding",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "atomic_fact": "The authors make, test, and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities.",
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E2",
+          "claim_type": "key_finding",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "atomic_fact": "The authors make, test, and confirm two predictions about metric choices in a meta‑analysis of emergent abilities on BIG‑Bench.",
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E2",
+          "claim_type": "key_finding",
+          "statement": "We (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "atomic_fact": "The authors show that choosing metrics can produce never‑before‑seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "excerpt": "we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "key_finding",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "atomic_fact": "The authors provide evidence that alleged emergent abilities evaporate with different metrics.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "key_finding",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "atomic_fact": "The authors provide evidence that alleged emergent abilities evaporate with better statistics.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "key_finding",
+          "statement": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "atomic_fact": "The authors suggest that alleged emergent abilities may not be a fundamental property of scaling AI models.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E1",
+          "claim_type": "key_finding",
+          "statement": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "atomic_fact": "The authors ask whether emergent abilities are truly emergent or simply depend on external factors such as training dynamics, problem type, or the chosen metric.",
+          "excerpt": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E1",
+          "claim_type": "key_finding",
+          "statement": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "atomic_fact": "The authors ask what underlying mechanism causes emergent abilities.",
+          "excerpt": "Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them?",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors critically analyze existing definitions of emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors expose inconsistencies in conceptualizing emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors explore conditions under which emergent abilities appear.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors evaluate the role of scaling laws in emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors evaluate the role of task complexity in emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors evaluate the role of pre-training loss in emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors evaluate the role of quantization in emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "atomic_fact": "The authors evaluate the role of prompting strategies in emergent abilities.",
+          "excerpt": "We first critically analyze existing definitions, exposing inconsistencies in conceptualizing emergent abilities. We then explore the conditions under which these abilities appear, evaluating the role of scaling laws, task complexity, pre-training loss, quantization, and prompting strategies.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E3",
+          "claim_type": "key_finding",
+          "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "atomic_fact": "The authors highlight growing concerns about safety.",
+          "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E3",
+          "claim_type": "key_finding",
+          "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "atomic_fact": "The authors highlight growing concerns about governance.",
+          "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E3",
+          "claim_type": "key_finding",
+          "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "atomic_fact": "The authors emphasize the need for better evaluation frameworks.",
+          "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E3",
+          "claim_type": "key_finding",
+          "statement": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "atomic_fact": "The authors emphasize the need for regulatory oversight.",
+          "excerpt": "We highlight growing concerns about safety and governance, emphasizing the need for better evaluation frameworks and regulatory oversight.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "key_finding",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Emergent abilities remain poorly understood.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "key_finding",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Poor understanding of emergent abilities leads to misconceptions about their definition.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "key_finding",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Poor understanding of emergent abilities leads to misconceptions about their nature.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "key_finding",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Poor understanding of emergent abilities leads to misconceptions about their predictability.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "key_finding",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Poor understanding of emergent abilities leads to misconceptions about their implications.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E1",
+          "claim_type": "key_finding",
+          "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "atomic_fact": "Layer pruning efficiently reduces LLM computational costs.",
+          "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E1",
+          "claim_type": "key_finding",
+          "statement": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "atomic_fact": "Layer pruning often triggers sudden performance collapse.",
+          "excerpt": "Layer pruning efficiently reduces Large Language Model (LLM) computational costs but often triggers sudden performance collapse.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "atomic_fact": "The findings reveal a sharp decision transition in the network.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "atomic_fact": "The sharp decision transition partitions the network into two stages.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "atomic_fact": "The first stage is called the Silent Phase.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "atomic_fact": "In the Silent Phase, the model cannot yet predict the correct answer.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "atomic_fact": "The second stage is called the Decisive Phase.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-01:E3",
+          "claim_type": "key_finding",
+          "statement": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges.",
+          "atomic_fact": "In the Decisive Phase, the correct prediction emerges.",
+          "excerpt": "Our findings reveal a sharp decision transition that partitions the network into two stages: a Silent Phase, where the model cannot yet predict the correct answer, and a Decisive Phase, where the correct prediction emerges. We also find that pruning the Decisive Phase has minimal impact, whereas pruning the Silent Phase triggers immediate performance collapse, highlighting its extreme sensitivity to structural changes.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-02:E1",
+          "claim_type": "key_finding",
+          "statement": "how the representation geometry in the Transformer relates to the actual behavior of language models remains open",
+          "atomic_fact": "It remains an open question how the representation geometry in the Transformer relates to the actual behavior of language models.",
+          "excerpt": "A language model is a complex system whose behavior is determined jointly by the Transformer and the corpus, yet how the representation geometry in the Transformer relates to the actual behavior of language models remains open.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E1",
+          "claim_type": "key_finding",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "atomic_fact": "Existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications.",
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E1",
+          "claim_type": "key_finding",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "atomic_fact": "Existing hybrid PEFT methods rely on point estimates.",
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E1",
+          "claim_type": "key_finding",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "atomic_fact": "Existing hybrid PEFT methods lack the ability to quantify uncertainty for reliable decision-making.",
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E1",
+          "claim_type": "key_finding",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "atomic_fact": "Existing hybrid PEFT methods struggle to dynamically adapt to emerging data.",
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E1",
+          "claim_type": "key_finding",
+          "statement": "existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "atomic_fact": "Existing hybrid PEFT methods lack the ability to suit real-world situations.",
+          "excerpt": "However, existing hybrid PEFT methods face two main challenges when fine-tuning LLMs for specialized applications: (1) relying on point estimates, lacking the ability to quantify uncertainty for reliable decision-making, and (2) struggling to dynamically adapt to emerging data, lacking the ability to suit real-world situations.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT.",
+          "atomic_fact": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT).",
+          "excerpt": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT. BH-PEFT combines Adapter, LoRA, and prefix-tuning to fine-tune feedforward and attention layers of the Transformer.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT.",
+          "atomic_fact": "BH-PEFT is a novel method.",
+          "excerpt": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT. BH-PEFT combines Adapter, LoRA, and prefix-tuning to fine-tune feedforward and attention layers of the Transformer.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E2",
+          "claim_type": "key_finding",
+          "statement": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT.",
+          "atomic_fact": "BH-PEFT integrates Bayesian learning into hybrid PEFT.",
+          "excerpt": "We propose Bayesian Hybrid Parameter-Efficient Fine-Tuning (BH-PEFT), a novel method that integrates Bayesian learning into hybrid PEFT. BH-PEFT combines Adapter, LoRA, and prefix-tuning to fine-tune feedforward and attention layers of the Transformer.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E3",
+          "claim_type": "key_finding",
+          "statement": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "atomic_fact": "Our method outperforms existing PEFT baselines (according to results).",
+          "excerpt": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E3",
+          "claim_type": "key_finding",
+          "statement": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "atomic_fact": "Our method enables uncertainty quantification for more reliable decisions.",
+          "excerpt": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "support": "supported"
+        },
+        {
+          "citation": "self-03:E3",
+          "claim_type": "key_finding",
+          "statement": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "atomic_fact": "Our method improves adaptability in dynamic scenarios.",
+          "excerpt": "Results show that our method outperforms existing PEFT baselines, enables uncertainty quantification for more reliable decisions, and improves adaptability in dynamic scenarios.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-01:E2",
+          "claim_type": "direct_answer",
+          "statement": "An ability is considered emergent if it is not present in smaller models but is present in larger models.",
+          "atomic_fact": "An ability is considered emergent if it is not present in smaller models.",
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-01:E2",
+          "claim_type": "direct_answer",
+          "statement": "An ability is considered emergent if it is not present in smaller models but is present in larger models.",
+          "atomic_fact": "An ability is considered emergent if it is present in larger models.",
+          "excerpt": "We consider an ability to be emergent if it is not present in smaller models but is present in larger models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E1",
+          "claim_type": "direct_answer",
+          "statement": "For a particular task and model family, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "atomic_fact": "For a particular task and model family, emergent abilities appear due to the researcher's choice of metric.",
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E1",
+          "claim_type": "direct_answer",
+          "statement": "For a particular task and model family, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "atomic_fact": "For a particular task and model family, emergent abilities do not appear due to fundamental changes in model behavior with scale.",
+          "excerpt": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "direct_answer",
+          "statement": "Alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "atomic_fact": "Alleged emergent abilities evaporate with different metrics.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "direct_answer",
+          "statement": "Alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "atomic_fact": "Alleged emergent abilities evaporate with better statistics.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-02:E3",
+          "claim_type": "direct_answer",
+          "statement": "Alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "atomic_fact": "Alleged emergent abilities may not be a fundamental property of scaling AI models.",
+          "excerpt": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "direct_answer",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Emergent abilities remain poorly understood.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "direct_answer",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Emergent abilities lead to misconceptions about their definition.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "direct_answer",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Emergent abilities lead to misconceptions about their nature.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "direct_answer",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Emergent abilities lead to misconceptions about their predictability.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        },
+        {
+          "citation": "paper-03:E4",
+          "claim_type": "direct_answer",
+          "statement": "Emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "atomic_fact": "Emergent abilities lead to misconceptions about their implications.",
+          "excerpt": "emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and implications.",
+          "support": "supported"
+        }
+      ]
+    }
+  ]
+}

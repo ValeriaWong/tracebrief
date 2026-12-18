@@ -1,0 +1,16 @@
+{
+  "calls_used": 20,
+  "cost_so_far_usd": 0.0,
+  "max_calls": 60,
+  "max_tokens": 120000,
+  "run_id": "m3-live-run",
+  "sources_fetched": 6,
+  "sources_total": 3,
+  "started_at": "2026-12-18T08:21:11Z",
+  "status": "completed",
+  "step": "completed",
+  "step_index": 15,
+  "tokens_used": 28206,
+  "total_steps": 15,
+  "updated_at": "2026-12-18T08:23:13Z"
+}

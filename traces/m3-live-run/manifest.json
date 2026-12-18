@@ -1,0 +1,31 @@
+{
+  "budget": {
+    "max_calls": 60,
+    "max_minutes": 30,
+    "max_tokens": 120000
+  },
+  "ended_at": "2026-12-18T08:23:13Z",
+  "exit_reason": null,
+  "model": "groq",
+  "run_id": "m3-live-run",
+  "sources_requested": [
+    {
+      "kind": "paper",
+      "ref": "arXiv:2206.07682",
+      "source_id": "paper-01"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:2304.15004",
+      "source_id": "paper-02"
+    },
+    {
+      "kind": "paper",
+      "ref": "arXiv:2503.05788",
+      "source_id": "paper-03"
+    }
+  ],
+  "started_at": "2026-12-18T08:21:11Z",
+  "status": "completed",
+  "topic": "Are emergent abilities in large language models real, or an artifact of evaluation metrics?"
+}

@@ -90,11 +90,25 @@ class Judge:
         return _parse_json_list(result["text"])
 
 
-def load_findings(trace_dir):
+def load_findings(trace_dir, include_direct_answer=False):
     with open(os.path.join(trace_dir, "brief.json"),
               encoding="utf-8") as fh:
         brief = json.load(fh)
-    findings = brief.get("key_findings") or []
+    findings = [dict(f, claim_type="key_finding")
+                for f in brief.get("key_findings") or []]
+    if include_direct_answer:
+        # M3: direct-answer sentences are synthesized claims, exactly
+        # where citation quality can slip; score them with the same
+        # definitions. Baseline traces have no direct answer, so
+        # their numbers are unchanged either way.
+        for sentence in (brief.get("direct_answer") or {}).get(
+                "sentences") or []:
+            findings.append({
+                "statement": sentence.get("text", ""),
+                "citation": sentence.get("citation"),
+                "excerpt": sentence.get("excerpt", ""),
+                "claim_type": "direct_answer",
+            })
     return brief, findings
 
 
@@ -126,6 +140,7 @@ def judge_entailment(judge, findings):
             row = by_item.get(j) or {}
             judgements.append({
                 "citation": f.get("citation"),
+                "claim_type": f.get("claim_type", "key_finding"),
                 "statement": f["statement"],
                 "excerpt": f["excerpt"],
                 "entailment": row.get("entailment") or "missing",
@@ -178,6 +193,8 @@ def judge_atomic(judge, findings):
             row = by_item.get(j) or {}
             judgements.append({
                 "citation": findings[idx].get("citation"),
+                "claim_type": findings[idx].get("claim_type",
+                                               "key_finding"),
                 "statement": findings[idx]["statement"],
                 "atomic_fact": fact,
                 "excerpt": findings[idx]["excerpt"],
@@ -186,8 +203,9 @@ def judge_atomic(judge, findings):
     return judgements
 
 
-def score_trace(trace_dir, judge):
-    brief, findings = load_findings(trace_dir)
+def score_trace(trace_dir, judge, include_direct_answer=False):
+    brief, findings = load_findings(
+        trace_dir, include_direct_answer=include_direct_answer)
     entail = judge_entailment(judge, findings)
     atomic = judge_atomic(judge, findings)
     n = len(findings)
@@ -199,6 +217,9 @@ def score_trace(trace_dir, judge):
         "trace_dir": trace_dir,
         "topic": brief.get("topic"),
         "findings": n,
+        "direct_answer_findings": sum(
+            1 for f in findings
+            if f.get("claim_type") == "direct_answer"),
         "citation_recall": (entailed / n) if n else None,
         "citation_recall_partial_inclusive":
             ((entailed + partial) / n) if n else None,
@@ -218,12 +239,16 @@ def main():
     parser = argparse.ArgumentParser(description="Citation metrics")
     parser.add_argument("trace_dirs", nargs="+")
     parser.add_argument("--json-out", default=None)
+    parser.add_argument("--include-direct-answer", action="store_true",
+                        help="also score M3 direct-answer sentences")
     args = parser.parse_args()
 
     judge = Judge()
     results = []
     for trace_dir in args.trace_dirs:
-        result = score_trace(trace_dir, judge)
+        result = score_trace(
+            trace_dir, judge,
+            include_direct_answer=args.include_direct_answer)
         results.append(result)
         print("%s: findings=%d recall=%.3f (partial-inclusive %.3f) "
               "precision=%.3f factscore=%.3f (%d/%d atomic)"
