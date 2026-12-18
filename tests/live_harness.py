@@ -24,15 +24,21 @@ Rules:
 """
 
 import json
+import os
 import subprocess
 import sys
 
 from tracebrief.models import ModelClient
 
-GROQ_HELPER = ("/home/hatch/workspace/custom-connectors/custom.groq"
-                "/bin/groq.py")
-GEMINI_HELPER = ("/home/hatch/workspace/custom-connectors/custom.gemini"
-                 "/bin/gemini.py")
+# Helper locations are machine-specific (this harness is local-only).
+# Override with TRACEBRIEF_GROQ_HELPER / TRACEBRIEF_GEMINI_HELPER on
+# another machine; the defaults are this workspace's connector paths.
+GROQ_HELPER = os.environ.get(
+    "TRACEBRIEF_GROQ_HELPER",
+    "/home/hatch/workspace/custom-connectors/custom.groq/bin/groq.py")
+GEMINI_HELPER = os.environ.get(
+    "TRACEBRIEF_GEMINI_HELPER",
+    "/home/hatch/workspace/custom-connectors/custom.gemini/bin/gemini.py")
 GROQ_MODEL = "openai/gpt-oss-120b"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 

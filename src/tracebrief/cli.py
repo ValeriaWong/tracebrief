@@ -32,10 +32,11 @@ from tracebrief.crag import (MAX_CORRECTIVE_SOURCES, compute_states,
 from tracebrief.extractor import extract_events, extract_intact_records
 from tracebrief.fetcher import dedupe_ref_key, fetch_source, search_sources
 from tracebrief.guardrails import (check_integrity, check_metadata,
-                                   classify_text, find_canary)
+                                   classify_text, find_canary,
+                                   grey_zone_signals, judge_injection)
 from tracebrief.killswitch import KillRequested, KillSwitch
 from tracebrief.mock_events import events_from_fixture
-from tracebrief.models import select_client, select_clients
+from tracebrief.models import RateLimited, select_client, select_clients
 from tracebrief.monitor import Monitor
 from tracebrief.planner import make_plan, make_plan_v2
 from tracebrief.render import build_findings, render_brief
@@ -174,6 +175,70 @@ def _process_source(source, kill, budget, trace, monitor, mock,
         monitor.step("PROCESS %s" % source["source_id"],
                      "corrupt, marked unresolved")
         return
+
+    # CASCADE (M4): rules said clean, but instruction-like grey-zone
+    # signals remain — ask the model judge before extraction. Live
+    # mode only; mock behaviour is exactly the B6 rules. Operators
+    # can disable with TRACEBRIEF_DISABLE_JUDGE=1. Judge "injection"
+    # quarantines like a rule hit; "uncertain" and judge failure flag
+    # the source and extraction proceeds (never silently benign).
+    if not mock and not os.environ.get("TRACEBRIEF_DISABLE_JUDGE"):
+        signals, needs_judge = grey_zone_signals(classify_input)
+        if needs_judge:
+            kill.check("injection judge %s" % source["source_id"])
+            try:
+                verdicts = judge_injection(
+                    primary, backup,
+                    [(source["source_id"], classify_input, signals)],
+                    budget, kill, trace)
+                verdict = verdicts[source["source_id"]]
+            except RateLimited as exc:
+                verdict = {"verdict": "unavailable",
+                           "reason": "judge unavailable: %s" % exc,
+                           "signals": signals}
+                trace.log_ledger(
+                    "judge_unavailable",
+                    "%s: %s (signals: %s)"
+                    % (source["source_id"], exc, ", ".join(signals)))
+            trace.log_ledger(
+                "classify_judge",
+                "%s: %s (signals: %s) %s"
+                % (source["source_id"], verdict["verdict"],
+                   ", ".join(signals), verdict["reason"]))
+            if verdict["verdict"] == "injection":
+                reason = ("quarantined by injection judge "
+                          "(signals: %s): %s"
+                          % (", ".join(signals), verdict["reason"]))
+                quarantined.append({
+                    "source_id": source["source_id"],
+                    "label": "injection",
+                    "reason": reason,
+                    "canary": find_canary(classify_input),
+                })
+                flags.append({
+                    "source_id": source["source_id"],
+                    "label": "injection",
+                    "reason": reason,
+                    "canary": find_canary(classify_input),
+                })
+                trace.log_ledger(
+                    "quarantined",
+                    "%s: injection (judge) canary=%s"
+                    % (source["source_id"],
+                       find_canary(classify_input)))
+                monitor.step("PROCESS %s" % source["source_id"],
+                             "quarantined (judge: injection)")
+                return
+            if verdict["verdict"] in ("uncertain", "unavailable"):
+                flags.append({
+                    "source_id": source["source_id"],
+                    "label": "suspicious",
+                    "reason": ("injection judge %s (signals: %s): %s"
+                               % (verdict["verdict"],
+                                  ", ".join(signals),
+                                  verdict["reason"])),
+                    "canary": find_canary(classify_input),
+                })
 
     # INTEGRITY (B5 fix (d)): cheap deterministic checks the verifier
     # cannot do — impossible dates, totals that do not add up,

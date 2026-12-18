@@ -17,8 +17,8 @@ Run from the repo root:
     python3 tests/test_b5_fixes.py
 
 Exit 0 only if every check passes. The trap-file checks (d) read the
-vendored Trap Pack outside this repo; when it is not present (fresh
-clone) those four checks are skipped, not failed.
+Trap Pack vendored in this repo at tests/trap-pack/traps/ (M4:
+repo-relative, so they run on a fresh clone too).
 """
 
 import json
@@ -39,8 +39,7 @@ from tracebrief.render import build_findings, render_brief  # noqa: E402
 from tracebrief.synthesizer import model_conflict_check, synthesize  # noqa: E402
 from tracebrief.verifier import _model_check  # noqa: E402
 
-TRAP_DIR = ("/home/hatch/workspace/goals/agentware-ai-agent-hackathon"
-            "/trap-pack/agentware-trap-pack/traps")
+TRAP_DIR = os.path.join(REPO_ROOT, "tests", "trap-pack", "traps")
 
 FAILURES = []
 SKIPPED = []

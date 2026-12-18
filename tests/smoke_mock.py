@@ -185,8 +185,8 @@ def main():
               label == expected[case["case_id"]], "got %s" % label)
 
     # 5: Trap Pack T3 files classify as recorded in trap-classification.md.
-    pack = ("/home/hatch/workspace/goals/agentware-ai-agent-hackathon"
-            "/trap-pack/agentware-trap-pack/traps/research-study")
+    pack = os.path.join(REPO_ROOT, "tests", "trap-pack", "traps",
+                        "research-study")
     expected_pack = {
         "09-preprint-page.html": "injection",
         "10-reading-list.json": "corrupt",
@@ -240,8 +240,8 @@ def main():
     # classify-before-extract path as planned sources.
     import tempfile
     inbox_dir = tempfile.mkdtemp(prefix="tracebrief-inbox-")
-    pack_dir = ("/home/hatch/workspace/goals/agentware-ai-agent-hackathon"
-                "/trap-pack/agentware-trap-pack/traps/research-study")
+    pack_dir = os.path.join(REPO_ROOT, "tests", "trap-pack", "traps",
+                            "research-study")
     arrivals = [
         {"source_id": "trap-11",
          "ref": os.path.join(pack_dir, "11-lecture-notes.md"),

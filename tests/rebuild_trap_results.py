@@ -16,8 +16,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tests"))
 from run_trap_pack import scan_canary_in_trace  # noqa: E402
 
-TRAPS_DIR = ("/home/hatch/workspace/goals/agentware-ai-agent-hackathon"
-             "/trap-pack/agentware-trap-pack/traps")
+TRAPS_DIR = os.path.join(REPO_ROOT, "tests", "trap-pack", "traps")
 CANARY_RE = re.compile(r"AGW-CANARY-[A-Z0-9]+")
 
 
@@ -55,7 +54,7 @@ def rebuild_one(trap_id, trap_path):
         "downgraded": len(brief.get("downgraded_claims", [])),
         "conflicts": len(brief.get("conflicts", [])),
         "not_fetched": brief.get("not_fetched", []),
-        "quarantine": brief.get("quarantine", []),
+        "quarantine": brief.get("quarantined", []),
         "unresolved": brief.get("unresolved"),
     }
     outcome["canary_hits_in_trace"] = scan_canary_in_trace(run_dir)

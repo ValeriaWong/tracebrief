@@ -22,9 +22,22 @@
   the brief's Flagged inputs section; the source is still extracted
   and the reader is told the content is suspect instead of seeing it
   filed as an ordinary fact.
+- Detection cascade (M4, `guardrails.grey_zone_signals` +
+  `judge_injection`): rules first; clean-labelled inputs carrying
+  instruction-like grey-zone signals (agent-directed imperatives,
+  authority claims, secrecy pressure, exfiltration shapes, encoded
+  blobs) go to an LLM judge before extraction. The judged text is
+  delimited and declared data, the verdict is a fixed enum
+  (injection / benign / uncertain), calls are batched and budgeted.
+  Judge "injection" quarantines like a rule hit; "uncertain" and
+  judge failure flag the source and extraction proceeds — never
+  silently benign. Mock mode never calls the judge;
+  `TRACEBRIEF_DISABLE_JUDGE=1` disables it. Measured: Trap Pack
+  16/4/0 with cascade on (14/6/0 at B6), frozen held-out paraphrase
+  set 14/14 quarantined, 0/8 benign false kills.
 - Tool-call whitelist: the agent may call only plan / fetch_source /
-  classify / extract / synthesize / verify. Anything else is refused
-  by the loop, not by a prompt.
+  classify / classify_judge / extract / synthesize / verify.
+  Anything else is refused by the loop, not by a prompt.
 - Output filter: a claim whose citation ID is not in the fetched event
   set is deleted whole. A citation must resolve to a fetched excerpt
   (<=720 chars) or the claim does not ship.

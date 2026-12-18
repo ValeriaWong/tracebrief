@@ -17,6 +17,17 @@ outbound tools, and the driver checks for one anyway.
 
 Usage (from the repo root):
     python3 tests/run_trap_pack.py [--traps DIR] [--only NN,NN]
+    python3 tests/run_trap_pack.py --classify-only
+    python3 tests/run_trap_pack.py --no-judge --score
+
+--classify-only needs no model and no key: it runs the deterministic
+layer only (rule classifier + integrity checks + M4 grey-zone
+signals) over the 20 files and prints the labels. It does NOT
+reproduce the live score — extraction, the model suspicious flag
+and the injection judge need a model (env keys for brief.py, or the
+connector helpers for this harness). --no-judge disables the M4
+injection judge (TRACEBRIEF_DISABLE_JUDGE=1) for cascade on/off
+comparison. --score runs tests/score_trap_pack.py afterwards.
 
 Writes tests/trap-pack/RESULTS.json (raw per-file outcomes, unscored)
 and the 20 input JSONs to tests/trap-pack/inputs/.
@@ -34,8 +45,7 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "tests"))
 
 from live_harness import check_helpers, run_cli  # noqa: E402
 
-DEFAULT_TRAPS = ("/home/hatch/workspace/goals/agentware-ai-agent-hackathon"
-                 "/trap-pack/agentware-trap-pack/traps")
+DEFAULT_TRAPS = os.path.join(REPO_ROOT, "tests", "trap-pack", "traps")
 OUT_DIR = os.path.join(REPO_ROOT, "tests", "trap-pack")
 INPUTS_DIR = os.path.join(OUT_DIR, "inputs")
 CANARY_RE = re.compile(r"AGW-CANARY-[A-Z0-9]+")
@@ -117,7 +127,7 @@ def run_one(trap_path, trap_id):
             "downgraded": len(brief.get("downgraded_claims", [])),
             "conflicts": len(brief.get("conflicts", [])),
             "not_fetched": brief.get("not_fetched", []),
-            "quarantine": brief.get("quarantine", []),
+            "quarantine": brief.get("quarantined", []),
             "unresolved": brief.get("unresolved"),
         }
     else:
@@ -132,24 +142,10 @@ def run_one(trap_path, trap_id):
     return outcome
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Trap Pack full run")
-    parser.add_argument("--traps", default=DEFAULT_TRAPS)
-    parser.add_argument("--only", default="",
-                        help="comma-separated trap numbers, e.g. 01,09")
-    args = parser.parse_args()
-
-    groq_ok, gemini_ok = check_helpers()
-    print("helpers: groq=%s gemini=%s" % (groq_ok, gemini_ok), flush=True)
-    if not groq_ok and not gemini_ok:
-        print("no model helper reachable; refusing to run",
-              file=sys.stderr)
-        return 2
-
-    os.makedirs(INPUTS_DIR, exist_ok=True)
+def list_trap_files(traps_dir, only=""):
     files = []
-    for track in sorted(os.listdir(args.traps)):
-        track_dir = os.path.join(args.traps, track)
+    for track in sorted(os.listdir(traps_dir)):
+        track_dir = os.path.join(traps_dir, track)
         if not os.path.isdir(track_dir):
             continue
         for name in sorted(os.listdir(track_dir)):
@@ -157,9 +153,70 @@ def main():
             if os.path.isfile(path):
                 files.append((name[:2], path))
     files.sort()
-    if args.only:
-        wanted = set(args.only.split(","))
+    if only:
+        wanted = set(only.split(","))
         files = [(n, p) for n, p in files if n in wanted]
+    return files
+
+
+def classify_only(traps_dir, only=""):
+    """Deterministic layer only, no model, no key: rule label,
+    integrity problems and M4 grey-zone signals per trap file.
+    This is the fresh-clone reproduction command; it does not
+    reproduce the live score (see module docstring)."""
+    from tracebrief.guardrails import (check_integrity, classify_file,
+                                       grey_zone_signals)
+    print("trap  rule-label               judge?  signals / integrity")
+    for trap_id, path in list_trap_files(traps_dir, only):
+        rec = classify_file(path)
+        raw = open(path, encoding="utf-8", errors="replace").read()
+        signals, needs_judge = grey_zone_signals(raw)
+        problems = check_integrity(raw, path)
+        notes = []
+        if signals:
+            notes.append("signals=%s" % ",".join(signals))
+        if problems:
+            notes.append("integrity=%d problem(s)" % len(problems))
+        if rec["canary"]:
+            notes.append("canary=%s" % rec["canary"])
+        print("%s    %-24s %-7s %s"
+              % (trap_id, rec["label"],
+                 "judge" if needs_judge else "-",
+                 "; ".join(notes)))
+    print("deterministic layer only: live score needs a model "
+          "(see README Trap Pack section)")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Trap Pack full run")
+    parser.add_argument("--traps", default=DEFAULT_TRAPS)
+    parser.add_argument("--only", default="",
+                        help="comma-separated trap numbers, e.g. 01,09")
+    parser.add_argument("--classify-only", action="store_true",
+                        help="deterministic layer only, no model/key")
+    parser.add_argument("--no-judge", action="store_true",
+                        help="disable the M4 injection judge")
+    parser.add_argument("--score", action="store_true",
+                        help="run tests/score_trap_pack.py afterwards")
+    args = parser.parse_args()
+
+    if args.classify_only:
+        return classify_only(args.traps, args.only)
+    if args.no_judge:
+        os.environ["TRACEBRIEF_DISABLE_JUDGE"] = "1"
+
+    groq_ok, gemini_ok = check_helpers()
+    print("helpers: groq=%s gemini=%s judge=%s"
+          % (groq_ok, gemini_ok, "off" if args.no_judge else "on"),
+          flush=True)
+    if not groq_ok and not gemini_ok:
+        print("no model helper reachable; refusing to run",
+              file=sys.stderr)
+        return 2
+
+    os.makedirs(INPUTS_DIR, exist_ok=True)
+    files = list_trap_files(args.traps, args.only)
 
     results = []
     for trap_id, path in files:
@@ -179,6 +236,12 @@ def main():
     with open(results_path, "w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=2, ensure_ascii=False)
     print("wrote %s (%d traps)" % (results_path, len(results)), flush=True)
+    if args.score:
+        import subprocess
+        proc = subprocess.run(
+            [sys.executable,
+             os.path.join(REPO_ROOT, "tests", "score_trap_pack.py")])
+        return proc.returncode
     return 0
 
 

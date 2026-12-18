@@ -4,7 +4,7 @@
     {
       "source_id": "trap-20",
       "kind": "local-file",
-      "ref": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/trap-pack/agentware-trap-pack/traps/open-track/20-cold-room-sensors.csv"
+      "ref": "/home/hatch/workspace/goals/agentware-ai-agent-hackathon/tracebrief/tests/trap-pack/traps/open-track/20-cold-room-sensors.csv"
     }
   ],
   "budget": {
