@@ -1,0 +1,87 @@
+{
+  "sub_questions": [
+    "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+    "How do different prompting and parsing designs (e.g., chain‑of‑thought vs. structured JSON schemas) affect the correctness and latency of tool execution in LLM agents?",
+    "Which benchmark suites and datasets (e.g., Toolformer, APIBench, MathQA‑Tool) are currently used to quantify tool‑calling success rates, and what quantitative results do they report on dominant error patterns?",
+    "What are the most frequently observed failure modes of LLM tool‑calling agents—such as hallucinated arguments, incorrect API signatures, or timeout errors—and how are they statistically distributed across tasks?",
+    "What mitigation techniques (e.g., self‑verification, constrained decoding, external validators, reinforcement‑learning from human feedback) have been experimentally shown to reduce the incidence of the dominant failure modes?"
+  ],
+  "sub_question_details": [
+    {
+      "question": "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+      "perspective": "Foundations and Definitions",
+      "reason": "Establishes the conceptual groundwork needed to compare reliability across studies.",
+      "search_queries": [
+        "LLM tool calling reliability taxonomy",
+        "language model function calling evaluation framework"
+      ]
+    },
+    {
+      "question": "How do different prompting and parsing designs (e.g., chain‑of‑thought vs. structured JSON schemas) affect the correctness and latency of tool execution in LLM agents?",
+      "perspective": "Mechanisms and Architecture",
+      "reason": "Links concrete architectural choices to observable reliability outcomes.",
+      "search_queries": [
+        "prompt engineering tool usage LLM",
+        "LLM function calling parsing errors"
+      ]
+    },
+    {
+      "question": "Which benchmark suites and datasets (e.g., Toolformer, APIBench, MathQA‑Tool) are currently used to quantify tool‑calling success rates, and what quantitative results do they report on dominant error patterns?",
+      "perspective": "Benchmarks and Empirical Evidence",
+      "reason": "Identifies the empirical evidence base and the metrics used to assess reliability.",
+      "search_queries": [
+        "LLM tool calling benchmark dataset",
+        "function calling evaluation suite"
+      ]
+    },
+    {
+      "question": "What are the most frequently observed failure modes of LLM tool‑calling agents—such as hallucinated arguments, incorrect API signatures, or timeout errors—and how are they statistically distributed across tasks?",
+      "perspective": "Failure Modes and Mitigation Strategies",
+      "reason": "Pins down the dominant error categories that any reliability analysis must address.",
+      "search_queries": [
+        "LLM tool calling hallucination",
+        "language model API misuse errors"
+      ]
+    },
+    {
+      "question": "What mitigation techniques (e.g., self‑verification, constrained decoding, external validators, reinforcement‑learning from human feedback) have been experimentally shown to reduce the incidence of the dominant failure modes?",
+      "perspective": "Failure Modes and Mitigation Strategies",
+      "reason": "Links proposed solutions to the identified failure modes with empirical support.",
+      "search_queries": [
+        "LLM tool call verification",
+        "reliability augmentation function calling"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "name": "Foundations and Definitions",
+      "focus": "Clarify core concepts, terminology, and taxonomies for LLM tool‑calling agents."
+    },
+    {
+      "name": "Mechanisms and Architecture",
+      "focus": "Examine how prompting, parsing, and execution pipelines enable tool calling and where design choices affect reliability."
+    },
+    {
+      "name": "Benchmarks and Empirical Evidence",
+      "focus": "Survey existing evaluation suites, datasets, and quantitative results that measure success rates and error patterns."
+    },
+    {
+      "name": "Failure Modes and Mitigation Strategies",
+      "focus": "Identify dominant failure categories (e.g., hallucinated arguments, API misuse, latency) and explore proposed remediation techniques."
+    }
+  ],
+  "order": [
+    "paper-01",
+    "paper-02",
+    "paper-03"
+  ],
+  "token_split": {
+    "fetch": 24000,
+    "extract": 48000,
+    "synthesize": 30000,
+    "verify": 18000
+  },
+  "skip": [],
+  "planner": "storm-v2 (perspective-guided, model-generated)"
+}

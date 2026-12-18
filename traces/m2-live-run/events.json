@@ -1,0 +1,366 @@
+[
+  {
+    "entities": [
+      "Language models (LMs)",
+      "external tools",
+      "simple APIs"
+    ],
+    "event_id": "E1",
+    "excerpt": "In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds.",
+    "excerpt_offset": "Paragraph 1, sentence 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-01",
+    "statement": "Can language models teach themselves to use external tools via simple APIs?"
+  },
+  {
+    "entities": [
+      "Toolformer",
+      "APIs",
+      "self‑supervised",
+      "demonstrations"
+    ],
+    "event_id": "E2",
+    "excerpt": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API.",
+    "excerpt_offset": "Paragraph 1, sentences 3‑4",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-01",
+    "statement": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API."
+  },
+  {
+    "entities": [
+      "Toolformer",
+      "zero‑shot performance",
+      "downstream tasks",
+      "larger models"
+    ],
+    "event_id": "E3",
+    "excerpt": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+    "excerpt_offset": "Paragraph 1, final sentence",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-01",
+    "statement": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities."
+  },
+  {
+    "entities": [
+      "Large Language Models (LLMs)",
+      "API calls"
+    ],
+    "event_id": "E1",
+    "excerpt": "However, their potential to effectively use tools via API calls remains unfulfilled.",
+    "excerpt_offset": "line 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-02",
+    "statement": "Their potential to effectively use tools via API calls remains unfulfilled."
+  },
+  {
+    "entities": [
+      "Gorilla",
+      "LLaMA",
+      "GPT-4"
+    ],
+    "event_id": "E2",
+    "excerpt": "We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls.",
+    "excerpt_offset": "line 4",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-02",
+    "statement": "We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls."
+  },
+  {
+    "entities": [
+      "Gorilla",
+      "document retriever"
+    ],
+    "event_id": "E3",
+    "excerpt": "When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes.",
+    "excerpt_offset": "line 5",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-02",
+    "statement": "When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes."
+  },
+  {
+    "entities": [
+      "Gorilla",
+      "LLMs"
+    ],
+    "event_id": "E4",
+    "excerpt": "It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly.",
+    "excerpt_offset": "line 6",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-02",
+    "statement": "It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly."
+  },
+  {
+    "entities": [
+      "LLaMA",
+      "open-source large language models",
+      "APIs"
+    ],
+    "event_id": "E1",
+    "excerpt": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+    "excerpt_offset": "paragraph 1",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "paper-03",
+    "statement": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions."
+  },
+  {
+    "entities": [
+      "ToolBench",
+      "ChatGPT",
+      "instruction-tuning dataset"
+    ],
+    "event_id": "E2",
+    "excerpt": "We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT.",
+    "excerpt_offset": "paragraph 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-03",
+    "statement": "We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT."
+  },
+  {
+    "entities": [
+      "LLMs",
+      "depth-first search-based decision tree algorithm"
+    ],
+    "event_id": "E3",
+    "excerpt": "To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm.",
+    "excerpt_offset": "paragraph 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "paper-03",
+    "statement": "To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm."
+  },
+  {
+    "entities": [
+      "ToolLLaMA",
+      "ChatGPT",
+      "unseen APIs"
+    ],
+    "event_id": "E4",
+    "excerpt": "Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT.",
+    "excerpt_offset": "paragraph 3",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "paper-03",
+    "statement": "Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT."
+  },
+  {
+    "entities": [
+      "LLMs",
+      "multi tool outputs"
+    ],
+    "event_id": "E1",
+    "excerpt": "While prior work has produced tool calling benchmarks and examined factuality in knowledge augmented systems, relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+    "excerpt_offset": "Paragraph 1, line 2",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "self-01",
+    "statement": "relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs."
+  },
+  {
+    "entities": [
+      "CryptoAnalystBench",
+      "agentic harness",
+      "LLM",
+      "judge rubric"
+    ],
+    "event_id": "E2",
+    "excerpt": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+    "excerpt_offset": "Paragraph 2, first sentence",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "self-01",
+    "statement": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency."
+  },
+  {
+    "entities": [
+      "state of the art systems",
+      "failures"
+    ],
+    "event_id": "E3",
+    "excerpt": "We find that these failures persist even in state of the art systems and can compromise high stakes decisions.",
+    "excerpt_offset": "Paragraph 3, first sentence",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-01",
+    "statement": "We find that these failures persist even in state of the art systems and can compromise high stakes decisions."
+  },
+  {
+    "entities": [
+      "judge",
+      "human annotators"
+    ],
+    "event_id": "E4",
+    "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+    "excerpt_offset": "Paragraph 4, first clause",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "self-01",
+    "statement": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes."
+  },
+  {
+    "entities": [
+      "judge",
+      "developers",
+      "researchers"
+    ],
+    "event_id": "E5",
+    "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+    "excerpt_offset": "Paragraph 4, continuation after limitation clause",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-01",
+    "statement": "The judge reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents."
+  },
+  {
+    "entities": [
+      "Large Language Model (LLM)-based network AI agents",
+      "network procedures",
+      "tool invocations"
+    ],
+    "event_id": "E1",
+    "excerpt": "This work studies how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations.",
+    "excerpt_offset": "84",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "self-02",
+    "statement": "how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations"
+  },
+  {
+    "entities": [
+      "four approaches",
+      "agent",
+      "underlying tools"
+    ],
+    "event_id": "E2",
+    "excerpt": "We investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools.",
+    "excerpt_offset": "215",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "self-02",
+    "statement": "investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools"
+  },
+  {
+    "entities": [
+      "iterative agent-side reasoning",
+      "latency",
+      "execution errors"
+    ],
+    "event_id": "E3",
+    "excerpt": "Our results show that approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while approaches where the procedure is encapsulated within a single tool, which internally orchestrates the required steps by invoking other tools, reduce latency by limiting repeated reasoning.",
+    "excerpt_offset": "455",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-02",
+    "statement": "approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while encapsulating the procedure in a single tool reduces latency"
+  },
+  {
+    "entities": [
+      "all models",
+      "procedure length",
+      "reliability degradation"
+    ],
+    "event_id": "E4",
+    "excerpt": "however, all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows.",
+    "excerpt_offset": "800",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "limitation",
+    "source_id": "self-02",
+    "statement": "all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows"
+  },
+  {
+    "entities": [
+      "advanced tool-calling capability",
+      "reliable execution",
+      "longer procedures"
+    ],
+    "event_id": "E5",
+    "excerpt": "The stress-test results further show that the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models;",
+    "excerpt_offset": "735",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-02",
+    "statement": "the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models"
+  },
+  {
+    "entities": [
+      "Agentic AI systems",
+      "LLM"
+    ],
+    "event_id": "E1",
+    "excerpt": "To address this gap, we present an empirical study of faults in agentic AI systems.",
+    "excerpt_offset": "180-262",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "research_question",
+    "source_id": "self-03",
+    "statement": "The study aims to address the gap in characterizing faults in agentic AI systems by presenting an empirical study."
+  },
+  {
+    "entities": [
+      "Apriori"
+    ],
+    "event_id": "E2",
+    "excerpt": "We collected 13,602 issues and pull requests from 40 repositories and, using stratified sampling, selected 385 faults for analysis. Through grounded theory, we derived taxonomies of fault types, symptoms, and root causes.",
+    "excerpt_offset": "263-470",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "self-03",
+    "statement": "The researchers collected 13,602 issues and pull requests from 40 repositories, selected 385 faults using stratified sampling, and derived taxonomies through grounded theory."
+  },
+  {
+    "entities": [
+      "Agentic AI"
+    ],
+    "event_id": "E3",
+    "excerpt": "Our analysis produced a taxonomy of 34 fault types, organized into four architectural dimensions. These faults manifested as failures in structured-output interpretation, tool calls, runtime execution, and exception handling, with root causes including data schema mismatches, dependency drift, state management complexity, and model interface instability.",
+    "excerpt_offset": "607-932",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "main_result",
+    "source_id": "self-03",
+    "statement": "The analysis produced a taxonomy of 34 fault types organized into four architectural dimensions, with various root causes and recurring cross-component propagation."
+  },
+  {
+    "entities": [
+      "Apriori"
+    ],
+    "event_id": "E4",
+    "excerpt": "We then used Apriori-based association rule mining to identify relationships among faults, symptoms, and root causes, and validated the taxonomy through a developer study with 145 practitioners.",
+    "excerpt_offset": "471-606",
+    "excerpt_rescued": false,
+    "excerpt_truncated": false,
+    "kind": "method",
+    "source_id": "self-03",
+    "statement": "The taxonomy was validated through a developer study involving 145 practitioners who suggested refinements."
+  }
+]

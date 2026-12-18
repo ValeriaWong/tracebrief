@@ -26,15 +26,18 @@ import sys
 
 from tracebrief import __version__
 from tracebrief.budget import Budget, BudgetExceeded
+from tracebrief.crag import (MAX_CORRECTIVE_SOURCES, compute_states,
+                             corrective_targets, evaluate_sources,
+                             excluded_sources)
 from tracebrief.extractor import extract_events, extract_intact_records
-from tracebrief.fetcher import fetch_source
+from tracebrief.fetcher import dedupe_ref_key, fetch_source, search_sources
 from tracebrief.guardrails import (check_integrity, check_metadata,
                                    classify_text, find_canary)
 from tracebrief.killswitch import KillRequested, KillSwitch
 from tracebrief.mock_events import events_from_fixture
 from tracebrief.models import select_client, select_clients
 from tracebrief.monitor import Monitor
-from tracebrief.planner import make_plan
+from tracebrief.planner import make_plan, make_plan_v2
 from tracebrief.render import build_findings, render_brief
 from tracebrief.synthesizer import synthesize
 from tracebrief.trace import TraceWriter
@@ -61,7 +64,7 @@ def _load_input(path):
 
 def _process_source(source, kill, budget, trace, monitor, mock,
                     fixtures_dir, primary, backup, receipts, events,
-                    quarantined, not_fetched, flags):
+                    quarantined, not_fetched, flags, contents=None):
     """One source through FETCH -> CLASSIFY -> EXTRACT. Used for planned
     sources and for inbox arrivals alike, so a mid-run arrival gets
     exactly the same guardrails as a planned source. Classification
@@ -97,6 +100,15 @@ def _process_source(source, kill, budget, trace, monitor, mock,
     monitor.sources_fetched += 1
     monitor.step("FETCH %s" % source["source_id"],
                  "ok, %d bytes" % receipt["bytes"])
+    if contents is not None and source.get("kind") == "paper":
+        # M2 CRAG grades fetched paper sources after the first round;
+        # keep title + abstract for the evaluator. Local files and
+        # video are never CRAG-graded.
+        contents[source["source_id"]] = {
+            "source_id": source["source_id"],
+            "title": content.get("title"),
+            "text": content.get("text", ""),
+        }
     if content.get("encoding_note"):
         # The file was not valid UTF-8 and was decoded as Windows-1252
         # (B5 fix (a)): the encoding error is reported clearly in the
@@ -233,7 +245,7 @@ def _process_source(source, kill, budget, trace, monitor, mock,
 
 def _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
                  mock, fixtures_dir, primary, backup, receipts, events,
-                 quarantined, not_fetched, flags):
+                 quarantined, not_fetched, flags, contents=None):
     """Process JSON source descriptors dropped into the inbox directory
     since the last drain. Each file is one source: {"source_id",
     "ref", "kind"}. Files already seen (by source_id) are skipped, so
@@ -275,9 +287,134 @@ def _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
                                 source.get("ref")))
             _process_source(source, kill, budget, trace, monitor, mock,
                             fixtures_dir, primary, backup, receipts,
-                            events, quarantined, not_fetched, flags)
+                            events, quarantined, not_fetched, flags,
+                            contents=contents)
             processed += 1
     return processed
+
+
+def _crag_phase(run_input, plan, contents, seen_ids, kill, budget,
+                trace, monitor, mock, fixtures_dir, primary, backup,
+                receipts, events, quarantined, not_fetched, flags):
+    """M2 CRAG corrective round (crag.py). Live mode with a v2 plan
+    only; returns the (possibly filtered) events list.
+
+    Round 1 grades fetched paper sources per sub-question. Ambiguous
+    or Incorrect sub-questions trigger corrective search (capped);
+    picked candidates enter through the same _process_source path as
+    planned sources, marked origin=self-added. Round 2 re-grades
+    everything; sources graded Incorrect in the last evaluation are
+    flagged in the brief and their events are removed before
+    synthesis — receipts stay, so nothing is hidden. At most one
+    corrective round. Evaluator failure skips the phase (logged)."""
+    details = plan.get("sub_question_details") or []
+    if mock or not details or not contents:
+        return events
+    monitor.set_total_steps(monitor.total_steps + 1)
+    evaluations = evaluate_sources(
+        run_input["topic"], details, list(contents.values()),
+        primary, backup, budget, kill, trace, round_no=1)
+    if evaluations is None:
+        monitor.step("CRAG", "skipped (evaluator unavailable)")
+        return events
+    states = compute_states(details, evaluations)
+    targets = corrective_targets(states)
+
+    added = 0
+    # With several needy sub-questions, one target must not eat the
+    # whole corrective cap.
+    per_target_cap = (MAX_CORRECTIVE_SOURCES if len(targets) <= 1
+                      else 2)
+    existing_refs = {dedupe_ref_key(r.get("ref") or "") for r in receipts}
+    existing_refs |= {dedupe_ref_key(s.get("ref") or "")
+                      for s in run_input["sources"]}
+    for idx in targets:
+        if added >= MAX_CORRECTIVE_SOURCES:
+            break
+        detail = details[idx]
+        queries = detail.get("search_queries") or [detail["question"]]
+        candidates = []
+        query = queries[0]
+        for query in queries:
+            # First query that yields candidates wins; a zero-hit
+            # query is receipted and the next one tried (M2 live run:
+            # exact-phrase arXiv search returned 0 for both targets).
+            kill.check("crag search")
+            budget.check("crag search")
+            budget.spend_call()
+            candidates, search_receipts = search_sources(query)
+            trace.log_call(
+                "search_sources",
+                {"query": query, "for_sub_question": idx},
+                {"candidates": [c["ref"] for c in candidates],
+                 "receipts": search_receipts})
+            trace.log_ledger(
+                "crag_search",
+                "sub_question=%d state=%s query=%r candidates=%d"
+                % (idx, states[idx]["state"], query, len(candidates)))
+            if candidates:
+                break
+        added_for_target = 0
+        for cand in candidates:
+            if added >= MAX_CORRECTIVE_SOURCES:
+                break
+            if added_for_target >= per_target_cap:
+                break
+            if dedupe_ref_key(cand["ref"]) in existing_refs:
+                continue
+            existing_refs.add(dedupe_ref_key(cand["ref"]))
+            added += 1
+            added_for_target += 1
+            source = {
+                "source_id": "self-%02d" % added,
+                "ref": cand["ref"],
+                "kind": "paper",
+                "origin": "self-added",
+                "added_for": detail["question"],
+                "search_query": query,
+            }
+            seen_ids.add(source["source_id"])
+            monitor.set_total_steps(monitor.total_steps + 2)
+            monitor.note("CRAG self-added source: %s (%s)"
+                         % (source["source_id"], cand["ref"]))
+            trace.log_ledger(
+                "crag_self_added",
+                "%s: %s title=%r for sub_question=%d"
+                % (source["source_id"], cand["ref"],
+                   cand.get("title"), idx))
+            _process_source(source, kill, budget, trace, monitor, mock,
+                            fixtures_dir, primary, backup, receipts,
+                            events, quarantined, not_fetched, flags,
+                            contents=contents)
+
+    if added:
+        evaluations2 = evaluate_sources(
+            run_input["topic"], details, list(contents.values()),
+            primary, backup, budget, kill, trace, round_no=2)
+        if evaluations2 is not None:
+            evaluations = evaluations2
+            states = compute_states(details, evaluations)
+
+    excluded = excluded_sources(evaluations)
+    for sid in excluded:
+        flags.append({
+            "source_id": sid,
+            "label": "excluded-off-topic",
+            "reason": ("CRAG evaluator graded this source off-topic "
+                       "(score %d/10); fetched and receipted, but its "
+                       "findings are excluded from the brief"
+                       % evaluations[sid]["score"]),
+            "canary": None,
+        })
+        trace.log_ledger("crag_excluded",
+                         "%s: score=%d" % (sid, evaluations[sid]["score"]))
+    if excluded:
+        events = [e for e in events if e["source_id"] not in excluded]
+    monitor.step(
+        "CRAG",
+        "states=%s self_added=%d excluded=%d"
+        % (",".join(s["state"] for s in states), added, len(excluded)))
+    return events
 
 
 def _run_id(args):
@@ -414,6 +551,7 @@ def main(argv=None):
     monitor = Monitor(run_dir, budget, run_id)
 
     receipts, events, quarantined, not_fetched, flags = [], [], [], [], []
+    contents = {}
     exit_reason = None
     status = "completed"
     exit_code = 0
@@ -425,14 +563,19 @@ def main(argv=None):
         total_steps = 2 + 2 * len(run_input["sources"])
         monitor.set_total_steps(total_steps)
 
-        # PLAN
+        # PLAN (M2: perspective-guided model planner in live mode,
+        # template in mock mode and on any planner failure)
         kill.check("plan")
         budget.check("plan")
         budget.spend_call()
-        plan = make_plan(run_input)
+        plan = make_plan_v2(run_input, primary, backup, budget, kill,
+                            trace, mock=mock)
         trace.log_call("plan", {"topic": run_input["topic"]},
                        {"sub_questions": len(plan["sub_questions"]),
-                        "order": plan["order"]})
+                        "order": plan["order"],
+                        "planner": plan.get("planner"),
+                        "fallback_reason":
+                            plan.get("planner_fallback_reason")})
         trace.log_ledger("planned", "sub_questions=%d sources=%d"
                          % (len(plan["sub_questions"]), len(plan["order"])))
         with open(os.path.join(run_dir, "plan.json"), "w",
@@ -447,15 +590,27 @@ def main(argv=None):
         for source in run_input["sources"]:
             _process_source(source, kill, budget, trace, monitor, mock,
                             fixtures_dir, primary, backup, receipts,
-                            events, quarantined, not_fetched, flags)
+                            events, quarantined, not_fetched, flags,
+                            contents=contents)
             _drain_inbox(inbox_dir, seen_ids, kill, budget, trace,
                          monitor, mock, fixtures_dir, primary, backup,
-                         receipts, events, quarantined, not_fetched, flags)
+                         receipts, events, quarantined, not_fetched, flags,
+                         contents=contents)
         # Final drain: anything that arrived while the last source was
         # processed still makes it into this run's brief.
         _drain_inbox(inbox_dir, seen_ids, kill, budget, trace, monitor,
                      mock, fixtures_dir, primary, backup, receipts,
-                     events, quarantined, not_fetched, flags)
+                     events, quarantined, not_fetched, flags,
+                     contents=contents)
+
+        # CRAG (M2): grade fetched paper sources per sub-question,
+        # correctively self-add sources for weak sub-questions, and
+        # exclude off-topic sources' events before synthesis. Live
+        # mode with a v2 plan only; a no-op otherwise.
+        events = _crag_phase(
+            run_input, plan, contents, seen_ids, kill, budget, trace,
+            monitor, mock, fixtures_dir, primary, backup, receipts,
+            events, quarantined, not_fetched, flags)
 
         trace.write_sources(receipts)
         trace.write_events(events)

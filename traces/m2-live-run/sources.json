@@ -1,0 +1,65 @@
+[
+  {
+    "bytes": 1049,
+    "fetched_at": "2026-12-18T07:56:30Z",
+    "kind": "paper",
+    "ref": "arXiv:2302.04761",
+    "source_id": "paper-01",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2302.04761"
+  },
+  {
+    "bytes": 1357,
+    "fetched_at": "2026-12-18T07:56:34Z",
+    "kind": "paper",
+    "ref": "arXiv:2305.15334",
+    "source_id": "paper-02",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2305.15334"
+  },
+  {
+    "bytes": 1917,
+    "fetched_at": "2026-12-18T07:56:44Z",
+    "kind": "paper",
+    "ref": "arXiv:2307.16789",
+    "source_id": "paper-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2307.16789"
+  },
+  {
+    "added_for": "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+    "bytes": 1787,
+    "fetched_at": "2026-12-18T07:57:08Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2602.11304",
+    "search_query": "LLM tool calling reliability taxonomy",
+    "source_id": "self-01",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2602.11304"
+  },
+  {
+    "added_for": "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+    "bytes": 1688,
+    "fetched_at": "2026-12-18T07:57:15Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2605.02584",
+    "search_query": "LLM tool calling reliability taxonomy",
+    "source_id": "self-02",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2605.02584"
+  },
+  {
+    "added_for": "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+    "bytes": 1521,
+    "fetched_at": "2026-12-18T07:57:23Z",
+    "kind": "paper",
+    "origin": "self-added",
+    "ref": "arXiv:2603.06847",
+    "search_query": "LLM tool calling reliability taxonomy",
+    "source_id": "self-03",
+    "status": "ok",
+    "url": "https://arxiv.org/abs/2603.06847"
+  }
+]

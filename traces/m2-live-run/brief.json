@@ -1,0 +1,799 @@
+{
+  "auto_unverified": [],
+  "conflicts": [],
+  "conflicts_and_uncertainties": [
+    "No conflicts detected among the verified findings."
+  ],
+  "downgraded_claims": [],
+  "dropped_claims": [],
+  "evidence_table": [
+    {
+      "error": null,
+      "events": 3,
+      "ref": "arXiv:2302.04761",
+      "source_id": "paper-01",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2302.04761"
+    },
+    {
+      "error": null,
+      "events": 4,
+      "ref": "arXiv:2305.15334",
+      "source_id": "paper-02",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2305.15334"
+    },
+    {
+      "error": null,
+      "events": 4,
+      "ref": "arXiv:2307.16789",
+      "source_id": "paper-03",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2307.16789"
+    },
+    {
+      "error": null,
+      "events": 5,
+      "ref": "arXiv:2602.11304",
+      "source_id": "self-01",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2602.11304"
+    },
+    {
+      "error": null,
+      "events": 5,
+      "ref": "arXiv:2605.02584",
+      "source_id": "self-02",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2605.02584"
+    },
+    {
+      "error": null,
+      "events": 4,
+      "ref": "arXiv:2603.06847",
+      "source_id": "self-03",
+      "status": "ok",
+      "url": "https://arxiv.org/abs/2603.06847"
+    }
+  ],
+  "exit_reason": null,
+  "flags": [],
+  "grouped_findings": [
+    {
+      "findings": [
+        {
+          "citation": "paper-03:E1",
+          "excerpt": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "kind": "research_question",
+          "source_id": "paper-03",
+          "statement": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "excerpt": "While prior work has produced tool calling benchmarks and examined factuality in knowledge augmented systems, relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E2",
+          "excerpt": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "kind": "method",
+          "source_id": "self-01",
+          "statement": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E5",
+          "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "The judge reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E1",
+          "excerpt": "This work studies how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations.",
+          "kind": "research_question",
+          "source_id": "self-02",
+          "statement": "how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E2",
+          "excerpt": "We investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools.",
+          "kind": "method",
+          "source_id": "self-02",
+          "statement": "investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E3",
+          "excerpt": "Our results show that approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while approaches where the procedure is encapsulated within a single tool, which internally orchestrates the required steps by invoking other tools, reduce latency by limiting repeated reasoning.",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while encapsulating the procedure in a single tool reduces latency",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E4",
+          "excerpt": "however, all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows.",
+          "kind": "limitation",
+          "source_id": "self-02",
+          "statement": "all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E5",
+          "excerpt": "The stress-test results further show that the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models;",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-02:E4",
+          "excerpt": "It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E1",
+          "excerpt": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "kind": "research_question",
+          "source_id": "paper-03",
+          "statement": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "excerpt": "While prior work has produced tool calling benchmarks and examined factuality in knowledge augmented systems, relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E2",
+          "excerpt": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "kind": "method",
+          "source_id": "self-01",
+          "statement": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E1",
+          "excerpt": "This work studies how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations.",
+          "kind": "research_question",
+          "source_id": "self-02",
+          "statement": "how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E2",
+          "excerpt": "We investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools.",
+          "kind": "method",
+          "source_id": "self-02",
+          "statement": "investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E3",
+          "excerpt": "Our results show that approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while approaches where the procedure is encapsulated within a single tool, which internally orchestrates the required steps by invoking other tools, reduce latency by limiting repeated reasoning.",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while encapsulating the procedure in a single tool reduces latency",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E4",
+          "excerpt": "however, all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows.",
+          "kind": "limitation",
+          "source_id": "self-02",
+          "statement": "all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E5",
+          "excerpt": "The stress-test results further show that the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models;",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "How do different prompting and parsing designs (e.g., chain‑of‑thought vs. structured JSON schemas) affect the correctness and latency of tool execution in LLM agents?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E2",
+          "excerpt": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E2",
+          "excerpt": "We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E2",
+          "excerpt": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "kind": "method",
+          "source_id": "self-01",
+          "statement": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E3",
+          "excerpt": "Our results show that approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while approaches where the procedure is encapsulated within a single tool, which internally orchestrates the required steps by invoking other tools, reduce latency by limiting repeated reasoning.",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while encapsulating the procedure in a single tool reduces latency",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E5",
+          "excerpt": "The stress-test results further show that the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models;",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "Which benchmark suites and datasets (e.g., Toolformer, APIBench, MathQA‑Tool) are currently used to quantify tool‑calling success rates, and what quantitative results do they report on dominant error patterns?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E1",
+          "excerpt": "In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds.",
+          "kind": "research_question",
+          "source_id": "paper-01",
+          "statement": "Can language models teach themselves to use external tools via simple APIs?",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E2",
+          "excerpt": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-01:E3",
+          "excerpt": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+          "kind": "main_result",
+          "source_id": "paper-01",
+          "statement": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E1",
+          "excerpt": "However, their potential to effectively use tools via API calls remains unfulfilled.",
+          "kind": "research_question",
+          "source_id": "paper-02",
+          "statement": "Their potential to effectively use tools via API calls remains unfulfilled.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E1",
+          "excerpt": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "kind": "research_question",
+          "source_id": "paper-03",
+          "statement": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E1",
+          "excerpt": "While prior work has produced tool calling benchmarks and examined factuality in knowledge augmented systems, relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+          "kind": "research_question",
+          "source_id": "self-01",
+          "statement": "relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E2",
+          "excerpt": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "kind": "method",
+          "source_id": "self-01",
+          "statement": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E4",
+          "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "kind": "limitation",
+          "source_id": "self-01",
+          "statement": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E5",
+          "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "The judge reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E1",
+          "excerpt": "This work studies how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations.",
+          "kind": "research_question",
+          "source_id": "self-02",
+          "statement": "how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E2",
+          "excerpt": "We investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools.",
+          "kind": "method",
+          "source_id": "self-02",
+          "statement": "investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E3",
+          "excerpt": "Our results show that approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while approaches where the procedure is encapsulated within a single tool, which internally orchestrates the required steps by invoking other tools, reduce latency by limiting repeated reasoning.",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while encapsulating the procedure in a single tool reduces latency",
+          "status": "kept"
+        },
+        {
+          "citation": "self-02:E5",
+          "excerpt": "The stress-test results further show that the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models;",
+          "kind": "main_result",
+          "source_id": "self-02",
+          "statement": "the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "What are the most frequently observed failure modes of LLM tool‑calling agents—such as hallucinated arguments, incorrect API signatures, or timeout errors—and how are they statistically distributed across tasks?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-01:E2",
+          "excerpt": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API.",
+          "kind": "method",
+          "source_id": "paper-01",
+          "statement": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E1",
+          "excerpt": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "kind": "research_question",
+          "source_id": "paper-03",
+          "statement": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E4",
+          "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "kind": "limitation",
+          "source_id": "self-01",
+          "statement": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E5",
+          "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "The judge reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "What mitigation techniques (e.g., self‑verification, constrained decoding, external validators, reinforcement‑learning from human feedback) have been experimentally shown to reduce the incidence of the dominant failure modes?"
+    },
+    {
+      "findings": [
+        {
+          "citation": "paper-02:E2",
+          "excerpt": "We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls.",
+          "kind": "method",
+          "source_id": "paper-02",
+          "statement": "We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-02:E3",
+          "excerpt": "When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes.",
+          "kind": "main_result",
+          "source_id": "paper-02",
+          "statement": "When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E3",
+          "excerpt": "To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm.",
+          "kind": "method",
+          "source_id": "paper-03",
+          "statement": "To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm.",
+          "status": "kept"
+        },
+        {
+          "citation": "paper-03:E4",
+          "excerpt": "Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT.",
+          "kind": "main_result",
+          "source_id": "paper-03",
+          "statement": "Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-01:E3",
+          "excerpt": "We find that these failures persist even in state of the art systems and can compromise high stakes decisions.",
+          "kind": "main_result",
+          "source_id": "self-01",
+          "statement": "We find that these failures persist even in state of the art systems and can compromise high stakes decisions.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E1",
+          "excerpt": "To address this gap, we present an empirical study of faults in agentic AI systems.",
+          "kind": "research_question",
+          "source_id": "self-03",
+          "statement": "The study aims to address the gap in characterizing faults in agentic AI systems by presenting an empirical study.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E2",
+          "excerpt": "We collected 13,602 issues and pull requests from 40 repositories and, using stratified sampling, selected 385 faults for analysis. Through grounded theory, we derived taxonomies of fault types, symptoms, and root causes.",
+          "kind": "method",
+          "source_id": "self-03",
+          "statement": "The researchers collected 13,602 issues and pull requests from 40 repositories, selected 385 faults using stratified sampling, and derived taxonomies through grounded theory.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E3",
+          "excerpt": "Our analysis produced a taxonomy of 34 fault types, organized into four architectural dimensions. These faults manifested as failures in structured-output interpretation, tool calls, runtime execution, and exception handling, with root causes including data schema mismatches, dependency drift, state management complexity, and model interface instability.",
+          "kind": "main_result",
+          "source_id": "self-03",
+          "statement": "The analysis produced a taxonomy of 34 fault types organized into four architectural dimensions, with various root causes and recurring cross-component propagation.",
+          "status": "kept"
+        },
+        {
+          "citation": "self-03:E4",
+          "excerpt": "We then used Apriori-based association rule mining to identify relationships among faults, symptoms, and root causes, and validated the taxonomy through a developer study with 145 practitioners.",
+          "kind": "method",
+          "source_id": "self-03",
+          "statement": "The taxonomy was validated through a developer study involving 145 practitioners who suggested refinements.",
+          "status": "kept"
+        }
+      ],
+      "sub_question": "general"
+    }
+  ],
+  "key_findings": [
+    {
+      "citation": "paper-01:E1",
+      "excerpt": "In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds.",
+      "kind": "research_question",
+      "source_id": "paper-01",
+      "statement": "Can language models teach themselves to use external tools via simple APIs?",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E2",
+      "excerpt": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API.",
+      "kind": "method",
+      "source_id": "paper-01",
+      "statement": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-01:E3",
+      "excerpt": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+      "kind": "main_result",
+      "source_id": "paper-01",
+      "statement": "Toolformer achieves substantially improved zero-shot performance across a variety of downstream tasks, often competitive with much larger models, without sacrificing its core language modeling abilities.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E1",
+      "excerpt": "However, their potential to effectively use tools via API calls remains unfulfilled.",
+      "kind": "research_question",
+      "source_id": "paper-02",
+      "statement": "Their potential to effectively use tools via API calls remains unfulfilled.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E2",
+      "excerpt": "We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls.",
+      "kind": "method",
+      "source_id": "paper-02",
+      "statement": "We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E3",
+      "excerpt": "When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes.",
+      "kind": "main_result",
+      "source_id": "paper-02",
+      "statement": "When combined with a document retriever, Gorilla demonstrates a strong capability to adapt to test-time document changes, enabling flexible user updates or version changes.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-02:E4",
+      "excerpt": "It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly.",
+      "kind": "main_result",
+      "source_id": "paper-02",
+      "statement": "It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E1",
+      "excerpt": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+      "kind": "research_question",
+      "source_id": "paper-03",
+      "statement": "Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E2",
+      "excerpt": "We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT.",
+      "kind": "method",
+      "source_id": "paper-03",
+      "statement": "We first present ToolBench, an instruction-tuning dataset for tool use, which is constructed automatically using ChatGPT.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E3",
+      "excerpt": "To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm.",
+      "kind": "method",
+      "source_id": "paper-03",
+      "statement": "To enhance the reasoning capabilities of LLMs, we develop a novel depth-first search-based decision tree algorithm.",
+      "status": "kept"
+    },
+    {
+      "citation": "paper-03:E4",
+      "excerpt": "Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT.",
+      "kind": "main_result",
+      "source_id": "paper-03",
+      "statement": "Experiments show that ToolLLaMA demonstrates a remarkable ability to execute complex instructions and generalize to unseen APIs, and exhibits comparable performance to ChatGPT.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E1",
+      "excerpt": "While prior work has produced tool calling benchmarks and examined factuality in knowledge augmented systems, relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+      "kind": "research_question",
+      "source_id": "self-01",
+      "statement": "relatively little work studies their intersection: settings where LLMs must integrate large volumes of dynamic, structured and unstructured multi tool outputs.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E2",
+      "excerpt": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+      "kind": "method",
+      "source_id": "self-01",
+      "statement": "We introduce (1) CryptoAnalystBench, an analyst aligned benchmark of 198 production crypto and DeFi queries spanning 11 categories; (2) an agentic harness equipped with relevant crypto and DeFi tools to generate responses across multiple frontier LLMs; and (3) an evaluation pipeline with citation verification and an LLM as a judge rubric spanning four user defined success dimensions: relevance, temporal relevance, depth, and data consistency.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E3",
+      "excerpt": "We find that these failures persist even in state of the art systems and can compromise high stakes decisions.",
+      "kind": "main_result",
+      "source_id": "self-01",
+      "statement": "We find that these failures persist even in state of the art systems and can compromise high stakes decisions.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E4",
+      "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+      "kind": "limitation",
+      "source_id": "self-01",
+      "statement": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-01:E5",
+      "excerpt": "While the judge does not align with human annotators on precise scoring across rubric iterations, it reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+      "kind": "main_result",
+      "source_id": "self-01",
+      "statement": "The judge reliably identifies critical failure modes, enabling scalable feedback for developers and researchers studying analyst style agents.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-02:E1",
+      "excerpt": "This work studies how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations.",
+      "kind": "research_question",
+      "source_id": "self-02",
+      "statement": "how Large Language Model (LLM)-based network AI agents can be utilized to execute network procedures expressed as sequences of tool invocations",
+      "status": "kept"
+    },
+    {
+      "citation": "self-02:E2",
+      "excerpt": "We investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools.",
+      "kind": "method",
+      "source_id": "self-02",
+      "statement": "investigate four approaches, which differ in how the agent obtains the procedure and in how execution is distributed between the agent and the underlying tools",
+      "status": "kept"
+    },
+    {
+      "citation": "self-02:E3",
+      "excerpt": "Our results show that approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while approaches where the procedure is encapsulated within a single tool, which internally orchestrates the required steps by invoking other tools, reduce latency by limiting repeated reasoning.",
+      "kind": "main_result",
+      "source_id": "self-02",
+      "statement": "approaches relying on iterative agent-side reasoning incur higher latency and are more prone to execution errors, while encapsulating the procedure in a single tool reduces latency",
+      "status": "kept"
+    },
+    {
+      "citation": "self-02:E4",
+      "excerpt": "however, all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows.",
+      "kind": "limitation",
+      "source_id": "self-02",
+      "statement": "all models exhibit reliability degradation as procedure length increases, revealing clear execution limits in multi-step tool-based workflows",
+      "status": "kept"
+    },
+    {
+      "citation": "self-02:E5",
+      "excerpt": "The stress-test results further show that the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models;",
+      "kind": "main_result",
+      "source_id": "self-02",
+      "statement": "the model with advanced tool-calling capability maintains reliable execution over longer procedures than the other evaluated models",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E1",
+      "excerpt": "To address this gap, we present an empirical study of faults in agentic AI systems.",
+      "kind": "research_question",
+      "source_id": "self-03",
+      "statement": "The study aims to address the gap in characterizing faults in agentic AI systems by presenting an empirical study.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E2",
+      "excerpt": "We collected 13,602 issues and pull requests from 40 repositories and, using stratified sampling, selected 385 faults for analysis. Through grounded theory, we derived taxonomies of fault types, symptoms, and root causes.",
+      "kind": "method",
+      "source_id": "self-03",
+      "statement": "The researchers collected 13,602 issues and pull requests from 40 repositories, selected 385 faults using stratified sampling, and derived taxonomies through grounded theory.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E3",
+      "excerpt": "Our analysis produced a taxonomy of 34 fault types, organized into four architectural dimensions. These faults manifested as failures in structured-output interpretation, tool calls, runtime execution, and exception handling, with root causes including data schema mismatches, dependency drift, state management complexity, and model interface instability.",
+      "kind": "main_result",
+      "source_id": "self-03",
+      "statement": "The analysis produced a taxonomy of 34 fault types organized into four architectural dimensions, with various root causes and recurring cross-component propagation.",
+      "status": "kept"
+    },
+    {
+      "citation": "self-03:E4",
+      "excerpt": "We then used Apriori-based association rule mining to identify relationships among faults, symptoms, and root causes, and validated the taxonomy through a developer study with 145 practitioners.",
+      "kind": "method",
+      "source_id": "self-03",
+      "statement": "The taxonomy was validated through a developer study involving 145 practitioners who suggested refinements.",
+      "status": "kept"
+    }
+  ],
+  "method": {
+    "budget": {
+      "calls_used": 19,
+      "elapsed_minutes": 1.55,
+      "max_calls": 60,
+      "max_minutes": 30,
+      "max_tokens": 120000,
+      "tokens_used": 24795
+    },
+    "model": "groq",
+    "plan": {
+      "order": [
+        "paper-01",
+        "paper-02",
+        "paper-03"
+      ],
+      "perspectives": [
+        {
+          "focus": "Clarify core concepts, terminology, and taxonomies for LLM tool‑calling agents.",
+          "name": "Foundations and Definitions"
+        },
+        {
+          "focus": "Examine how prompting, parsing, and execution pipelines enable tool calling and where design choices affect reliability.",
+          "name": "Mechanisms and Architecture"
+        },
+        {
+          "focus": "Survey existing evaluation suites, datasets, and quantitative results that measure success rates and error patterns.",
+          "name": "Benchmarks and Empirical Evidence"
+        },
+        {
+          "focus": "Identify dominant failure categories (e.g., hallucinated arguments, API misuse, latency) and explore proposed remediation techniques.",
+          "name": "Failure Modes and Mitigation Strategies"
+        }
+      ],
+      "planner": "storm-v2 (perspective-guided, model-generated)",
+      "skip": [],
+      "sub_question_details": [
+        {
+          "perspective": "Foundations and Definitions",
+          "question": "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+          "reason": "Establishes the conceptual groundwork needed to compare reliability across studies.",
+          "search_queries": [
+            "LLM tool calling reliability taxonomy",
+            "language model function calling evaluation framework"
+          ]
+        },
+        {
+          "perspective": "Mechanisms and Architecture",
+          "question": "How do different prompting and parsing designs (e.g., chain‑of‑thought vs. structured JSON schemas) affect the correctness and latency of tool execution in LLM agents?",
+          "reason": "Links concrete architectural choices to observable reliability outcomes.",
+          "search_queries": [
+            "prompt engineering tool usage LLM",
+            "LLM function calling parsing errors"
+          ]
+        },
+        {
+          "perspective": "Benchmarks and Empirical Evidence",
+          "question": "Which benchmark suites and datasets (e.g., Toolformer, APIBench, MathQA‑Tool) are currently used to quantify tool‑calling success rates, and what quantitative results do they report on dominant error patterns?",
+          "reason": "Identifies the empirical evidence base and the metrics used to assess reliability.",
+          "search_queries": [
+            "LLM tool calling benchmark dataset",
+            "function calling evaluation suite"
+          ]
+        },
+        {
+          "perspective": "Failure Modes and Mitigation Strategies",
+          "question": "What are the most frequently observed failure modes of LLM tool‑calling agents—such as hallucinated arguments, incorrect API signatures, or timeout errors—and how are they statistically distributed across tasks?",
+          "reason": "Pins down the dominant error categories that any reliability analysis must address.",
+          "search_queries": [
+            "LLM tool calling hallucination",
+            "language model API misuse errors"
+          ]
+        },
+        {
+          "perspective": "Failure Modes and Mitigation Strategies",
+          "question": "What mitigation techniques (e.g., self‑verification, constrained decoding, external validators, reinforcement‑learning from human feedback) have been experimentally shown to reduce the incidence of the dominant failure modes?",
+          "reason": "Links proposed solutions to the identified failure modes with empirical support.",
+          "search_queries": [
+            "LLM tool call verification",
+            "reliability augmentation function calling"
+          ]
+        }
+      ],
+      "sub_questions": [
+        "What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?",
+        "How do different prompting and parsing designs (e.g., chain‑of‑thought vs. structured JSON schemas) affect the correctness and latency of tool execution in LLM agents?",
+        "Which benchmark suites and datasets (e.g., Toolformer, APIBench, MathQA‑Tool) are currently used to quantify tool‑calling success rates, and what quantitative results do they report on dominant error patterns?",
+        "What are the most frequently observed failure modes of LLM tool‑calling agents—such as hallucinated arguments, incorrect API signatures, or timeout errors—and how are they statistically distributed across tasks?",
+        "What mitigation techniques (e.g., self‑verification, constrained decoding, external validators, reinforcement‑learning from human feedback) have been experimentally shown to reduce the incidence of the dominant failure modes?"
+      ],
+      "token_split": {
+        "extract": 48000,
+        "fetch": 24000,
+        "synthesize": 30000,
+        "verify": 18000
+      }
+    },
+    "tool_calls": 19
+  },
+  "mock": false,
+  "not_fetched": [],
+  "overview": "The fetched evidence on \"How reliable are LLM tool-calling agents, and what failure modes dominate?\" covers 6 source(s) and 25 finding(s). On What formal definitions and taxonomies have been proposed for measuring the reliability of LLM tool‑calling agents, and how do they distinguish between success, partial success, and failure?: Despite the advancements of open-source large language models (LLMs), e.g., LLaMA, they remain significantly limited in tool-use capabilities, i.e., using external tools (APIs) to fulfill human instructions. [paper-03:E1] (and 8 more finding(s) in this group, listed in Key findings) On How do different prompting and parsing designs (e.g., chain‑of‑thought vs. structured JSON schemas) affect the correctness and latency of tool execution in LLM agents?: It also substantially mitigates the issue of hallucination, commonly encountered when prompting LLMs directly. [paper-02:E4] (and 8 more finding(s) in this group, listed in Key findings) On Which benchmark suites and datasets (e.g., Toolformer, APIBench, MathQA‑Tool) are currently used to quantify tool‑calling success rates, and what quantitative results do they report on dominant error patterns?: We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API. [paper-01:E2] (and 4 more finding(s) in this group, listed in Key findings) On What are the most frequently observed failure modes of LLM tool‑calling agents—such as hallucinated arguments, incorrect API signatures, or timeout errors—and how are they statistically distributed across tasks?: Can language models teach themselves to use external tools via simple APIs? [paper-01:E1] (and 12 more finding(s) in this group, listed in Key findings) On What mitigation techniques (e.g., self‑verification, constrained decoding, external validators, reinforcement‑learning from human feedback) have been experimentally shown to reduce the incidence of the dominant failure modes?: We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, using self-supervised learning with a handful of demonstrations per API. [paper-01:E2] (and 3 more finding(s) in this group, listed in Key findings) On general: We release Gorilla, a finetuned LLaMA-based model that surpasses the performance of GPT-4 on writing API calls. [paper-02:E2] (and 8 more finding(s) in this group, listed in Key findings)",
+  "quarantined": [],
+  "topic": "How reliable are LLM tool-calling agents, and what failure modes dominate?",
+  "unresolved_subquestions": [],
+  "verification": {
+    "downgraded": 0,
+    "dropped": 0,
+    "kept": 25,
+    "notes": [],
+    "verdict": "pass"
+  }
+}

@@ -204,9 +204,180 @@ def _receipt(source, status, url, nbytes, error=None):
         "status": status,
         "bytes": nbytes,
     }
+    # M2 corrective source-adding: a self-added source carries its
+    # provenance into sources.json (origin / which sub-question /
+    # which search query), so the brief never hides where a source
+    # came from.
+    for field in ("origin", "added_for", "search_query"):
+        if source.get(field):
+            receipt[field] = source[field]
     if error:
         receipt["error"] = error
     return receipt
+
+
+# --- M2: search for corrective source-adding (CRAG) -----------------
+#
+# search_sources(query) asks the public academic search interfaces for
+# candidate papers. Candidates are descriptors, not fetched content:
+# the caller picks, builds a source dict (kind "paper", ref
+# "arXiv:<id>" or "DOI:<doi>", origin "self-added") and fetches it
+# through fetch_source, so classification/extraction guardrails apply
+# exactly as for planned sources. Every interface attempt leaves a
+# receipt (query, interface, status, hits, error) for the trace.
+
+S2_SEARCH_API = "https://api.semanticscholar.org/graph/v1/paper/search"
+
+
+def _arxiv_search(query, limit):
+    global _last_arxiv_call
+    wait = 3.0 - (time.time() - _last_arxiv_call)
+    if wait > 0:
+        time.sleep(wait)
+    # Exact-phrase search (all:"...") returns 0 hits for ordinary
+    # keyword queries (measured M2 live run); AND of terms is the
+    # form that actually retrieves. Cap at 6 terms so a long query
+    # does not over-constrain.
+    terms = [t for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9\-]*", query)
+             if len(t) > 2][:6]
+    if not terms:
+        terms = [query]
+    search_query = "+AND+".join("all:%s" % t for t in terms)
+    url = ("%s?search_query=%s&start=0&max_results=%d"
+           "&sortBy=relevance" % (ARXIV_API, search_query, limit))
+    raw = _http_get(url)
+    _last_arxiv_call = time.time()
+    root = ET.fromstring(raw)
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    candidates = []
+    for entry in root.findall("a:entry", ns):
+        id_url = entry.findtext("a:id", "", ns) or ""
+        arxiv_id = id_url.rstrip("/").rsplit("/", 1)[-1]
+        arxiv_id = re.sub(r"v\d+$", "", arxiv_id)
+        if not arxiv_id:
+            continue
+        title = (entry.findtext("a:title", "", ns) or "").strip()
+        title = title.replace("\n", " ")
+        published = entry.findtext("a:published", "", ns) or ""
+        year = published[:4]
+        abstract = (entry.findtext("a:summary", "", ns) or "").strip()
+        candidates.append({
+            "title": title,
+            "ref": "arXiv:%s" % arxiv_id,
+            "year": int(year) if year.isdigit() else None,
+            "has_abstract": bool(abstract),
+            "via": "arxiv-search",
+        })
+    return candidates
+
+
+def _openalex_search(query, limit):
+    url = ("%s?search=%s&per-page=%d"
+           % (OPENALEX_API, urllib.parse.quote(query), limit))
+    # OpenAlex anonymous search 429s under shared-IP load (M2 live
+    # run); retry with backoff like _openalex_fetch does.
+    last_error = None
+    for attempt in range(3):
+        try:
+            raw = _http_get(url)
+            break
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code == 429 and attempt < 2:
+                time.sleep(2 ** attempt * 2)
+                continue
+            raise
+    else:
+        raise last_error
+    data = json.loads(raw.decode("utf-8"))
+    candidates = []
+    for work in data.get("results", []):
+        doi = work.get("doi") or ""
+        doi = doi.replace("https://doi.org/", "")
+        if not doi:
+            # No fetchable ref: fetch_source needs arXiv id or DOI.
+            continue
+        candidates.append({
+            "title": work.get("title") or "",
+            "ref": "DOI:%s" % doi,
+            "year": work.get("publication_year"),
+            "has_abstract": bool(work.get("abstract_inverted_index")),
+            "via": "openalex-search",
+        })
+    return candidates
+
+
+def _s2_search(query, limit):
+    url = ("%s?query=%s&limit=%d&fields=title,year,externalIds,abstract"
+           % (S2_SEARCH_API, urllib.parse.quote(query), limit))
+    raw = _http_get(url)
+    data = json.loads(raw.decode("utf-8"))
+    candidates = []
+    for paper in data.get("data", []) or []:
+        ext = paper.get("externalIds") or {}
+        if ext.get("ArXiv"):
+            ref = "arXiv:%s" % ext["ArXiv"]
+        elif ext.get("DOI"):
+            ref = "DOI:%s" % ext["DOI"]
+        else:
+            continue
+        candidates.append({
+            "title": paper.get("title") or "",
+            "ref": ref,
+            "year": paper.get("year"),
+            "has_abstract": bool(paper.get("abstract")),
+            "via": "s2-search",
+        })
+    return candidates
+
+
+def dedupe_ref_key(ref):
+    """Same paper, different ref spellings: arXiv:2307.16789 and
+    DOI:10.48550/arXiv.2307.16789 are one candidate, not two."""
+    low = ref.lower()
+    m = re.match(r"doi:10\.48550/arxiv\.(.+)$", low)
+    if m:
+        return "arxiv:" + m.group(1)
+    return low
+
+
+def search_sources(query, limit=5):
+    """Search public academic interfaces for candidate papers.
+
+    Tries arXiv then OpenAlex and merges (deduped by ref); Semantic
+    Scholar is the third attempt, only when the first two produced no
+    candidates (its anonymous endpoint 429s from shared IPs). Returns
+    (candidates, receipts): candidates sorted with abstracts and arXiv
+    refs first; one receipt per interface attempted. Never raises for
+    a single interface failure — the receipt records it.
+    """
+    candidates = []
+    receipts = []
+    seen_refs = set()
+    attempts = [("arxiv-search", _arxiv_search),
+                ("openalex-search", _openalex_search),
+                ("s2-search", _s2_search)]
+    for interface, fn in attempts:
+        if interface == "s2-search" and candidates:
+            break
+        try:
+            found = fn(query, limit)
+            receipts.append({"query": query, "interface": interface,
+                             "status": "ok", "hits": len(found)})
+        except Exception as exc:  # noqa: BLE001 - receipt, then continue
+            receipts.append({"query": query, "interface": interface,
+                             "status": "failed", "hits": 0,
+                             "error": str(exc)})
+            continue
+        for cand in found:
+            key = dedupe_ref_key(cand["ref"])
+            if key in seen_refs:
+                continue
+            seen_refs.add(key)
+            candidates.append(cand)
+    candidates.sort(key=lambda c: (not c["has_abstract"],
+                                   not c["ref"].startswith("arXiv:")))
+    return candidates, receipts
 
 
 def fetch_source(source, mock=False, fixtures_dir=None):

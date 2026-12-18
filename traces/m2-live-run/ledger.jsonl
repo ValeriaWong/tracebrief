@@ -1,0 +1,14 @@
+{"time": "2026-12-18T07:56:18Z", "action": "run_started", "result": "mode=live model=groq input=tests/m2-run-input.json", "tokens": 0}
+{"time": "2026-12-18T07:56:28Z", "action": "planner_v2", "result": "perspectives=Foundations and Definitions, Mechanisms and Architecture, Benchmarks and Empirical Evidence, Failure Modes and Mitigation Strategies sub_questions=5", "tokens": 0}
+{"time": "2026-12-18T07:56:28Z", "action": "planned", "result": "sub_questions=5 sources=3", "tokens": 0}
+{"time": "2026-12-18T07:56:54Z", "action": "crag_round_1", "result": "states=0:incorrect,1:correct,2:correct,3:correct,4:correct excluded=none", "tokens": 0}
+{"time": "2026-12-18T07:57:06Z", "action": "crag_search", "result": "sub_question=0 state=incorrect query='LLM tool calling reliability taxonomy' candidates=5", "tokens": 0}
+{"time": "2026-12-18T07:57:06Z", "action": "crag_self_added", "result": "self-01: arXiv:2602.11304 title='CryptoAnalystBench: Failures in Multi-Tool Long-Form LLM Analysis' for sub_question=0", "tokens": 0}
+{"time": "2026-12-18T07:57:14Z", "action": "crag_self_added", "result": "self-02: arXiv:2605.02584 title='Beyond State Machines: Executing Network Procedures with Agentic Tool-Calling Sequences' for sub_question=0", "tokens": 0}
+{"time": "2026-12-18T07:57:22Z", "action": "crag_self_added", "result": "self-03: arXiv:2603.06847 title='Characterizing Faults in Agentic AI: A Taxonomy of Types, Symptoms, and Root Causes' for sub_question=0", "tokens": 0}
+{"time": "2026-12-18T07:57:29Z", "action": "extract_notes", "result": "self-03: groq call failed: helper groq failed rc=1: Traceback (most recent call last):\n  File \"/home/hatch/workspace/custom-connectors/custom.groq/bin/groq.py\", line 84, in <module>\n    main()\n  File \"/home/hatch/workspace/custom-connectors/custom.groq/bin/groq.py\", line 80, in main\n    cmd_chat(args)\n  File \"/home/hatch/workspace/custom-connectors/c", "tokens": 0}
+{"time": "2026-12-18T07:57:34Z", "action": "crag_round_2", "result": "states=0:correct,1:correct,2:correct,3:correct,4:incorrect excluded=none", "tokens": 0}
+{"time": "2026-12-18T07:57:45Z", "action": "verified", "result": "verdict=pass kept=25 dropped=0 downgraded=0", "tokens": 0}
+{"time": "2026-12-18T07:57:51Z", "action": "synthesized", "result": "conflicts=0 unresolved=0 auto_unverified=0", "tokens": 0}
+{"time": "2026-12-18T07:57:51Z", "action": "brief_written", "result": "findings=25 dropped=0 downgraded=0 conflicts=0", "tokens": 0}
+{"time": "2026-12-18T07:57:51Z", "action": "run_finished", "result": "status=completed exit=ok", "tokens": 0}
