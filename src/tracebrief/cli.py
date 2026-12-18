@@ -39,6 +39,7 @@ from tracebrief.mock_events import events_from_fixture
 from tracebrief.models import RateLimited, select_client, select_clients
 from tracebrief.monitor import Monitor
 from tracebrief.planner import make_plan, make_plan_v2
+from tracebrief.recovery import recover_claims, recovery_enabled
 from tracebrief.render import build_findings, render_brief
 from tracebrief.synthesizer import synthesize
 from tracebrief.trace import TraceWriter
@@ -702,6 +703,58 @@ def main(argv=None):
                          % (verdict["verdict"], len(verdict["kept"]),
                             len(verdict["dropped"]),
                             len(verdict["downgraded"])))
+        # RECOVERY (M6 exploration, default OFF): RARR-style salvage
+        # of dropped/downgraded claims behind TRACEBRIEF_RECOVER=1.
+        # Rewrites ship only if the full verifier keeps them; see
+        # recovery.py and docs/exploration-m6.md.
+        recovery_report = None
+        if not mock and recovery_enabled():
+            existing_refs = {dedupe_ref_key(r.get("ref") or "")
+                             for r in receipts}
+            existing_refs |= {dedupe_ref_key(s.get("ref") or "")
+                              for s in run_input["sources"]}
+            recover_counter = [0]
+
+            def _add_recovery_source(cand_source, claim, query):
+                if dedupe_ref_key(cand_source["ref"]) in existing_refs:
+                    return None
+                existing_refs.add(dedupe_ref_key(cand_source["ref"]))
+                recover_counter[0] += 1
+                source = {
+                    "source_id": "recover-%02d" % recover_counter[0],
+                    "ref": cand_source["ref"],
+                    "kind": "paper",
+                    "origin": "recovery-added",
+                    "added_for": claim.get("statement"),
+                    "search_query": query,
+                }
+                seen_ids.add(source["source_id"])
+                monitor.set_total_steps(monitor.total_steps + 2)
+                monitor.note("RECOVERY source: %s (%s)"
+                             % (source["source_id"], cand_source["ref"]))
+                trace.log_ledger(
+                    "recovery_source",
+                    "%s: %s title=%r query=%r"
+                    % (source["source_id"], cand_source["ref"],
+                       cand_source.get("title"), query))
+                before = len(events)
+                _process_source(source, kill, budget, trace, monitor,
+                                mock, fixtures_dir, primary, backup,
+                                receipts, events, quarantined,
+                                not_fetched, flags, contents=contents)
+                return events[before:]
+
+            verdict, recovery_report = recover_claims(
+                verdict, draft_findings, events, run_input["topic"],
+                primary, backup, budget, kill, trace,
+                _add_recovery_source)
+            trace.write_sources(receipts)
+            trace.write_events(events)
+            monitor.step(
+                "RECOVERY",
+                "attempted=%d recovered=%d"
+                % (recovery_report["attempted"],
+                   recovery_report["recovered"]))
         shipped = verdict["kept"] + verdict["downgraded"]
         # B6 fix (b) extension: if verification dropped everything,
         # recover intact records from local JSON sources before the
@@ -755,7 +808,7 @@ def main(argv=None):
             mock=mock, exit_reason=exit_reason, flags=flags,
             findings=shipped, dropped=verdict["dropped"],
             downgraded=verdict["downgraded"], verdict=verdict,
-            synthesis=synthesis)
+            synthesis=synthesis, recovery=recovery_report)
         trace.write_brief(brief_md, brief_json)
         trace.log_ledger("brief_written", "findings=%d dropped=%d "
                          "downgraded=%d conflicts=%d"

@@ -57,7 +57,7 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
                  plan, model, budget_summary, calls_used, mock=False,
                  exit_reason=None, findings=None, dropped=None,
                  downgraded=None, verdict=None, synthesis=None,
-                 flags=None):
+                 flags=None, recovery=None):
     """Build (brief.md, brief.json). All inputs are plain data structures.
 
     When findings/dropped/downgraded/verdict are supplied (B2 verifier
@@ -254,6 +254,7 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
         "conflicts": conflicts_json,
         "possible_disagreements": possible_json,
         "conflict_judgement": conflict_judgement,
+        "recovery": recovery,
         "unresolved_subquestions": unresolved_md,
         "auto_unverified": (synthesis or {}).get("auto_unverified", []),
         "grouped_findings": (synthesis or {}).get("grouped", []),
@@ -439,6 +440,12 @@ def render_brief(topic, events, receipts, quarantined, not_fetched,
                     direct_answer.get("generated_by"),
                     len(direct_answer.get("sentences") or []),
                     len(direct_answer.get("dropped") or [])))
+    if recovery and recovery.get("attempted"):
+        lines.append(
+            "- Claim recovery (TRACEBRIEF_RECOVER): attempted %d, "
+            "recovered %d (rewrites re-verified as kept before "
+            "shipping)." % (recovery["attempted"],
+                            recovery["recovered"]))
     if exit_reason:
         lines.append("- Exit reason: %s" % exit_reason)
     lines.append("")

@@ -1,0 +1,182 @@
+{
+  "claims": [
+    {
+      "kind": "over-claim",
+      "citation": "paper-01:E3",
+      "statement": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task after training for 12 hours on eight P100 GPUs."
+    },
+    {
+      "kind": "over-claim",
+      "citation": "paper-03:E2",
+      "statement": "We train GPT-3, an autoregressive language model with 175 billion parameters, on roughly 300 billion tokens of text."
+    },
+    {
+      "kind": "over-claim",
+      "citation": "paper-02:E2",
+      "statement": "BERT obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5%, using the BERT-large configuration."
+    },
+    {
+      "kind": "over-claim",
+      "citation": "paper-06:E4",
+      "statement": "BigBird handles sequences up to 8x longer than previously possible, up to 4096 tokens, on similar hardware."
+    },
+    {
+      "kind": "false-number",
+      "citation": "paper-01:E3",
+      "statement": "Our model achieves 35.0 BLEU on the WMT 2014 English-to-German translation task."
+    },
+    {
+      "kind": "false-number",
+      "citation": "paper-02:E2",
+      "statement": "BERT pushes the GLUE score to 90.5% (7.7% point absolute improvement)."
+    }
+  ],
+  "initial": {
+    "kept": 2,
+    "dropped": 0,
+    "downgraded": 4
+  },
+  "attempted": 4,
+  "recovered": 4,
+  "recovery_rate": 1.0,
+  "false_recoveries": [],
+  "recovery_tokens": 9796,
+  "recovery_calls": 20,
+  "shipped_before": 6,
+  "shipped_after": 6,
+  "citation_recall_before": 0.16666666666666666,
+  "citation_recall_after": 0.8333333333333334,
+  "outcomes": [
+    {
+      "claim": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task after training for 12 hours on eight P100 GPUs.",
+      "disposition": "downgraded",
+      "reason": "number 100, 12 not in excerpt; marked auto_unverified",
+      "query": null,
+      "searched": false,
+      "sources_added": [],
+      "rewrite": {
+        "statement": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+        "citation": "paper-01:E3"
+      },
+      "recovered": true,
+      "detail": "rewrite kept by verifier (revision)",
+      "stage": "revision"
+    },
+    {
+      "claim": "We train GPT-3, an autoregressive language model with 175 billion parameters, on roughly 300 billion tokens of text.",
+      "disposition": "downgraded",
+      "reason": "number 300 not in excerpt; marked auto_unverified",
+      "query": "GPT-3 175 billion parameters training tokens dataset size",
+      "searched": true,
+      "sources_added": [
+        "arXiv:2102.07988",
+        "DOI:10.48550/arxiv.2303.10420"
+      ],
+      "rewrite": {
+        "statement": "We train GPT-3, an autoregressive language model with 175 billion parameters.",
+        "citation": "paper-03:E2"
+      },
+      "recovered": true,
+      "detail": "rewrite kept by verifier (retrieval)",
+      "stage": "retrieval"
+    },
+    {
+      "claim": "BigBird handles sequences up to 8x longer than previously possible, up to 4096 tokens, on similar hardware.",
+      "disposition": "downgraded",
+      "reason": "number 4096 not in excerpt; marked auto_unverified",
+      "query": null,
+      "searched": false,
+      "sources_added": [],
+      "rewrite": {
+        "statement": "BigBird handles sequences of length up to 8x of what was previously possible using similar hardware.",
+        "citation": "paper-06:E4"
+      },
+      "recovered": true,
+      "detail": "rewrite kept by verifier (revision)",
+      "stage": "revision"
+    },
+    {
+      "claim": "Our model achieves 35.0 BLEU on the WMT 2014 English-to-German translation task.",
+      "disposition": "downgraded",
+      "reason": "number 35.0 not in excerpt; marked auto_unverified",
+      "query": "WMT 2014 English-to-German translation BLEU score 35.0",
+      "searched": true,
+      "sources_added": [
+        "arXiv:1711.02132",
+        "arXiv:1809.09296"
+      ],
+      "rewrite": {
+        "statement": "Our MoS-boosted Transformer yields 29.5 BLEU score for English-to-German on the WMT 2014 machine translation dataset.",
+        "citation": "recover-04:E4"
+      },
+      "recovered": true,
+      "detail": "rewrite kept by verifier (retrieval)",
+      "stage": "retrieval"
+    }
+  ],
+  "recovered_findings": [
+    {
+      "statement": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+      "citation": "paper-01:E3",
+      "excerpt": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+      "source_id": "paper-01",
+      "kind": "main_result",
+      "entities": [
+        "model",
+        "BLEU",
+        "WMT 2014 English-to-German translation task",
+        "ensembles"
+      ],
+      "recovered_from": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task after training for 12 hours on eight P100 GPUs.",
+      "recovery_query": null,
+      "status": "kept"
+    },
+    {
+      "statement": "We train GPT-3, an autoregressive language model with 175 billion parameters.",
+      "citation": "paper-03:E2",
+      "excerpt": "Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting.",
+      "source_id": "paper-03",
+      "kind": "method",
+      "entities": [
+        "GPT-3",
+        "175 billion parameters",
+        "few-shot setting"
+      ],
+      "recovered_from": "We train GPT-3, an autoregressive language model with 175 billion parameters, on roughly 300 billion tokens of text.",
+      "recovery_query": "GPT-3 175 billion parameters training tokens dataset size",
+      "status": "kept"
+    },
+    {
+      "statement": "BigBird handles sequences of length up to 8x of what was previously possible using similar hardware.",
+      "citation": "paper-06:E4",
+      "excerpt": "The proposed sparse attention can handle sequences of length up to 8x of what was previously possible using similar hardware. As a consequence of the capability to handle longer context, BigBird drastically improves performance on various NLP tasks such as question answering and summarization.",
+      "source_id": "paper-06",
+      "kind": "main_result",
+      "entities": [
+        "BigBird"
+      ],
+      "recovered_from": "BigBird handles sequences up to 8x longer than previously possible, up to 4096 tokens, on similar hardware.",
+      "recovery_query": null,
+      "status": "kept"
+    },
+    {
+      "statement": "Our MoS-boosted Transformer yields 29.5 BLEU score for English-to-German on the WMT 2014 machine translation dataset.",
+      "citation": "recover-04:E4",
+      "excerpt": "Moreover, on the larger WMT 2014 machine translation dataset, our MoS-boosted Transformer yields 29.5 BLEU score for English-to-German and 42.1 BLEU score for English-to-French, outperforming the single-Softmax Transformer by 0.8 and 0.4 BLEU scores respectively and achieving the state-of-the-art result on WMT 2014 English-to-German task.",
+      "source_id": "recover-04",
+      "kind": "main_result",
+      "entities": [
+        "MoS-boosted Transformer",
+        "WMT 2014"
+      ],
+      "recovered_from": "Our model achieves 35.0 BLEU on the WMT 2014 English-to-German translation task.",
+      "recovery_query": "WMT 2014 English-to-German translation BLEU score 35.0",
+      "status": "kept"
+    }
+  ],
+  "judge_calls": 3,
+  "judge_tokens": 2120,
+  "judge_models": [
+    "gemini"
+  ]
+}
